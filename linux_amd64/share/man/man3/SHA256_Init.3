@@ -124,27 +124,18 @@
 .\" ========================================================================
 .\"
 .IX Title "SHA256_INIT 3"
-.TH SHA256_INIT 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SHA256_INIT 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-SHA1, SHA1_Init, SHA1_Update, SHA1_Final, SHA224, SHA224_Init, SHA224_Update,
-SHA224_Final, SHA256, SHA256_Init, SHA256_Update, SHA256_Final, SHA384,
-SHA384_Init, SHA384_Update, SHA384_Final, SHA512, SHA512_Init, SHA512_Update,
-SHA512_Final \- Secure Hash Algorithm
+SHA1, SHA1_Init, SHA1_Update, SHA1_Final, SHA224, SHA224_Init, SHA224_Update, SHA224_Final, SHA256, SHA256_Init, SHA256_Update, SHA256_Final, SHA384, SHA384_Init, SHA384_Update, SHA384_Final, SHA512, SHA512_Init, SHA512_Update, SHA512_Final \- Secure Hash Algorithm
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/sha.h>
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 5
+\&
 \& int SHA1_Init(SHA_CTX *c);
 \& int SHA1_Update(SHA_CTX *c, const void *data, size_t len);
 \& int SHA1_Final(unsigned char *md, SHA_CTX *c);
@@ -177,9 +168,9 @@ Deprecated since OpenSSL 3.0, can be hidden entirely by defining
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-All of the functions described on this page are deprecated.
-Applications should instead use \fIEVP_DigestInit_ex\fR\|(3), \fIEVP_DigestUpdate\fR\|(3)
-and \fIEVP_DigestFinal_ex\fR\|(3).
+Applications should use the higher level functions
+\&\fIEVP_DigestInit\fR\|(3) etc. instead of calling the hash
+functions directly.
 .PP
 \&\s-1SHA\-1\s0 (Secure Hash Algorithm) is a cryptographic hash function with a
 160 bit output.
@@ -226,14 +217,11 @@ Standard),
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIEVP_DigestInit\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-All of these functions were deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

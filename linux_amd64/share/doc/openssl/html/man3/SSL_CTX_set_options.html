@@ -25,7 +25,7 @@
 
 		<li><a href="#patched_client_and_server">Patched client and server</a></li>
 		<li><a href="#unpatched_client_and_patched_openssl_server">Unpatched client and patched OpenSSL server</a></li>
-		<li><a href="#patched_openssl_client_and_unpatched_server">Patched OpenSSL client and unpatched server</a></li>
+		<li><a href="#patched_openssl_client_and_unpatched_server_">Patched OpenSSL client and unpatched server.</a></li>
 	</ul>
 
 	<li><a href="#return_values">RETURN VALUES</a></li>
@@ -66,13 +66,13 @@ SSL_get_secure_renegotiation_support - manipulate SSL options</p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>SSL_CTX_set_options()</code> adds the options set via bit-mask in <strong>options</strong> to <strong>ctx</strong>.
+<p><code>SSL_CTX_set_options()</code> adds the options set via bitmask in <strong>options</strong> to <strong>ctx</strong>.
 Options already set before are not cleared!</p>
-<p><code>SSL_set_options()</code> adds the options set via bit-mask in <strong>options</strong> to <strong>ssl</strong>.
+<p><code>SSL_set_options()</code> adds the options set via bitmask in <strong>options</strong> to <strong>ssl</strong>.
 Options already set before are not cleared!</p>
-<p><code>SSL_CTX_clear_options()</code> clears the options set via bit-mask in <strong>options</strong>
+<p><code>SSL_CTX_clear_options()</code> clears the options set via bitmask in <strong>options</strong>
 to <strong>ctx</strong>.</p>
-<p><code>SSL_clear_options()</code> clears the options set via bit-mask in <strong>options</strong> to <strong>ssl</strong>.</p>
+<p><code>SSL_clear_options()</code> clears the options set via bitmask in <strong>options</strong> to <strong>ssl</strong>.</p>
 <p><code>SSL_CTX_get_options()</code> returns the options set for <strong>ctx</strong>.</p>
 <p><code>SSL_get_options()</code> returns the options set for <strong>ssl</strong>.</p>
 <p><code>SSL_get_secure_renegotiation_support()</code> indicates whether the peer supports
@@ -83,7 +83,7 @@ Note, this is implemented via a macro.</p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
 <p>The behaviour of the SSL library can be changed by setting several options.
-The options are coded as bit-masks and can be combined by a bitwise <strong>or</strong>
+The options are coded as bitmasks and can be combined by a bitwise <strong>or</strong>
 operation (|).</p>
 <p><code>SSL_CTX_set_options()</code> and <code>SSL_set_options()</code> affect the (external)
 protocol behaviour of the SSL library. The (internal) behaviour of
@@ -235,14 +235,6 @@ servers. See the <strong>SECURE RENEGOTIATION</strong> section for more details.
 <p>If this option is set, Encrypt-then-MAC is disabled. Clients will not
 propose, and servers will not accept the extension.</p>
 </dd>
-<dt><strong><a name="ssl_op_no_extended_master_secret" class="item">SSL_OP_NO_EXTENDED_MASTER_SECRET</a></strong></dt>
-
-<dd>
-<p>Normally clients and servers will transparently attempt to negotiate the
-<a href="http://www.ietf.org/rfc/rfc7627.txt" class="rfc">RFC7627</a> Extended Master Secret option on TLS and DTLS connection.</p>
-<p>If this option is set, Extended Master Secret is disabled. Clients will
-not propose, and servers will not accept the extension.</p>
-</dd>
 <dt><strong><a name="ssl_op_no_renegotiation" class="item">SSL_OP_NO_RENEGOTIATION</a></strong></dt>
 
 <dd>
@@ -350,7 +342,7 @@ unaware of the unpatched nature of the client.</p>
 renegotiation <strong>always</strong> succeeds.</p>
 <p>
 </p>
-<h2><a name="patched_openssl_client_and_unpatched_server">Patched OpenSSL client and unpatched server</a></h2>
+<h2><a name="patched_openssl_client_and_unpatched_server_">Patched OpenSSL client and unpatched server.</a></h2>
 <p>If the option <strong>SSL_OP_LEGACY_SERVER_CONNECT</strong> or
 <strong>SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION</strong> is set then initial connections
 and renegotiation between patched OpenSSL clients and unpatched servers
@@ -380,11 +372,11 @@ and renegotiation between OpenSSL and unpatched clients or servers.</p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><code>SSL_CTX_set_options()</code> and <code>SSL_set_options()</code> return the new options bit-mask
+<p><code>SSL_CTX_set_options()</code> and <code>SSL_set_options()</code> return the new options bitmask
 after adding <strong>options</strong>.</p>
-<p><code>SSL_CTX_clear_options()</code> and <code>SSL_clear_options()</code> return the new options bit-mask
+<p><code>SSL_CTX_clear_options()</code> and <code>SSL_clear_options()</code> return the new options bitmask
 after clearing <strong>options</strong>.</p>
-<p><code>SSL_CTX_get_options()</code> and <code>SSL_get_options()</code> return the current bit-mask.</p>
+<p><code>SSL_CTX_get_options()</code> and <code>SSL_get_options()</code> return the current bitmask.</p>
 <p><code>SSL_get_secure_renegotiation_support()</code> returns 1 is the peer supports
 secure renegotiation and 0 if it does not.</p>
 <p>
@@ -394,7 +386,7 @@ secure renegotiation and 0 if it does not.</p>
 <p><em>ssl(7)</em>, <em>SSL_new(3)</em>, <em>SSL_clear(3)</em>,
 <em>SSL_CTX_set_tmp_dh_callback(3)</em>,
 <em>SSL_CTX_set_min_proto_version(3)</em>,
-<em>openssl-dhparam(1)</em></p>
+<em>dhparam(1)</em></p>
 <p>
 </p>
 <hr />
@@ -403,13 +395,12 @@ secure renegotiation and 0 if it does not.</p>
 OpenSSL 0.9.8m.</p>
 <p>The <strong>SSL_OP_PRIORITIZE_CHACHA</strong> and <strong>SSL_OP_NO_RENEGOTIATION</strong> options
 were added in OpenSSL 1.1.1.</p>
-<p>The <strong>SSL_OP_NO_EXTENDED_MASTER_SECRET</strong> option was added in OpenSSL 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

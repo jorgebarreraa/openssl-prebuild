@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_DRBG 7"
-.TH RAND_DRBG 7 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_DRBG 7 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -297,10 +297,9 @@ reseeding of the \s-1DRBG\s0 with fresh entropy by setting the
 The document [\s-1NIST\s0 \s-1SP\s0 800\-90C] describes prediction resistance requests
 in detail and imposes strict conditions on the entropy sources that are
 approved for providing prediction resistance.
-A request for prediction resistance can only be satisfied by pulling fresh
-entropy from a live entropy source (section 5.5.2 of [\s-1NIST\s0 \s-1SP\s0 800\-90C]).
-It is up to the user to ensure that a live entropy source is configured
-and is being used.
+Since the default \s-1DRBG\s0 implementation does not have access to such an approved
+entropy source, a request for prediction resistance will currently always fail.
+In other words, prediction resistance is currently not supported yet by the \s-1DRBG\s0.
 .PP
 For the three shared DRBGs (and only for these) there is another way to
 reseed them manually:
@@ -311,8 +310,8 @@ call and reseed, pulling randomness from <master>.
 .PP
 The last feature has been added to support the common practice used with
 previous OpenSSL versions to call \fIRAND_add()\fR before calling \fIRAND_bytes()\fR.
-.SS "Entropy Input and Additional Data"
-.IX Subsection "Entropy Input and Additional Data"
+.SS "Entropy Input vs. Additional Data"
+.IX Subsection "Entropy Input vs. Additional Data"
 The \s-1DRBG\s0 distinguishes two different types of random input: \fIentropy\fR,
 which comes from a trusted source, and \fIadditional input\fR',
 which can optionally be added by the user and is considered untrusted.
@@ -337,7 +336,7 @@ pulls the necessary entropy from its source automatically.
 However, both calls are permitted, and do reseed the \s-1RNG\s0.
 .PP
 \&\fIRAND_add()\fR can be used to add both kinds of random input, depending on the
-value of the \fIrandomness\fR argument:
+value of the \fBrandomness\fR argument:
 .IP "randomness == 0:" 4
 .IX Item "randomness == 0:"
 The random bytes are mixed as additional input into the current state of
@@ -354,13 +353,6 @@ security strength of the \s-1DRBG\s0. Currently it defaults to 256 bits (32 byte
 It is possible to provide less randomness than required.
 In this case the missing randomness will be obtained by pulling random input
 from the trusted entropy sources.
-.PP
-\&\s-1NOTE:\s0 Manual reseeding is *not allowed* in \s-1FIPS\s0 mode, because
-[\s-1NIST\s0 SP\-800\-90Ar1] mandates that entropy *shall not* be provided by
-the consuming application for instantiation (Section 9.1) or
-reseeding (Section 9.2). For that reason, the \fIrandomness\fR
-argument is ignored and the random bytes provided by the \fIRAND_add\fR\|(3) and
-\&\fIRAND_seed\fR\|(3) calls are treated as additional data.
 .SS "Reseeding the master \s-1DRBG\s0 with automatic seeding disabled"
 .IX Subsection "Reseeding the master DRBG with automatic seeding disabled"
 Calling \fIRAND_poll()\fR will always fail.
@@ -389,7 +381,7 @@ More precisely, the number of bytes needed for seeding depend on the
 .IX Header "COPYRIGHT"
 Copyright 2017\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

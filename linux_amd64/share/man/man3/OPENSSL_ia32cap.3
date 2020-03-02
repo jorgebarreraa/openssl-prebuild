@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "OPENSSL_IA32CAP 3"
-.TH OPENSSL_IA32CAP 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH OPENSSL_IA32CAP 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -193,10 +193,10 @@ executed on \s-1SSE2\s0 capable \s-1CPU\s0, but under control of \s-1OS\s0 that 
 enable \s-1XMM\s0 registers. Historically address of the capability vector copy
 was exposed to application through \fIOPENSSL_ia32cap_loc()\fR, but not
 anymore. Now the only way to affect the capability detection is to set
-\&\fBOPENSSL_ia32cap\fR environment variable prior target application start. To
-give a specific example, on Intel P4 processor
-\&\f(CW\*(C`env OPENSSL_ia32cap=0x16980010 apps/openssl\*(C'\fR, or better yet
-\&\f(CW\*(C`env OPENSSL_ia32cap=~0x1000000 apps/openssl\*(C'\fR would achieve the desired
+OPENSSL_ia32cap environment variable prior target application start. To
+give a specific example, on Intel P4 processor 'env
+OPENSSL_ia32cap=0x16980010 apps/openssl', or better yet 'env
+OPENSSL_ia32cap=~0x1000000 apps/openssl' would achieve the desired
 effect. Alternatively you can reconfigure the toolkit with no\-sse2
 option and recompile.
 .PP
@@ -236,9 +236,9 @@ The capability vector is further extended with \s-1EBX\s0 value returned by
 .IX Item "bit #64+42 denoting availability of VPCLMULQDQ extension;"
 .PD
 .PP
-To control this extended capability word use \f(CW\*(C`:\*(C'\fR as delimiter when
-setting up \fBOPENSSL_ia32cap\fR environment variable. For example assigning
-\&\f(CW\*(C`:~0x20\*(C'\fR would disable \s-1AVX2\s0 code paths, and \f(CW\*(C`:0\*(C'\fR \- all post-AVX
+To control this extended capability word use ':' as delimiter when
+setting up OPENSSL_ia32cap environment variable. For example assigning
+\&':~0x20' would disable \s-1AVX2\s0 code paths, and ':0' \- all post-AVX
 extensions.
 .PP
 It should be noted that whether or not some of the most \*(L"fancy\*(R"
@@ -280,7 +280,7 @@ Not available.
 .IX Header "COPYRIGHT"
 Copyright 2004\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

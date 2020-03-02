@@ -25,7 +25,6 @@
 	</ul>
 
 	<li><a href="#return_values">RETURN VALUES</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -38,9 +37,8 @@
 <hr />
 <h1><a name="name">NAME</a></h1>
 <p>CRYPTO_EX_new, CRYPTO_EX_free, CRYPTO_EX_dup,
-CRYPTO_free_ex_index, CRYPTO_get_ex_new_index,
-CRYPTO_alloc_ex_data, CRYPTO_set_ex_data, CRYPTO_get_ex_data,
-CRYPTO_free_ex_data, CRYPTO_new_ex_data
+CRYPTO_free_ex_index, CRYPTO_get_ex_new_index, CRYPTO_set_ex_data,
+CRYPTO_get_ex_data, CRYPTO_free_ex_data, CRYPTO_new_ex_data
 - functions supporting application-specific data</p>
 <p>
 </p>
@@ -64,9 +62,6 @@ CRYPTO_free_ex_data, CRYPTO_new_ex_data
 <pre>
  int CRYPTO_new_ex_data(int class_index, void *obj, CRYPTO_EX_DATA *ad)</pre>
 <pre>
- int CRYPTO_alloc_ex_data(int class_index, void *obj, CRYPTO_EX_DATA *ad,
-                          int idx);</pre>
-<pre>
  int CRYPTO_set_ex_data(CRYPTO_EX_DATA *r, int idx, void *arg);</pre>
 <pre>
  void *CRYPTO_get_ex_data(CRYPTO_EX_DATA *r, int idx);</pre>
@@ -82,12 +77,13 @@ CRYPTO_free_ex_data, CRYPTO_new_ex_data
 known as &quot;exdata.&quot;
 The specific structures are:</p>
 <pre>
+    APP
     BIO
     DH
+    DRBG
     DSA
     EC_KEY
     ENGINE
-    RAND_DRBG
     RSA
     SSL
     SSL_CTX
@@ -97,7 +93,6 @@ The specific structures are:</p>
     X509
     X509_STORE
     X509_STORE_CTX</pre>
-<p>In addition, the <strong>APP</strong> name is reserved for use by application code.</p>
 <p>Each is identified by an <strong>CRYPTO_EX_INDEX_xxx</strong> define in the <strong>crypto.h</strong>
 header file.  In addition, <strong>CRYPTO_EX_INDEX_APP</strong> is reserved for
 applications to use this facility for their own structures.</p>
@@ -146,8 +141,7 @@ call them as described here.</p>
 that the entire parent, or containing, structure has been set up.
 The <code>new_func()</code> is typically used only to allocate memory to store the
 exdata, and perhaps an &quot;initialized&quot; flag within that memory.
-The exdata value may be allocated later on with <code>CRYPTO_alloc_ex_data()</code>,
-or may be set by calling <code>CRYPTO_set_ex_data()</code>.</p>
+The exdata value should be set by calling <code>CRYPTO_set_ex_data()</code>.</p>
 <p>When a structure is free'd (such as SSL_CTX_free()) then the
 <code>free_func()</code> is called for every defined index.  Again, the state of the
 parent structure is not guaranteed.  The <code>free_func()</code> may be called with a
@@ -177,22 +171,17 @@ will fail.</p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
 <p><code>CRYPTO_get_ex_new_index()</code> returns a new index or -1 on failure.</p>
-<p><code>CRYPTO_free_ex_index()</code>, <code>CRYPTO_alloc_ex_data()</code> and <code>CRYPTO_set_ex_data()</code>
-return 1 on success or 0 on failure.</p>
+<p><code>CRYPTO_free_ex_index()</code> and
+<code>CRYPTO_set_ex_data()</code> return 1 on success or 0 on failure.</p>
 <p><code>CRYPTO_get_ex_data()</code> returns the application data or NULL on failure;
 note that NULL may be a valid value.</p>
 <p><code>dup_func()</code> should return 0 for failure and 1 for success.</p>
 <p>
 </p>
 <hr />
-<h1><a name="history">HISTORY</a></h1>
-<p><code>CRYPTO_alloc_ex_data()</code> was added in OpenSSL 3.0.</p>
-<p>
-</p>
-<hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -34,8 +34,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>BN_CTX_new_ex, BN_CTX_new, BN_CTX_secure_new_ex, BN_CTX_secure_new, BN_CTX_free
-- allocate and free BN_CTX structures</p>
+<p>BN_CTX_new, BN_CTX_secure_new, BN_CTX_free - allocate and free BN_CTX structures</p>
 <p>
 </p>
 <hr />
@@ -43,10 +42,8 @@
 <pre>
  #include &lt;openssl/bn.h&gt;</pre>
 <pre>
- BN_CTX *BN_CTX_new_ex(OPENSSL_CTX *ctx);
  BN_CTX *BN_CTX_new(void);</pre>
 <pre>
- BN_CTX *BN_CTX_secure_new_ex(OPENSSL_CTX *ctx);
  BN_CTX *BN_CTX_secure_new(void);</pre>
 <pre>
  void BN_CTX_free(BN_CTX *c);</pre>
@@ -58,16 +55,10 @@
 library functions. Since dynamic memory allocation to create <strong>BIGNUM</strong>s
 is rather expensive when used in conjunction with repeated subroutine
 calls, the <strong>BN_CTX</strong> structure is used.</p>
-<p><code>BN_CTX_new_ex()</code> allocates and initializes a <strong>BN_CTX</strong> structure for the given
-library context <strong>ctx</strong>. The &lt;ctx&gt; value may be NULL in which case the default
-library context will be used. <code>BN_CTX_new()</code> is the same as <code>BN_CTX_new_ex()</code> except
-that the default library context is always used.</p>
-<p><code>BN_CTX_secure_new_ex()</code> allocates and initializes a <strong>BN_CTX</strong> structure
+<p><code>BN_CTX_new()</code> allocates and initializes a <strong>BN_CTX</strong> structure.
+<code>BN_CTX_secure_new()</code> allocates and initializes a <strong>BN_CTX</strong> structure
 but uses the secure heap (see <em>CRYPTO_secure_malloc(3)</em>) to hold the
-<strong>BIGNUM</strong>s for the given library context <strong>ctx</strong>. The &lt;ctx&gt; value may be NULL in
-which case the default library context will be used. <code>BN_CTX_secure_new()</code> is the
-same as <code>BN_CTX_secure_new_ex()</code> except that the default library context is always
-used.</p>
+<strong>BIGNUM</strong>s.</p>
 <p><code>BN_CTX_free()</code> frees the components of the <strong>BN_CTX</strong> and the structure itself.
 Since <code>BN_CTX_start()</code> is required in order to obtain <strong>BIGNUM</strong>s from the
 <strong>BN_CTX</strong>, in most cases <code>BN_CTX_end()</code> must be called before the <strong>BN_CTX</strong> may
@@ -115,7 +106,7 @@ replace use of BN_CTX_init with BN_CTX_new instead:</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

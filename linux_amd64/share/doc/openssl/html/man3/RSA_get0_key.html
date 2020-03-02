@@ -161,8 +161,6 @@ RSA_set0_multi_prime_params() return 1 on success or 0 on failure.</p>
 <p>RSA_get0_n(), RSA_get0_e(), RSA_get0_d(), RSA_get0_p(), RSA_get0_q(),
 RSA_get0_dmp1(), RSA_get0_dmq1(), and RSA_get0_iqmp()
 return the respective value.</p>
-<p>RSA_get0_pss_params() returns a <strong>RSA_PSS_PARAMS</strong> pointer, or NULL if
-there is none.</p>
 <p>RSA_get0_multi_prime_factors() and RSA_get0_multi_prime_crt_params() return
 1 on success or 0 on failure.</p>
 <p><code>RSA_get_multi_prime_extra_count()</code> returns two less than the number of primes
@@ -193,7 +191,7 @@ and <code>RSA_get_version()</code> functions were added in OpenSSL 1.1.1.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

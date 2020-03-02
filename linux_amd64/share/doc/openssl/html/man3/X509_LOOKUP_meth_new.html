@@ -33,8 +33,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>X509_LOOKUP_METHOD,
-X509_LOOKUP_meth_new, X509_LOOKUP_meth_free, X509_LOOKUP_meth_set_new_item,
+<p>X509_LOOKUP_meth_new, X509_LOOKUP_meth_free, X509_LOOKUP_meth_set_new_item,
 X509_LOOKUP_meth_get_new_item, X509_LOOKUP_meth_set_free,
 X509_LOOKUP_meth_get_free, X509_LOOKUP_meth_set_init,
 X509_LOOKUP_meth_get_init, X509_LOOKUP_meth_set_shutdown,
@@ -48,7 +47,8 @@ X509_LOOKUP_get_by_fingerprint_fn, X509_LOOKUP_meth_set_get_by_fingerprint,
 X509_LOOKUP_meth_get_get_by_fingerprint,
 X509_LOOKUP_get_by_alias_fn, X509_LOOKUP_meth_set_get_by_alias,
 X509_LOOKUP_meth_get_get_by_alias,
-X509_OBJECT_set1_X509, X509_OBJECT_set1_X509_CRL
+X509_LOOKUP_set_method_data, X509_LOOKUP_get_method_data,
+X509_LOOKUP_get_store, X509_OBJECT_set1_X509, X509_OBJECT_set1_X509_CRL
 - Routines to build up X509_LOOKUP methods</p>
 <p>
 </p>
@@ -56,8 +56,6 @@ X509_OBJECT_set1_X509, X509_OBJECT_set1_X509_CRL
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/x509_vfy.h&gt;</pre>
-<pre>
- typedef x509_lookup_method_st X509_LOOKUP_METHOD;</pre>
 <pre>
  X509_LOOKUP_METHOD *X509_LOOKUP_meth_new(const char *name);
  void X509_LOOKUP_meth_free(X509_LOOKUP_METHOD *method);</pre>
@@ -127,6 +125,11 @@ X509_OBJECT_set1_X509, X509_OBJECT_set1_X509_CRL
  X509_LOOKUP_get_by_alias_fn X509_LOOKUP_meth_get_get_by_alias(
      const X509_LOOKUP_METHOD *method);</pre>
 <pre>
+ int X509_LOOKUP_set_method_data(X509_LOOKUP *ctx, void *data);
+ void *X509_LOOKUP_get_method_data(const X509_LOOKUP *ctx);</pre>
+<pre>
+ X509_STORE *X509_LOOKUP_get_store(const X509_LOOKUP *ctx);</pre>
+<pre>
  int X509_OBJECT_set1_X509(X509_OBJECT *a, X509 *obj);
  int X509_OBJECT_set1_X509_CRL(X509_OBJECT *a, X509_CRL *obj);</pre>
 <p>
@@ -146,13 +149,13 @@ method.</p>
 function that is called when an <strong>X509_LOOKUP</strong> object is created with
 X509_LOOKUP_new(). If an X509_LOOKUP_METHOD requires any per-X509_LOOKUP
 specific data, the supplied new_item function should allocate this data and
-invoke <em>X509_LOOKUP_set_method_data(3)</em>.</p>
+invoke X509_LOOKUP_set_method_data().</p>
 <p>X509_LOOKUP_get_free() and X509_LOOKUP_set_free() get and set the function
 that is used to free any method data that was allocated and set from within
 new_item function.</p>
 <p>X509_LOOKUP_meth_get_init() and X509_LOOKUP_meth_set_init() get and set the
 function that is used to initialize the method data that was set with
-<em>X509_LOOKUP_set_method_data(3)</em> as part of the new_item routine.</p>
+X509_LOOKUP_set_method_data() as part of the new_item routine.</p>
 <p>X509_LOOKUP_meth_get_shutdown() and X509_LOOKUP_meth_set_shutdown() get and set
 the function that is used to shut down the method data whose state was
 previously initialized in the init function.</p>
@@ -183,9 +186,9 @@ X509_OBJECT_set1_X509_CRL() to set the result.  Note that this also
 increments the result's reference count.</p>
 <p>Any method data that was created as a result of the new_item function
 set by X509_LOOKUP_meth_set_new_item() can be accessed with
-<em>X509_LOOKUP_get_method_data(3)</em>. The <strong>X509_STORE</strong> object that owns the
-X509_LOOKUP may be accessed with <em>X509_LOOKUP_get_store(3)</em>. Successful
-lookups should return 1, and unsuccessful lookups should return 0.</p>
+X509_LOOKUP_get_method_data(). The <strong>X509_STORE</strong> object that owns the
+X509_LOOKUP may be accessed with X509_LOOKUP_get_store(). Successful lookups
+should return 1, and unsuccessful lookups should return 0.</p>
 <p>X509_LOOKUP_get_get_by_subject(), X509_LOOKUP_get_get_by_issuer_serial(),
 X509_LOOKUP_get_get_by_fingerprint(), X509_LOOKUP_get_get_by_alias() retrieve
 the function set by the corresponding setter.</p>
@@ -210,8 +213,8 @@ pointers.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2018-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

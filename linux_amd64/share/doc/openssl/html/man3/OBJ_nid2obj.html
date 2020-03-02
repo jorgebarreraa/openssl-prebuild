@@ -70,11 +70,11 @@ OBJ_dup, OBJ_txt2obj, OBJ_obj2txt, OBJ_create, OBJ_cleanup
 <pre>
  size_t OBJ_length(const ASN1_OBJECT *obj);
  const unsigned char *OBJ_get0_data(const ASN1_OBJECT *obj);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
- void OBJ_cleanup(void)</pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
+ void OBJ_cleanup(void)
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -200,8 +200,8 @@ and should not be used.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2002-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

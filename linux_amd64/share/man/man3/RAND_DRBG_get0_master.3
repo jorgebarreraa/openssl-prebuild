@@ -124,27 +124,18 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_DRBG_GET0_MASTER 3"
-.TH RAND_DRBG_GET0_MASTER 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_DRBG_GET0_MASTER 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-OPENSSL_CTX_get0_master_drbg,
-OPENSSL_CTX_get0_public_drbg,
-OPENSSL_CTX_get0_private_drbg,
-RAND_DRBG_get0_master,
-RAND_DRBG_get0_public,
-RAND_DRBG_get0_private
-\&\- get access to the global RAND_DRBG instances
+RAND_DRBG_get0_master, RAND_DRBG_get0_public, RAND_DRBG_get0_private \&\- get access to the global RAND_DRBG instances
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/rand_drbg.h>
 \&
-\& RAND_DRBG *OPENSSL_CTX_get0_master_drbg(OPENSSL_CTX *ctx);
-\& RAND_DRBG *OPENSSL_CTX_get0_public_drbg(OPENSSL_CTX *ctx);
-\& RAND_DRBG *OPENSSL_CTX_get0_private_drbg(OPENSSL_CTX *ctx);
 \& RAND_DRBG *RAND_DRBG_get0_master(void);
 \& RAND_DRBG *RAND_DRBG_get0_public(void);
 \& RAND_DRBG *RAND_DRBG_get0_private(void);
@@ -154,33 +145,23 @@ RAND_DRBG_get0_private
 The default \s-1RAND\s0 \s-1API\s0 implementation (\fIRAND_OpenSSL()\fR) utilizes three
 shared \s-1DRBG\s0 instances which are accessed via the \s-1RAND\s0 \s-1API:\s0
 .PP
-The \fIpublic\fR and \fIprivate\fR \s-1DRBG\s0 are thread-local instances, which are used
+The <public> and <private> \s-1DRBG\s0 are thread-local instances, which are used
 by \fIRAND_bytes()\fR and \fIRAND_priv_bytes()\fR, respectively.
-The \fImaster\fR \s-1DRBG\s0 is a global instance, which is not intended to be used
+The <master> \s-1DRBG\s0 is a global instance, which is not intended to be used
 directly, but is used internally to reseed the other two instances.
 .PP
 These functions here provide access to the shared \s-1DRBG\s0 instances.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fIOPENSSL_CTX_get0_master_drbg()\fR returns a pointer to the \fImaster\fR \s-1DRBG\s0 instance
-for the given \s-1OPENSSL_CTX\s0 \fBctx\fR.
+\&\fIRAND_DRBG_get0_master()\fR returns a pointer to the <master> \s-1DRBG\s0 instance.
 .PP
-\&\fIOPENSSL_CTX_get0_public_drbg()\fR returns a pointer to the \fIpublic\fR \s-1DRBG\s0 instance
-for the given \s-1OPENSSL_CTX\s0 \fBctx\fR.
+\&\fIRAND_DRBG_get0_public()\fR returns a pointer to the <public> \s-1DRBG\s0 instance.
 .PP
-\&\fIOPENSSL_CTX_get0_private_drbg()\fR returns a pointer to the \fIprivate\fR \s-1DRBG\s0 instance
-for the given \s-1OPENSSL_CTX\s0 \fBctx\fR.
-.PP
-In all the above cases the \fBctx\fR parameter can
-be \s-1NULL\s0 in which case the default \s-1OPENSSL_CTX\s0 is used. \fIRAND_DRBG_get0_master()\fR,
-\&\fIRAND_DRBG_get0_public()\fR and \fIRAND_DRBG_get0_private()\fR are the same as
-\&\fIOPENSSL_CTX_get0_master_drbg()\fR, \fIOPENSSL_CTX_get0_public_drbg()\fR and
-\&\fIOPENSSL_CTX_get0_private_drbg()\fR respectively except that the default \s-1OPENSSL_CTX\s0
-is always used.
+\&\fIRAND_DRBG_get0_private()\fR returns a pointer to the <private> \s-1DRBG\s0 instance.
 .SH "NOTES"
 .IX Header "NOTES"
-It is not thread-safe to access the \fImaster\fR \s-1DRBG\s0 instance.
-The \fIpublic\fR and \fIprivate\fR \s-1DRBG\s0 instance can be accessed safely, because
+It is not thread-safe to access the <master> \s-1DRBG\s0 instance.
+The <public> and <private> \s-1DRBG\s0 instance can be accessed safely, because
 they are thread-local. Note however, that changes to these two instances
 apply only to the current thread.
 .PP
@@ -203,15 +184,12 @@ It is also possible to exchange the reseeding callbacks entirely.
 \&\s-1\fIRAND_DRBG\s0\fR\|(7)
 .SH "HISTORY"
 .IX Header "HISTORY"
-The \fIOPENSSL_CTX_get0_master_drbg()\fR, \fIOPENSSL_CTX_get0_public_drbg()\fR and
-\&\fIOPENSSL_CTX_get0_private_drbg()\fR functions were added in OpenSSL 3.0.
-.PP
-All other \s-1RAND_DRBG\s0 functions were added in OpenSSL 1.1.1.
+The \s-1RAND_DRBG\s0 functions were added in OpenSSL 1.1.1.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2017\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

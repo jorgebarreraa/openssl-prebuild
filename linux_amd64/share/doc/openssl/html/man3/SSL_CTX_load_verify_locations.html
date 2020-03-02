@@ -35,11 +35,9 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>SSL_CTX_load_verify_dir, SSL_CTX_load_verify_file,
-SSL_CTX_load_verify_store, SSL_CTX_set_default_verify_paths,
-SSL_CTX_set_default_verify_dir, SSL_CTX_set_default_verify_file,
-SSL_CTX_set_default_verify_store, SSL_CTX_load_verify_locations
-- set default locations for trusted CA certificates</p>
+<p>SSL_CTX_load_verify_locations, SSL_CTX_set_default_verify_paths,
+SSL_CTX_set_default_verify_dir, SSL_CTX_set_default_verify_file - set
+default locations for trusted CA certificates</p>
 <p>
 </p>
 <hr />
@@ -47,49 +45,33 @@ SSL_CTX_set_default_verify_store, SSL_CTX_load_verify_locations
 <pre>
  #include &lt;openssl/ssl.h&gt;</pre>
 <pre>
- int SSL_CTX_load_verify_dir(SSL_CTX *ctx, const char *CApath);
- int SSL_CTX_load_verify_file(SSL_CTX *ctx, const char *CAfile);
- int SSL_CTX_load_verify_store(SSL_CTX *ctx, const char *CAstore);</pre>
+ int SSL_CTX_load_verify_locations(SSL_CTX *ctx, const char *CAfile,
+                                   const char *CApath);</pre>
 <pre>
  int SSL_CTX_set_default_verify_paths(SSL_CTX *ctx);</pre>
 <pre>
- int SSL_CTX_set_default_verify_dir(SSL_CTX *ctx);
- int SSL_CTX_set_default_verify_file(SSL_CTX *ctx);
- int SSL_CTX_set_default_verify_store(SSL_CTX *ctx);</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+ int SSL_CTX_set_default_verify_dir(SSL_CTX *ctx);</pre>
 <pre>
- int SSL_CTX_load_verify_locations(SSL_CTX *ctx, const char *CAfile,
-                                   const char *CApath);</pre>
+ int SSL_CTX_set_default_verify_file(SSL_CTX *ctx);</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>SSL_CTX_load_verify_dir()</code>, <code>SSL_CTX_load_verify_file()</code>,
-<code>SSL_CTX_load_verify_store()</code> specifies the locations for <strong>ctx</strong>, at
-which CA certificates for verification purposes are located. The
-certificates available via <strong>CAfile</strong>, <strong>CApath</strong> and <strong>CAstore</strong> are
-trusted.</p>
+<p><code>SSL_CTX_load_verify_locations()</code> specifies the locations for <strong>ctx</strong>, at
+which CA certificates for verification purposes are located. The certificates
+available via <strong>CAfile</strong> and <strong>CApath</strong> are trusted.</p>
 <p><code>SSL_CTX_set_default_verify_paths()</code> specifies that the default locations from
-which CA certificates are loaded should be used. There is one default directory,
-one default file and one default store.
-The default CA certificates directory is called <em class="file">certs</em> in the default OpenSSL
-directory, and this is also the default store.
-Alternatively the <strong>SSL_CERT_DIR</strong> environment variable can be defined to
-override this location.
-The default CA certificates file is called <em class="file">cert.pem</em> in the default
-OpenSSL directory.
-Alternatively the <strong>SSL_CERT_FILE</strong> environment variable can be defined to
-override this location.</p>
+which CA certificates are loaded should be used. There is one default directory
+and one default file. The default CA certificates directory is called &quot;certs&quot; in
+the default OpenSSL directory. Alternatively the SSL_CERT_DIR environment
+variable can be defined to override this location. The default CA certificates
+file is called &quot;cert.pem&quot; in the default OpenSSL directory. Alternatively the
+SSL_CERT_FILE environment variable can be defined to override this location.</p>
 <p><code>SSL_CTX_set_default_verify_dir()</code> is similar to
 <code>SSL_CTX_set_default_verify_paths()</code> except that just the default directory is
 used.</p>
 <p><code>SSL_CTX_set_default_verify_file()</code> is similar to
 <code>SSL_CTX_set_default_verify_paths()</code> except that just the default file is
-used.</p>
-<p><code>SSL_CTX_set_default_verify_store()</code> is similar to
-<code>SSL_CTX_set_default_verify_paths()</code> except that just the default store is
 used.</p>
 <p>
 </p>
@@ -124,10 +106,6 @@ do not match, the next certificate will be tried. If a first certificate
 matching the parameters is found, the verification process will be performed;
 no other certificates for the same parameters will be searched in case of
 failure.</p>
-<p>If <strong>CAstore</strong> is not NULL, it's a URI for to a store, which may
-represent a single container or a whole catalogue of containers.
-Apart from the <strong>CAstore</strong> not necessarily being a local file or
-directory, it's generally treated the same way as a <strong>CApath</strong>.</p>
 <p>In server mode, when requesting a client certificate, the server must send
 the list of CAs of which it will accept client certificates. This list
 is not influenced by the contents of <strong>CAfile</strong> or <strong>CApath</strong> and must
@@ -199,8 +177,8 @@ for use as <strong>CApath</strong>:</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

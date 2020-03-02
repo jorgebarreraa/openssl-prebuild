@@ -21,17 +21,17 @@
 	<li><a href="#standard_extensions">STANDARD EXTENSIONS</a></li>
 	<ul>
 
-		<li><a href="#basic_constraints">Basic Constraints</a></li>
-		<li><a href="#key_usage">Key Usage</a></li>
-		<li><a href="#extended_key_usage">Extended Key Usage</a></li>
-		<li><a href="#subject_key_identifier">Subject Key Identifier</a></li>
-		<li><a href="#authority_key_identifier">Authority Key Identifier</a></li>
-		<li><a href="#subject_alternative_name">Subject Alternative Name</a></li>
-		<li><a href="#issuer_alternative_name">Issuer Alternative Name</a></li>
-		<li><a href="#authority_info_access">Authority Info Access</a></li>
+		<li><a href="#basic_constraints_">Basic Constraints.</a></li>
+		<li><a href="#key_usage_">Key Usage.</a></li>
+		<li><a href="#extended_key_usage_">Extended Key Usage.</a></li>
+		<li><a href="#subject_key_identifier_">Subject Key Identifier.</a></li>
+		<li><a href="#authority_key_identifier_">Authority Key Identifier.</a></li>
+		<li><a href="#subject_alternative_name_">Subject Alternative Name.</a></li>
+		<li><a href="#issuer_alternative_name_">Issuer Alternative Name.</a></li>
+		<li><a href="#authority_info_access_">Authority Info Access.</a></li>
 		<li><a href="#crl_distribution_points">CRL distribution points</a></li>
 		<li><a href="#issuing_distribution_point">Issuing Distribution Point</a></li>
-		<li><a href="#certificate_policies">Certificate Policies</a></li>
+		<li><a href="#certificate_policies_">Certificate Policies.</a></li>
 		<li><a href="#policy_constraints">Policy Constraints</a></li>
 		<li><a href="#inhibit_any_policy">Inhibit Any Policy</a></li>
 		<li><a href="#name_constraints">Name Constraints</a></li>
@@ -42,7 +42,7 @@
 	<li><a href="#deprecated_extensions">DEPRECATED EXTENSIONS</a></li>
 	<ul>
 
-		<li><a href="#netscape_string_extensions">Netscape String extensions</a></li>
+		<li><a href="#netscape_string_extensions_">Netscape String extensions.</a></li>
 		<li><a href="#netscape_certificate_type">Netscape Certificate Type</a></li>
 	</ul>
 
@@ -107,10 +107,10 @@ must be used, see the <a href="#arbitrary_extensions">ARBITRARY EXTENSIONS</a> s
 <p>The following sections describe each supported extension in detail.</p>
 <p>
 </p>
-<h2><a name="basic_constraints">Basic Constraints</a></h2>
+<h2><a name="basic_constraints_">Basic Constraints.</a></h2>
 <p>This is a multi valued extension which indicates whether a certificate is
 a CA certificate. The first (mandatory) name is <strong>CA</strong> followed by <strong>TRUE</strong> or
-<strong>FALSE</strong>. If <strong>CA</strong> is <strong>TRUE</strong> then an optional <strong>pathlen</strong> name followed by a
+<strong>FALSE</strong>. If <strong>CA</strong> is <strong>TRUE</strong> then an optional <strong>pathlen</strong> name followed by an
 non-negative value can be included.</p>
 <p>For example:</p>
 <pre>
@@ -128,7 +128,7 @@ below this one in a chain. So if you have a CA with a pathlen of zero it can
 only be used to sign end user certificates and not further CAs.</p>
 <p>
 </p>
-<h2><a name="key_usage">Key Usage</a></h2>
+<h2><a name="key_usage_">Key Usage.</a></h2>
 <p>Key usage is a multi valued extension consisting of a list of names of the
 permitted key usages.</p>
 <p>The supported names are: digitalSignature, nonRepudiation, keyEncipherment,
@@ -141,7 +141,7 @@ and decipherOnly.</p>
  keyUsage=critical, keyCertSign</pre>
 <p>
 </p>
-<h2><a name="extended_key_usage">Extended Key Usage</a></h2>
+<h2><a name="extended_key_usage_">Extended Key Usage.</a></h2>
 <p>This extensions consists of a list of usages indicating purposes for which
 the certificate public key can be used for,</p>
 <p>These can either be object short names or the dotted numerical form of OIDs.
@@ -167,7 +167,7 @@ following PKIX, NS and MS values are meaningful:</p>
  extendedKeyUsage=serverAuth,clientAuth</pre>
 <p>
 </p>
-<h2><a name="subject_key_identifier">Subject Key Identifier</a></h2>
+<h2><a name="subject_key_identifier_">Subject Key Identifier.</a></h2>
 <p>This is really a string extension and can take two possible values. Either
 the word <strong>hash</strong> which will automatically follow the guidelines in <a href="http://www.ietf.org/rfc/rfc3280.txt" class="rfc">RFC3280</a>
 or a hex string giving the extension value to include. The use of the hex
@@ -177,7 +177,7 @@ string is strongly discouraged.</p>
  subjectKeyIdentifier=hash</pre>
 <p>
 </p>
-<h2><a name="authority_key_identifier">Authority Key Identifier</a></h2>
+<h2><a name="authority_key_identifier_">Authority Key Identifier.</a></h2>
 <p>The authority key identifier extension permits two options. keyid and issuer:
 both can take the optional value &quot;always&quot;.</p>
 <p>If the keyid option is present an attempt is made to copy the subject key
@@ -191,7 +191,7 @@ is not included unless the &quot;always&quot; flag will always include the value
  authorityKeyIdentifier=keyid,issuer</pre>
 <p>
 </p>
-<h2><a name="subject_alternative_name">Subject Alternative Name</a></h2>
+<h2><a name="subject_alternative_name_">Subject Alternative Name.</a></h2>
 <p>The subject alternative name extension allows various literal values to be
 included in the configuration file. These include <strong>email</strong> (an email address)
 <strong>URI</strong> a uniform resource indicator, <strong>DNS</strong> (a DNS domain name), <strong>RID</strong> (a
@@ -224,7 +224,7 @@ should be the OID followed by a semicolon and the content in standard
  CN=My Name</pre>
 <p>
 </p>
-<h2><a name="issuer_alternative_name">Issuer Alternative Name</a></h2>
+<h2><a name="issuer_alternative_name_">Issuer Alternative Name.</a></h2>
 <p>The issuer alternative name option supports all the literal options of
 subject alternative name. It does <strong>not</strong> support the email:copy option because
 that would not make sense. It does support an additional issuer:copy option
@@ -235,7 +235,7 @@ certificate (if possible).</p>
  issuerAltName = issuer:copy</pre>
 <p>
 </p>
-<h2><a name="authority_info_access">Authority Info Access</a></h2>
+<h2><a name="authority_info_access_">Authority Info Access.</a></h2>
 <p>The authority information access extension gives details about how to access
 certain information relating to the CA. Its syntax is accessOID;location
 where <em>location</em> has the same syntax as subject alternative name (except
@@ -311,7 +311,7 @@ the corresponding field.</p>
  CN=Some Name</pre>
 <p>
 </p>
-<h2><a name="certificate_policies">Certificate Policies</a></h2>
+<h2><a name="certificate_policies_">Certificate Policies.</a></h2>
 <p>This is a <em>raw</em> extension. All the fields of this extension can be set by
 using the appropriate syntax.</p>
 <p>If you follow the PKIX recommendations and just using one OID then you just
@@ -417,7 +417,7 @@ include that extension in its reply.</p>
 obsolete. Their use in new applications is discouraged.</p>
 <p>
 </p>
-<h2><a name="netscape_string_extensions">Netscape String extensions</a></h2>
+<h2><a name="netscape_string_extensions_">Netscape String extensions.</a></h2>
 <p>Netscape Comment (<strong>nsComment</strong>) is a string extension containing a comment
 which will be displayed when the certificate is viewed in some browsers.</p>
 <p>Example:</p>
@@ -511,14 +511,14 @@ can only occur once in a section. This means that:</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>openssl-req(1)</em>, <em>openssl-ca(1)</em>, <em>openssl-x509(1)</em>,
+<p><em>req(1)</em>, <em>ca(1)</em>, <em>x509(1)</em>,
 <em>ASN1_generate_nconf(3)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2004-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2004-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

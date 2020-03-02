@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "RSA_SIGN_ASN1_OCTET_STRING 3"
-.TH RSA_SIGN_ASN1_OCTET_STRING 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RSA_SIGN_ASN1_OCTET_STRING 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -135,13 +135,7 @@ RSA_sign_ASN1_OCTET_STRING, RSA_verify_ASN1_OCTET_STRING \- RSA signatures
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/rsa.h>
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 3
+\&
 \& int RSA_sign_ASN1_OCTET_STRING(int dummy, unsigned char *m,
 \&                                unsigned int m_len, unsigned char *sigret,
 \&                                unsigned int *siglen, RSA *rsa);
@@ -152,9 +146,6 @@ Deprecated since OpenSSL 3.0, can be hidden entirely by defining
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-All of the functions described on this page are deprecated.
-Applications should instead use \s-1EVP\s0 \s-1PKEY\s0 APIs.
-.PP
 \&\fIRSA_sign_ASN1_OCTET_STRING()\fR signs the octet string \fBm\fR of size
 \&\fBm_len\fR using the private key \fBrsa\fR represented in \s-1DER\s0 using \s-1PKCS\s0 #1
 padding. It stores the signature in \fBsigret\fR and the signature size
@@ -188,14 +179,11 @@ These functions serve no recognizable purpose.
 \&\fIRAND_bytes\fR\|(3), \fIRSA_sign\fR\|(3),
 \&\fIRSA_verify\fR\|(3),
 \&\s-1\fIRAND\s0\fR\|(7)
-.SH "HISTORY"
-.IX Header "HISTORY"
-All of these functions were deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2000\-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

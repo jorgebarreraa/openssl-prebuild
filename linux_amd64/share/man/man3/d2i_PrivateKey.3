@@ -124,16 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "D2I_PRIVATEKEY 3"
-.TH D2I_PRIVATEKEY 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH D2I_PRIVATEKEY 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-d2i_PrivateKey, d2i_PublicKey, d2i_KeyParams, d2i_AutoPrivateKey,
-i2d_PrivateKey, i2d_PublicKey, i2d_KeyParams, i2d_KeyParams_bio,
-d2i_PrivateKey_bio, d2i_PrivateKey_fp, d2i_KeyParams_bio
-\&\- decode and encode functions for reading and saving EVP_PKEY structures
+d2i_PrivateKey, d2i_PublicKey, d2i_AutoPrivateKey, i2d_PrivateKey, i2d_PublicKey, d2i_PrivateKey_bio, d2i_PrivateKey_fp \&\- decode and encode functions for reading and saving EVP_PKEY structures
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -143,19 +140,13 @@ d2i_PrivateKey_bio, d2i_PrivateKey_fp, d2i_KeyParams_bio
 \&                          long length);
 \& EVP_PKEY *d2i_PublicKey(int type, EVP_PKEY **a, const unsigned char **pp,
 \&                         long length);
-\& EVP_PKEY *d2i_KeyParams(int type, EVP_PKEY **a, const unsigned char **pp,
-\&                         long length);
 \& EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
 \&                              long length);
-\&
-\& int i2d_PrivateKey(const EVP_PKEY *a, unsigned char **pp);
-\& int i2d_PublicKey(const EVP_PKEY *a, unsigned char **pp);
-\& int i2d_KeyParams(const EVP_PKEY *a, unsigned char **pp);
-\& int i2d_KeyParams_bio(BIO *bp, const EVP_PKEY *pkey);
+\& int i2d_PrivateKey(EVP_PKEY *a, unsigned char **pp);
+\& int i2d_PublicKey(EVP_PKEY *a, unsigned char **pp);
 \&
 \& EVP_PKEY *d2i_PrivateKey_bio(BIO *bp, EVP_PKEY **a);
 \& EVP_PKEY *d2i_PrivateKey_fp(FILE *fp, EVP_PKEY **a)
-\& EVP_PKEY *d2i_KeyParams_bio(int type, EVP_PKEY **a, BIO *in);
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -164,7 +155,6 @@ use any key specific format or PKCS#8 unencrypted PrivateKeyInfo format. The
 \&\fBtype\fR parameter should be a public key algorithm constant such as
 \&\fB\s-1EVP_PKEY_RSA\s0\fR. An error occurs if the decoded key does not match \fBtype\fR.
 \&\fId2i_PublicKey()\fR does the same for public keys.
-\&\fId2i_KeyParams()\fR does the same for key parameters.
 .PP
 \&\fId2i_AutoPrivateKey()\fR is similar to \fId2i_PrivateKey()\fR except it attempts to
 automatically detect the private key format.
@@ -172,7 +162,7 @@ automatically detect the private key format.
 \&\fIi2d_PrivateKey()\fR encodes \fBkey\fR. It uses a key specific format or, if none is
 defined for that key type, PKCS#8 unencrypted PrivateKeyInfo format.
 \&\fIi2d_PublicKey()\fR does the same for public keys.
-\&\fIi2d_KeyParams()\fR does the same for key parameters.
+.PP
 These functions are similar to the \fId2i_X509()\fR functions; see \fId2i_X509\fR\|(3).
 .SH "NOTES"
 .IX Header "NOTES"
@@ -190,13 +180,12 @@ a non-NULL \s-1EVP_PKEY\s0 structure assigned an \s-1EC_KEY\s0 structure referen
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 The \fId2i_PrivateKey()\fR, \fId2i_AutoPrivateKey()\fR, \fId2i_PrivateKey_bio()\fR, \fId2i_PrivateKey_fp()\fR,
-\&\fId2i_PublicKey()\fR, \fId2i_KeyParams()\fR and \fId2i_KeyParams_bio()\fR functions return a valid
-\&\fB\s-1EVP_KEY\s0\fR structure or \fB\s-1NULL\s0\fR if an error occurs. The error code can be
-obtained by calling \fIERR_get_error\fR\|(3).
+and \fId2i_PublicKey()\fR functions return a valid \fB\s-1EVP_KEY\s0\fR structure or \fB\s-1NULL\s0\fR if an
+error occurs. The error code can be obtained by calling \fIERR_get_error\fR\|(3).
 .PP
-\&\fIi2d_PrivateKey()\fR, \fIi2d_PublicKey()\fR, \fIi2d_KeyParams()\fR \fIi2d_KeyParams_bio()\fR return
-the number of bytes successfully encoded or a negative value if an error occurs.
-The error code can be obtained by calling \fIERR_get_error\fR\|(3).
+\&\fIi2d_PrivateKey()\fR and \fIi2d_PublicKey()\fR return the number of bytes successfully
+encoded or a negative value if an error occurs. The error code can be obtained
+by calling \fIERR_get_error\fR\|(3).
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIcrypto\fR\|(7),
@@ -205,7 +194,7 @@ The error code can be obtained by calling \fIERR_get_error\fR\|(3).
 .IX Header "COPYRIGHT"
 Copyright 2017\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

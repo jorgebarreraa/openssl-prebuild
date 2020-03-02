@@ -34,9 +34,8 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>BN_rand_ex, BN_rand, BN_priv_rand_ex, BN_priv_rand, BN_pseudo_rand,
-BN_rand_range_ex, BN_rand_range, BN_priv_rand_range_ex, BN_priv_rand_range,
-BN_pseudo_rand_range
+<p>BN_rand, BN_priv_rand, BN_pseudo_rand,
+BN_rand_range, BN_priv_rand_range, BN_pseudo_rand_range
 - generate pseudo-random number</p>
 <p>
 </p>
@@ -45,18 +44,14 @@ BN_pseudo_rand_range
 <pre>
  #include &lt;openssl/bn.h&gt;</pre>
 <pre>
- int BN_rand_ex(BIGNUM *rnd, int bits, int top, int bottom, BN_CTX *ctx);
  int BN_rand(BIGNUM *rnd, int bits, int top, int bottom);</pre>
 <pre>
- int BN_priv_rand_ex(BIGNUM *rnd, int bits, int top, int bottom, BN_CTX *ctx);
  int BN_priv_rand(BIGNUM *rnd, int bits, int top, int bottom);</pre>
 <pre>
  int BN_pseudo_rand(BIGNUM *rnd, int bits, int top, int bottom);</pre>
 <pre>
- int BN_rand_range_ex(BIGNUM *rnd, BIGNUM *range, BN_CTX *ctx);
  int BN_rand_range(BIGNUM *rnd, BIGNUM *range);</pre>
 <pre>
- int BN_priv_rand_range_ex(BIGNUM *rnd, BIGNUM *range, BN_CTX *ctx);
  int BN_priv_rand_range(BIGNUM *rnd, BIGNUM *range);</pre>
 <pre>
  int BN_pseudo_rand_range(BIGNUM *rnd, BIGNUM *range);</pre>
@@ -64,10 +59,8 @@ BN_pseudo_rand_range
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>BN_rand_ex()</code> generate a cryptographically strong pseudo-random
-number of <strong>bits</strong> in length and stores it in <strong>rnd</strong> using the random number
-generator for the library context associated with <strong>ctx</strong>. The parameter <strong>ctx</strong>
-may be NULL in which case the default library context is used.
+<p><code>BN_rand()</code> generates a cryptographically strong pseudo-random number of
+<strong>bits</strong> in length and stores it in <strong>rnd</strong>.
 If <strong>bits</strong> is less than zero, or too small to
 accommodate the requirements specified by the <strong>top</strong> and <strong>bottom</strong>
 parameters, an error is returned.
@@ -81,17 +74,10 @@ numbers will always have 2*<strong>bits</strong> length.
 If <strong>bottom</strong> is <strong>BN_RAND_BOTTOM_ODD</strong>, the number will be odd; if it
 is <strong>BN_RAND_BOTTOM_ANY</strong> it can be odd or even.
 If <strong>bits</strong> is 1 then <strong>top</strong> cannot also be <strong>BN_RAND_FLG_TOPTWO</strong>.</p>
-<p><code>BN_rand()</code> is the same as <code>BN_rand_ex()</code> except that the default library context
-is always used.</p>
-<p><code>BN_rand_range_ex()</code> generates a cryptographically strong pseudo-random
-number <strong>rnd</strong> in the range 0 &lt;= <strong>rnd</strong> &lt; <strong>range</strong> using the random number
-generator for the library context associated with <strong>ctx</strong>. The parameter <strong>ctx</strong>
-may be NULL in which case the default library context is used.</p>
-<p><code>BN_rand_range()</code> is the same as <code>BN_rand_range_ex()</code> except that the default
-library context is always used.</p>
-<p><code>BN_priv_rand_ex()</code>, <code>BN_priv_rand()</code>, <code>BN_priv_rand_rand_ex()</code> and
-<code>BN_priv_rand_range()</code> have the same semantics as <code>BN_rand_ex()</code>, <code>BN_rand()</code>,
-<code>BN_rand_range_ex()</code> and <code>BN_rand_range()</code> respectively.  They are intended to be
+<p><code>BN_rand_range()</code> generates a cryptographically strong pseudo-random
+number <strong>rnd</strong> in the range 0 &lt;= <strong>rnd</strong> &lt; <strong>range</strong>.</p>
+<p><code>BN_priv_rand()</code> and <code>BN_priv_rand_range()</code> have the same semantics as
+<code>BN_rand()</code> and <code>BN_rand_range()</code> respectively.  They are intended to be
 used for generating values that should remain private, and mirror the
 same difference between <em>RAND_bytes(3)</em> and <em>RAND_priv_bytes(3)</em>.</p>
 <p>
@@ -133,17 +119,13 @@ a future release.</p>
 <p>The
 <code>BN_priv_rand()</code> and <code>BN_priv_rand_range()</code> functions were added in OpenSSL 1.1.1.</p>
 </li>
-<li>
-<p>The <code>BN_rand_ex()</code>, <code>BN_priv_rand_ex()</code>, <code>BN_rand_range_ex()</code> and
-<code>BN_priv_rand_range_ex()</code> functions were added in OpenSSL 3.0.</p>
-</li>
 </ul>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

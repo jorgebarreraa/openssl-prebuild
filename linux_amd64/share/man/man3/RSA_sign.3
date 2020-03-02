@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "RSA_SIGN 3"
-.TH RSA_SIGN 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RSA_SIGN 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -135,13 +135,7 @@ RSA_sign, RSA_verify \- RSA signatures
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/rsa.h>
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 2
+\&
 \& int RSA_sign(int type, const unsigned char *m, unsigned int m_len,
 \&              unsigned char *sigret, unsigned int *siglen, RSA *rsa);
 \&
@@ -150,10 +144,6 @@ Deprecated since OpenSSL 3.0, can be hidden entirely by defining
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-All of the functions described on this page are deprecated.
-Applications should instead use \fIEVP_PKEY_sign_init\fR\|(3), \fIEVP_PKEY_sign\fR\|(3),
-\&\fIEVP_PKEY_verify_init\fR\|(3) and \fIEVP_PKEY_verify\fR\|(3).
-.PP
 \&\fIRSA_sign()\fR signs the message digest \fBm\fR of size \fBm_len\fR using the
 private key \fBrsa\fR using RSASSA\-PKCS1\-v1_5 as specified in \s-1RFC\s0 3447. It
 stores the signature in \fBsigret\fR and the signature size in \fBsiglen\fR.
@@ -187,14 +177,11 @@ The error codes can be obtained by \fIERR_get_error\fR\|(3).
 \&\fIERR_get_error\fR\|(3),
 \&\fIRSA_private_encrypt\fR\|(3),
 \&\fIRSA_public_decrypt\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-All of these functions were deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

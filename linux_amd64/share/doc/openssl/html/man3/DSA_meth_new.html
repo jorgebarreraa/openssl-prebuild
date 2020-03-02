@@ -48,9 +48,6 @@ DSA_meth_set_keygen - Routines to build up DSA methods</p>
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/dsa.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  DSA_METHOD *DSA_meth_new(const char *name, int flags);</pre>
 <pre>
@@ -123,12 +120,10 @@ DSA_meth_set_keygen - Routines to build up DSA methods</p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated.
-Applications and extension implementations should instead use the
-OSSL_PROVIDER APIs.</p>
 <p>The <strong>DSA_METHOD</strong> type is a structure used for the provision of custom DSA
 implementations. It provides a set of functions used by OpenSSL for the
-implementation of the various DSA capabilities.</p>
+implementation of the various DSA capabilities. See the <a href="/man1/dsa.html">the dsa manpage</a> page for more
+information.</p>
 <p><code>DSA_meth_new()</code> creates a new <strong>DSA_METHOD</strong> structure. It should be given a
 unique <strong>name</strong> and a set of <strong>flags</strong>. The <strong>name</strong> should be a NULL terminated
 string, which will be duplicated and stored in the <strong>DSA_METHOD</strong> object. It is
@@ -223,14 +218,13 @@ set.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>The functions described here were deprecated in OpenSSL 3.0.</p>
 <p>The functions described here were added in OpenSSL 1.1.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

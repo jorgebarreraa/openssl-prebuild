@@ -66,11 +66,7 @@ PEM_write_bio_PKCS8_PRIV_KEY_INFO,
 PEM_read_SSL_SESSION,
 PEM_read_bio_SSL_SESSION,
 PEM_write_SSL_SESSION,
-PEM_write_bio_SSL_SESSION,
-PEM_read_X509_PUBKEY,
-PEM_read_bio_X509_PUBKEY,
-PEM_write_X509_PUBKEY,
-PEM_write_bio_X509_PUBKEY
+PEM_write_bio_SSL_SESSION
 - PEM object encoding routines</p>
 <p>
 </p>
@@ -89,22 +85,20 @@ PEM_write_bio_X509_PUBKEY
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>In the description below, <strong><em>TYPE</em></strong> is used
-as a placeholder for any of the OpenSSL datatypes, such as <strong>X509</strong>.
+<p>In the description below, <em>TYPE</em> is used
+as a placeholder for any of the OpenSSL datatypes, such as <em>X509</em>.
 The macro <strong>DECLARE_PEM_rw</strong> expands to the set of declarations shown in
 the next four lines of the synopsis.</p>
 <p>These routines convert between local instances of ASN1 datatypes and
 the PEM encoding.  For more information on the templates, see
 <em>ASN1_ITEM(3)</em>.  For more information on the lower-level routines used
 by the functions here, see <em>PEM_read(3)</em>.</p>
-<p><strong>PEM_read_<em>TYPE</em></strong>() reads a PEM-encoded object of <strong><em>TYPE</em></strong> from the file
-<em>fp</em> and returns it.  The <em>cb</em> and <em>u</em> parameters are as described in
+<p><code>PEM_read_TYPE()</code> reads a PEM-encoded object of <em>TYPE</em> from the file <strong>fp</strong>
+and returns it.  The <strong>cb</strong> and <strong>u</strong> parameters are as described in
 <em>pem_password_cb(3)</em>.</p>
-<p><strong>PEM_read_bio_<em>TYPE</em></strong>() is similar to <strong>PEM_read_<em>TYPE</em></strong>() but reads from
-the BIO <em>bp</em>.</p>
-<p><strong>PEM_write_<em>TYPE</em></strong>() writes the PEM encoding of the object <em>a</em> to the file
-<em>fp</em>.</p>
-<p><strong>PEM_write_bio_<em>TYPE</em></strong>() similarly writes to the BIO <em>bp</em>.</p>
+<p><code>PEM_read_bio_TYPE()</code> is similar to <code>PEM_read_TYPE()</code> but reads from the BIO <strong>bp</strong>.</p>
+<p><code>PEM_write_TYPE()</code> writes the PEM encoding of the object <strong>a</strong> to the file <strong>fp</strong>.</p>
+<p><code>PEM_write_bio_TYPE()</code> similarly writes to the BIO <strong>bp</strong>.</p>
 <p>
 </p>
 <hr />
@@ -116,11 +110,10 @@ It will simply be treated as a byte sequence.</p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><strong>PEM_read_<em>TYPE</em></strong>() and <strong>PEM_read_bio_<em>TYPE</em></strong>() return a pointer to an
-allocated object, which should be released by calling <strong><em>TYPE</em>_free</strong>(), or
-NULL on error.</p>
-<p><strong>PEM_write_<em>TYPE</em></strong>() and <strong>PEM_write_bio_<em>TYPE</em></strong>() return the number of bytes
-written or zero on error.</p>
+<p><code>PEM_read_TYPE()</code> and <code>PEM_read_bio_TYPE()</code> return a pointer to an allocated
+object, which should be released by calling <code>TYPE_free()</code>, or NULL on error.</p>
+<p><code>PEM_write_TYPE()</code> and <code>PEM_write_bio_TYPE()</code> return the number of bytes written
+or zero on error.</p>
 <p>
 </p>
 <hr />
@@ -132,7 +125,7 @@ written or zero on error.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 1998-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

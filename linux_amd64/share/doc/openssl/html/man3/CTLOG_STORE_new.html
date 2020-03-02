@@ -59,8 +59,8 @@ logs). The list can be loaded from one or more files and then searched by LogID
 <p><code>CTLOG_STORE_new()</code> creates an empty list of CT logs. This is then populated
 by <code>CTLOG_STORE_load_default_file()</code> or <code>CTLOG_STORE_load_file()</code>.
 <code>CTLOG_STORE_load_default_file()</code> loads from the default file, which is named
-<em class="file">ct_log_list.cnf</em> in OPENSSLDIR (see the output of <em>openssl-version(1)</em>).
-This can be overridden using an environment variable named <strong>CTLOG_FILE</strong>.
+&quot;ct_log_list.cnf&quot; in OPENSSLDIR (see the output of <a href="/man1/version.html">the version manpage</a>). This can be
+overridden using an environment variable named &quot;CTLOG_FILE&quot;.
 <code>CTLOG_STORE_load_file()</code> loads from a caller-specified file path instead.
 Both of these functions append any loaded CT logs to the CTLOG_STORE.</p>
 <p>The expected format of the file is:</p>
@@ -107,7 +107,7 @@ all CT logs in the file are successfully parsed and loaded, 0 otherwise.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

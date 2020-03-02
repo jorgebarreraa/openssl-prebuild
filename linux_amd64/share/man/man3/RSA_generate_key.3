@@ -124,43 +124,32 @@
 .\" ========================================================================
 .\"
 .IX Title "RSA_GENERATE_KEY 3"
-.TH RSA_GENERATE_KEY 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RSA_GENERATE_KEY 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-RSA_generate_key_ex, RSA_generate_key,
-RSA_generate_multi_prime_key \- generate RSA key pair
+RSA_generate_key_ex, RSA_generate_key, RSA_generate_multi_prime_key \- generate RSA key pair
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/rsa.h>
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 2
+\&
 \& int RSA_generate_key_ex(RSA *rsa, int bits, BIGNUM *e, BN_GENCB *cb);
 \& int RSA_generate_multi_prime_key(RSA *rsa, int bits, int primes, BIGNUM *e, BN_GENCB *cb);
 .Ve
 .PP
-Deprecated since OpenSSL 0.9.8, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
+Deprecated:
 .PP
-.Vb 2
+.Vb 4
+\& #if OPENSSL_API_COMPAT < 0x00908000L
 \& RSA *RSA_generate_key(int bits, unsigned long e,
 \&                       void (*callback)(int, int, void *), void *cb_arg);
+\& #endif
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-All of the functions described on this page are deprecated.
-Applications should instead use \fIEVP_PKEY_keygen_init\fR\|(3) and
-\&\fIEVP_PKEY_keygen\fR\|(3).
-.PP
 \&\fIRSA_generate_key_ex()\fR generates a 2\-prime \s-1RSA\s0 key pair and stores it in the
 \&\fB\s-1RSA\s0\fR structure provided in \fBrsa\fR. The pseudo-random number generator must
 be seeded prior to calling \fIRSA_generate_key_ex()\fR.
@@ -223,15 +212,13 @@ The error codes can be obtained by \fIERR_get_error\fR\|(3).
 \&\s-1\fIRAND\s0\fR\|(7)
 .SH "HISTORY"
 .IX Header "HISTORY"
-All of these functions were deprecated in OpenSSL 3.0.
-.PP
 \&\fIRSA_generate_key()\fR was deprecated in OpenSSL 0.9.8; use
 \&\fIRSA_generate_key_ex()\fR instead.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2000\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

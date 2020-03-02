@@ -36,8 +36,8 @@
 <h1><a name="name">NAME</a></h1>
 <p>SSL_CTX_set1_groups, SSL_CTX_set1_groups_list, SSL_set1_groups,
 SSL_set1_groups_list, SSL_get1_groups, SSL_get_shared_group,
-SSL_get_negotiated_group, SSL_CTX_set1_curves, SSL_CTX_set1_curves_list,
-SSL_set1_curves, SSL_set1_curves_list, SSL_get1_curves, SSL_get_shared_curve
+SSL_CTX_set1_curves, SSL_CTX_set1_curves_list, SSL_set1_curves,
+SSL_set1_curves_list, SSL_get1_curves, SSL_get_shared_curve
 - EC supported curve functions</p>
 <p>
 </p>
@@ -53,8 +53,7 @@ SSL_set1_curves, SSL_set1_curves_list, SSL_get1_curves, SSL_get_shared_curve
  int SSL_set1_groups_list(SSL *ssl, char *list);</pre>
 <pre>
  int SSL_get1_groups(SSL *ssl, int *groups);
- int SSL_get_shared_group(SSL *s, int n);
- int SSL_get_negotiated_group(SSL *s);</pre>
+ int SSL_get_shared_group(SSL *s, int n);</pre>
 <pre>
  int SSL_CTX_set1_curves(SSL_CTX *ctx, int *clist, int clistlen);
  int SSL_CTX_set1_curves_list(SSL_CTX *ctx, char *list);</pre>
@@ -74,15 +73,10 @@ least one group in the list.</p>
 groups in the array <strong>glist</strong>. The array consist of all NIDs of groups in
 preference order. For a TLS client the groups are used directly in the
 supported groups extension. For a TLS server the groups are used to
-determine the set of shared groups. Currently supported groups for
-<strong>TLSv1.3</strong> are <strong>NID_X9_62_prime256v1</strong>, <strong>NID_secp384r1</strong>, <strong>NID_secp521r1</strong>,
-<strong>NID_X25519</strong>, <strong>NID_X448</strong>, <strong>NID_ffdhe2048</strong>, <strong>NID_ffdhe3072</strong>,
-<strong>NID_ffdhe4096</strong>, <strong>NID_ffdhe6144</strong> and <strong>NID_ffdhe8192</strong>.</p>
+determine the set of shared groups.</p>
 <p>SSL_CTX_set1_groups_list() sets the supported groups for <strong>ctx</strong> to
 string <strong>list</strong>. The string is a colon separated list of group NIDs or
-names, for example &quot;P-521:P-384:P-256:X25519:ffdhe2048&quot;. Currently supported
-groups for <strong>TLSv1.3</strong> are <strong>P-256</strong>, <strong>P-384</strong>, <strong>P-521</strong>, <strong>X25519</strong>, <strong>X448</strong>,
-<strong>ffdhe2048</strong>, <strong>ffdhe3072</strong>, <strong>ffdhe4096</strong>, <strong>ffdhe6144</strong>, <strong>ffdhe8192</strong>.</p>
+names, for example &quot;P-521:P-384:P-256&quot;.</p>
 <p>SSL_set1_groups() and SSL_set1_groups_list() are similar except they set
 supported groups for the SSL structure <strong>ssl</strong>.</p>
 <p>SSL_get1_groups() returns the set of supported groups sent by a client
@@ -98,8 +92,6 @@ returned, which may be zero. Other than for diagnostic purposes,
 most applications will only be interested in the first shared group
 so <strong>n</strong> is normally set to zero. If the value <strong>n</strong> is out of range,
 NID_undef is returned.</p>
-<p><code>SSL_get_negotiated_group()</code> returns the negotiated group on a TLSv1.3 connection
-for key exchange. This can be called by either client or server.</p>
 <p>All these functions are implemented as macros.</p>
 <p>The curve functions are synonyms for the equivalently named group functions and
 are identical in every respect. They exist because, prior to TLS1.3, there was
@@ -125,28 +117,23 @@ is no shared group <strong>n</strong>; or the total number of shared groups if <
 is -1.</p>
 <p>When called on a client <strong>ssl</strong>, <code>SSL_get_shared_group()</code> has no meaning and
 returns -1.</p>
-<p><code>SSL_get_negotiated_group()</code> returns the NID of the negotiated group on a
-TLSv1.3 connection for key exchange. Or it returns NID_undef if no negotiated
-group.</p>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>ssl(7)</em>,
-<em>SSL_CTX_add_extra_chain_cert(3)</em></p>
+<p><em>SSL_CTX_add_extra_chain_cert(3)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
 <p>The curve functions were added in OpenSSL 1.0.2. The equivalent group
-functions were added in OpenSSL 1.1.1. The <code>SSL_get_negotiated_group()</code> function
-was added in OpenSSL 3.0.0.</p>
+functions were added in OpenSSL 1.1.1.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2013-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

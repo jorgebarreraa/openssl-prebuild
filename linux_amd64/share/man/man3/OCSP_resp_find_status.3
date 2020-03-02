@@ -124,24 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "OCSP_RESP_FIND_STATUS 3"
-.TH OCSP_RESP_FIND_STATUS 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH OCSP_RESP_FIND_STATUS 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-OCSP_resp_get0_certs,
-OCSP_resp_get0_signer,
-OCSP_resp_get0_id,
-OCSP_resp_get1_id,
-OCSP_resp_get0_produced_at,
-OCSP_resp_get0_signature,
-OCSP_resp_get0_tbs_sigalg,
-OCSP_resp_get0_respdata,
-OCSP_resp_find_status, OCSP_resp_count, OCSP_resp_get0, OCSP_resp_find,
-OCSP_single_get0_status, OCSP_check_validity,
-OCSP_basic_verify
-\&\- OCSP response utility functions
+OCSP_resp_get0_certs, OCSP_resp_get0_signer, OCSP_resp_get0_id, OCSP_resp_get1_id, OCSP_resp_get0_produced_at, OCSP_resp_get0_signature, OCSP_resp_get0_tbs_sigalg, OCSP_resp_get0_respdata, OCSP_resp_find_status, OCSP_resp_count, OCSP_resp_get0, OCSP_resp_find, OCSP_single_get0_status, OCSP_check_validity, OCSP_basic_verify \&\- OCSP response utility functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -240,7 +229,7 @@ no freeing of the results is necessary.
 .PP
 \&\fIOCSP_check_validity()\fR checks the validity of \fBthisupd\fR and \fBnextupd\fR values
 which will be typically obtained from \fIOCSP_resp_find_status()\fR or
-\&\fIOCSP_single_get0_status()\fR. If \fBsec\fR is nonzero it indicates how many seconds
+\&\fIOCSP_single_get0_status()\fR. If \fBsec\fR is non-zero it indicates how many seconds
 leeway should be allowed in the check. If \fBmaxsec\fR is positive it indicates
 the maximum age of \fBthisupd\fR in seconds.
 .PP
@@ -293,7 +282,7 @@ can then take appropriate action based on the status of the certificate.
 .PP
 An \s-1OCSP\s0 response for a certificate contains \fBthisUpdate\fR and \fBnextUpdate\fR
 fields. Normally the current time should be between these two values. To
-account for clock skew the \fBmaxsec\fR field can be set to nonzero in
+account for clock skew the \fBmaxsec\fR field can be set to non-zero in
 \&\fIOCSP_check_validity()\fR. Some responders do not set the \fBnextUpdate\fR field, this
 would otherwise mean an ancient response would be considered valid: the
 \&\fBmaxsec\fR parameter to \fIOCSP_check_validity()\fR can be used to limit the permitted
@@ -315,7 +304,7 @@ parameters can be set to \s-1NULL\s0 if their value is not required.
 .IX Header "COPYRIGHT"
 Copyright 2015\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

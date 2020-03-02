@@ -124,17 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "DH_GET0_PQG 3"
-.TH DH_GET0_PQG 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH DH_GET0_PQG 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-DH_get0_pqg, DH_set0_pqg, DH_get0_key, DH_set0_key,
-DH_get0_p, DH_get0_q, DH_get0_g,
-DH_get0_priv_key, DH_get0_pub_key,
-DH_clear_flags, DH_test_flags, DH_set_flags, DH_get0_engine,
-DH_get_length, DH_set_length \- Routines for getting and setting data in a DH object
+DH_get0_pqg, DH_set0_pqg, DH_get0_key, DH_set0_key, DH_get0_p, DH_get0_q, DH_get0_g, DH_get0_priv_key, DH_get0_pub_key, DH_clear_flags, DH_test_flags, DH_set_flags, DH_get0_engine, DH_get_length, DH_set_length \- Routines for getting and setting data in a DH object
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -154,13 +150,6 @@ DH_get_length, DH_set_length \- Routines for getting and setting data in a DH ob
 \& void DH_clear_flags(DH *dh, int flags);
 \& int DH_test_flags(const DH *dh, int flags);
 \& void DH_set_flags(DH *dh, int flags);
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 3
 \& ENGINE *DH_get0_engine(DH *d);
 \& long DH_get_length(const DH *dh);
 \& int DH_set_length(DH *dh, long length);
@@ -213,13 +202,12 @@ zero if none of the flags are set. \fIDH_clear_flags()\fR clears the specified f
 within the \s-1DH\s0 object.
 .PP
 \&\fIDH_get0_engine()\fR returns a handle to the \s-1ENGINE\s0 that has been set for this \s-1DH\s0
-object, or \s-1NULL\s0 if no such \s-1ENGINE\s0 has been set. This function is deprecated.
+object, or \s-1NULL\s0 if no such \s-1ENGINE\s0 has been set.
 .PP
 The \fIDH_get_length()\fR and \fIDH_set_length()\fR functions get and set the optional
-length parameter associated with this \s-1DH\s0 object. If the length is nonzero then
+length parameter associated with this \s-1DH\s0 object. If the length is non-zero then
 it is used, otherwise it is ignored. The \fBlength\fR parameter indicates the
-length of the secret exponent (private key) in bits. These functions are
-deprecated.
+length of the secret exponent (private key) in bits.
 .SH "NOTES"
 .IX Header "NOTES"
 Values retrieved with \fIDH_get0_key()\fR are owned by the \s-1DH\s0 object used
@@ -246,15 +234,12 @@ or zero if no such length has been explicitly set.
 \&\fIDH_set_method\fR\|(3), \fIDH_size\fR\|(3), \fIDH_meth_new\fR\|(3)
 .SH "HISTORY"
 .IX Header "HISTORY"
-The \fIDH_get0_engine()\fR, \fIDH_get_length()\fR and \fIDH_set_length()\fR functions were
-deprecated in OpenSSL 3.0.
-.PP
 The functions described here were added in OpenSSL 1.1.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2016\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

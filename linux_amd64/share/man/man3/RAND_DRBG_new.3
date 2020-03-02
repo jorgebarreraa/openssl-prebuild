@@ -124,40 +124,22 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_DRBG_NEW 3"
-.TH RAND_DRBG_NEW 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_DRBG_NEW 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-RAND_DRBG_new_ex,
-RAND_DRBG_new,
-RAND_DRBG_secure_new_ex,
-RAND_DRBG_secure_new,
-RAND_DRBG_set,
-RAND_DRBG_set_defaults,
-RAND_DRBG_instantiate,
-RAND_DRBG_uninstantiate,
-RAND_DRBG_free
-\&\- initialize and cleanup a RAND_DRBG instance
+RAND_DRBG_new, RAND_DRBG_secure_new, RAND_DRBG_set, RAND_DRBG_set_defaults, RAND_DRBG_instantiate, RAND_DRBG_uninstantiate, RAND_DRBG_free \&\- initialize and cleanup a RAND_DRBG instance
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/rand_drbg.h>
 \&
-\& RAND_DRBG *RAND_DRBG_new_ex(OPENSSL_CTX *ctx,
-\&                             int type,
-\&                             unsigned int flags,
-\&                             RAND_DRBG *parent);
 \&
 \& RAND_DRBG *RAND_DRBG_new(int type,
 \&                          unsigned int flags,
 \&                          RAND_DRBG *parent);
-\&
-\& RAND_DRBG *RAND_DRBG_secure_new_ex(OPENSSL_CTX *ctx,
-\&                                    int type,
-\&                                    unsigned int flags,
-\&                                    RAND_DRBG *parent);
 \&
 \& RAND_DRBG *RAND_DRBG_secure_new(int type,
 \&                                 unsigned int flags,
@@ -177,53 +159,25 @@ RAND_DRBG_free
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-\&\fIRAND_DRBG_new_ex()\fR and \fIRAND_DRBG_secure_new_ex()\fR
+\&\fIRAND_DRBG_new()\fR and \fIRAND_DRBG_secure_new()\fR
 create a new \s-1DRBG\s0 instance of the given \fBtype\fR, allocated from the heap resp.
-the secure heap, for the given \s-1OPENSSL_CTX\s0 <ctx>
-(using \fIOPENSSL_zalloc()\fR resp. \fIOPENSSL_secure_zalloc()\fR). The <ctx> parameter can
-be \s-1NULL\s0 in which case the default \s-1OPENSSL_CTX\s0 is used. \fIRAND_DRBG_new()\fR and
-\&\fIRAND_DRBG_secure_new()\fR are the same as \fIRAND_DRBG_new_ex()\fR and
-\&\fIRAND_DRBG_secure_new_ex()\fR except that the default \s-1OPENSSL_CTX\s0 is always used.
+the secure heap
+(using \fIOPENSSL_zalloc()\fR resp. \fIOPENSSL_secure_zalloc()\fR).
 .PP
 \&\fIRAND_DRBG_set()\fR initializes the \fBdrbg\fR with the given \fBtype\fR and \fBflags\fR.
 .PP
 \&\fIRAND_DRBG_set_defaults()\fR sets the default \fBtype\fR and \fBflags\fR for new \s-1DRBG\s0
 instances.
 .PP
-The \s-1DRBG\s0 types are AES-CTR, \s-1HMAC\s0 and \s-1HASH\s0 so \fBtype\fR can be one of the
-following values:
-.PP
-NID_aes_128_ctr, NID_aes_192_ctr, NID_aes_256_ctr, NID_sha1, NID_sha224,
-NID_sha256, NID_sha384, NID_sha512, NID_sha512_224, NID_sha512_256,
-NID_sha3_224, NID_sha3_256, NID_sha3_384 or NID_sha3_512.
-.PP
-If this method is not called then the default type is given by NID_aes_256_ctr
-and the default flags are zero.
-.PP
+Currently, all \s-1DRBG\s0 types are based on AES-CTR, so \fBtype\fR can be one of the
+following values: NID_aes_128_ctr, NID_aes_192_ctr, NID_aes_256_ctr.
 Before the \s-1DRBG\s0 can be used to generate random bits, it is necessary to set
 its type and to instantiate it.
 .PP
 The optional \fBflags\fR argument specifies a set of bit flags which can be
-joined using the | operator. The supported flags are:
-.IP "\s-1RAND_DRBG_FLAG_CTR_NO_DF\s0" 4
-.IX Item "RAND_DRBG_FLAG_CTR_NO_DF"
-Disables the use of the derivation function ctr_df. For an explanation,
-see [\s-1NIST\s0 \s-1SP\s0 800\-90A Rev. 1].
-.IP "\s-1RAND_DRBG_FLAG_HMAC\s0" 4
-.IX Item "RAND_DRBG_FLAG_HMAC"
-Enables use of \s-1HMAC\s0 instead of the \s-1HASH\s0 \s-1DRBG\s0.
-.IP "\s-1RAND_DRBG_FLAG_MASTER\s0" 4
-.IX Item "RAND_DRBG_FLAG_MASTER"
-.PD 0
-.IP "\s-1RAND_DRBG_FLAG_PUBLIC\s0" 4
-.IX Item "RAND_DRBG_FLAG_PUBLIC"
-.IP "\s-1RAND_DRBG_FLAG_PRIVATE\s0" 4
-.IX Item "RAND_DRBG_FLAG_PRIVATE"
-.PD
-These 3 flags can be used to set the individual \s-1DRBG\s0 types created. Multiple
-calls are required to set the types to different values. If none of these 3
-flags are used, then the same type and flags are used for all 3 DRBGs in the
-\&\fBdrbg\fR chain (<master>, <public> and <private>).
+joined using the | operator. Currently, the only flag is
+\&\s-1RAND_DRBG_FLAG_CTR_NO_DF\s0, which disables the use of a the derivation function
+ctr_df. For an explanation, see [\s-1NIST\s0 \s-1SP\s0 800\-90A Rev. 1].
 .PP
 If a \fBparent\fR instance is specified then this will be used instead of
 the default entropy source for reseeding the \fBdrbg\fR. It is said that the
@@ -241,9 +195,8 @@ clears the internal state of the \fBdrbg\fR and puts it back in the
 uninstantiated state.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fIRAND_DRBG_new_ex()\fR, \fIRAND_DRBG_new()\fR, \fIRAND_DRBG_secure_new_ex()\fR and
-\&\fIRAND_DRBG_secure_new()\fR return a pointer to a \s-1DRBG\s0 instance allocated on the
-heap, resp. secure heap.
+\&\fIRAND_DRBG_new()\fR and \fIRAND_DRBG_secure_new()\fR return a pointer to a \s-1DRBG\s0
+instance allocated on the heap, resp. secure heap.
 .PP
 \&\fIRAND_DRBG_set()\fR,
 \&\fIRAND_DRBG_instantiate()\fR, and
@@ -279,7 +232,7 @@ The \s-1RAND_DRBG\s0 functions were added in OpenSSL 1.1.1.
 .IX Header "COPYRIGHT"
 Copyright 2017\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

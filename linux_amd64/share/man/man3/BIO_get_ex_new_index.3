@@ -124,35 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "BIO_GET_EX_NEW_INDEX 3"
-.TH BIO_GET_EX_NEW_INDEX 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH BIO_GET_EX_NEW_INDEX 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-BIO_get_ex_new_index, BIO_set_ex_data, BIO_get_ex_data,
-BIO_set_app_data, BIO_get_app_data,
-DH_get_ex_new_index, DH_set_ex_data, DH_get_ex_data,
-DSA_get_ex_new_index, DSA_set_ex_data, DSA_get_ex_data,
-ECDH_get_ex_new_index, ECDH_set_ex_data, ECDH_get_ex_data,
-EC_KEY_get_ex_new_index, EC_KEY_set_ex_data, EC_KEY_get_ex_data,
-ENGINE_get_ex_new_index, ENGINE_set_ex_data, ENGINE_get_ex_data,
-RAND_DRBG_set_ex_data, RAND_DRBG_get_ex_data, RAND_DRBG_get_ex_new_index,
-RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data,
-RSA_set_app_data, RSA_get_app_data,
-SSL_get_ex_new_index, SSL_set_ex_data, SSL_get_ex_data,
-SSL_set_app_data, SSL_get_app_data,
-SSL_CTX_get_ex_new_index, SSL_CTX_set_ex_data, SSL_CTX_get_ex_data,
-SSL_CTX_set_app_data, SSL_CTX_get_app_data,
-SSL_SESSION_get_ex_new_index, SSL_SESSION_set_ex_data, SSL_SESSION_get_ex_data,
-SSL_SESSION_set_app_data, SSL_SESSION_get_app_data,
-UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data,
-UI_set_app_data, UI_get_app_data,
-X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data,
-X509_STORE_CTX_set_app_data, X509_STORE_CTX_get_app_data,
-X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data,
-X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data
-\&\- application\-specific data
+BIO_get_ex_new_index, BIO_set_ex_data, BIO_get_ex_data, ENGINE_get_ex_new_index, ENGINE_set_ex_data, ENGINE_get_ex_data, UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data, X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data, X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data, X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data, DH_get_ex_new_index, DH_set_ex_data, DH_get_ex_data, DSA_get_ex_new_index, DSA_set_ex_data, DSA_get_ex_data, ECDH_get_ex_new_index, ECDH_set_ex_data, ECDH_get_ex_data, EC_KEY_get_ex_new_index, EC_KEY_set_ex_data, EC_KEY_get_ex_data, RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data \&\- application\-specific data
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -166,9 +144,6 @@ X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data
 \& int TYPE_set_ex_data(TYPE *d, int idx, void *arg);
 \&
 \& void *TYPE_get_ex_data(TYPE *d, int idx);
-\&
-\& #define TYPE_set_app_data(TYPE *d, void *arg)
-\& #define TYPE_get_app_data(TYPE *d)
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -187,16 +162,6 @@ an offset into the opaque exdata part of the \s-1TYPE\s0 object.
 .PP
 \&\fITYPE_get_ex_data()\fR is a function that calls \fICRYPTO_get_ex_data()\fR with
 an offset into the opaque exdata part of the \s-1TYPE\s0 object.
-.PP
-For compatibility with previous releases, the exdata index of zero is
-reserved for \*(L"application data.\*(R" There are two convenience functions for
-this.
-\&\fITYPE_set_app_data()\fR is a macro that invokes \fITYPE_set_ex_data()\fR with
-\&\fBidx\fR set to zero.
-\&\fITYPE_get_app_data()\fR is a macro that invokes \fITYPE_get_ex_data()\fR with
-\&\fBidx\fR set to zero.
-Note that these functions are not defined for the \fB\s-1RAND_DRBG\s0\fR type because
-there are no backward compatibility concerns.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 \&\fITYPE_get_new_ex_index()\fR returns a new index on success or \-1 on error.
@@ -211,7 +176,7 @@ there are no backward compatibility concerns.
 .IX Header "COPYRIGHT"
 Copyright 2015\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

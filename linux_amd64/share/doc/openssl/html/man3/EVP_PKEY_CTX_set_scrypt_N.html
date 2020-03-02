@@ -64,7 +64,7 @@ EVP_PKEY_CTX_set_scrypt_maxmem_bytes
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>These functions are used to set up the necessary data to use the
 scrypt KDF.
-For more information on scrypt, see <em>EVP_KDF-SCRYPT(7)</em>.</p>
+For more information on scrypt, see <em>scrypt(7)</em>.</p>
 <p>EVP_PKEY_CTX_set1_scrypt_salt() sets the <strong>saltlen</strong> bytes long salt
 value.</p>
 <p><code>EVP_PKEY_CTX_set_scrypt_N()</code>, <code>EVP_PKEY_CTX_set_scrypt_r()</code> and
@@ -88,8 +88,6 @@ respectively.</p>
 </p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
-<p>There is a newer generic API for KDFs, <em>EVP_KDF(3)</em>, which is
-preferred over the EVP_PKEY method.</p>
 <p>The scrypt KDF also uses EVP_PKEY_CTX_set1_pbe_pass() as well as
 the value from the string controls &quot;pass&quot; and &quot;hexpass&quot;.
 See <em>EVP_PKEY_CTX_set1_pbe_pass(3)</em>.</p>
@@ -106,7 +104,7 @@ supported by the public key algorithm.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>EVP_KDF(3)</em>
+<p><em>scrypt(7)</em>,
 <em>EVP_PKEY_CTX_new(3)</em>,
 <em>EVP_PKEY_CTX_ctrl_str(3)</em>,
 <em>EVP_PKEY_derive(3)</em></p>
@@ -115,7 +113,7 @@ supported by the public key algorithm.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

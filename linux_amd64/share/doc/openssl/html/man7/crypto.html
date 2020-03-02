@@ -43,12 +43,12 @@
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>The OpenSSL crypto library (<code>libcrypto</code>) implements a wide range of
-cryptographic algorithms used in various Internet standards. The services
-provided by this library are used by the OpenSSL implementations of SSL, TLS
+<p>The OpenSSL <strong>crypto</strong> library implements a wide range of cryptographic
+algorithms used in various Internet standards. The services provided
+by this library are used by the OpenSSL implementations of SSL, TLS
 and S/MIME, and they have also been used to implement SSH, OpenPGP, and
 other cryptographic standards.</p>
-<p><code>libcrypto</code> consists of a number of sub-libraries that implement the
+<p><strong>libcrypto</strong> consists of a number of sub-libraries that implement the
 individual algorithms.</p>
 <p>The functionality includes symmetric encryption, public key
 cryptography and key agreement, certificate handling, cryptographic
@@ -65,10 +65,10 @@ various utilities.</p>
  int X509_add1_trust_object(X509 *x, const ASN1_OBJECT *obj);</pre>
 <p>The <strong>0</strong> version uses the supplied structure pointer directly
 in the parent and it will be freed up when the parent is freed.
-In the above example <em>crl</em> would be freed but <em>rev</em> would not.</p>
+In the above example <strong>crl</strong> would be freed but <strong>rev</strong> would not.</p>
 <p>The <strong>1</strong> function uses a copy of the supplied structure pointer
 (or in some cases increases its link count) in the parent and
-so both (<em>x</em> and <em>obj</em> above) should be freed up.</p>
+so both (<strong>x</strong> and <strong>obj</strong> above) should be freed up.</p>
 <p>
 </p>
 <hr />
@@ -84,7 +84,7 @@ so both (<em>x</em> and <em>obj</em> above) should be freed up.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

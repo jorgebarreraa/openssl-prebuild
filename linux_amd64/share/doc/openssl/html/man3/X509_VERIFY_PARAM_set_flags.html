@@ -64,7 +64,7 @@ X509_VERIFY_PARAM_set1_ip_asc
                                  unsigned long flags);
  int X509_VERIFY_PARAM_clear_flags(X509_VERIFY_PARAM *param,
                                    unsigned long flags);
- unsigned long X509_VERIFY_PARAM_get_flags(const X509_VERIFY_PARAM *param);</pre>
+ unsigned long X509_VERIFY_PARAM_get_flags(X509_VERIFY_PARAM *param);</pre>
 <pre>
  int X509_VERIFY_PARAM_set_inh_flags(X509_VERIFY_PARAM *param,
                                      uint32_t flags);
@@ -156,7 +156,7 @@ Security level 1 requires at least 80-bit-equivalent security and is broadly
 interoperable, though it will, for example, reject MD5 signatures or RSA keys
 shorter than 1024 bits.</p>
 <p>X509_VERIFY_PARAM_set1_host() sets the expected DNS hostname to
-<strong>name</strong> clearing any previously specified hostname.  If
+<strong>name</strong> clearing any previously specified host name or names.  If
 <strong>name</strong> is NULL, or empty the list of hostnames is cleared, and
 name checks are not performed on the peer certificate.  If <strong>name</strong>
 is NUL-terminated, <strong>namelen</strong> may be zero, otherwise <strong>namelen</strong>
@@ -279,7 +279,7 @@ before searching the provided untrusted certificates.
 Local issuer certificates are often more likely to satisfy local security
 requirements and lead to a locally trusted root.
 This is especially important when some certificates in the trust store have
-explicit trust settings (see &quot;TRUST SETTINGS&quot; in <em>openssl-x509(1)</em>).
+explicit trust settings (see &quot;TRUST SETTINGS&quot; in <em>x509(1)</em>).
 As of OpenSSL 1.1.0 this option is on by default.</p>
 <p>The <strong>X509_V_FLAG_NO_ALT_CHAINS</strong> flag suppresses checking for alternative
 chains.
@@ -362,7 +362,7 @@ connections associated with an <strong>SSL_CTX</strong> structure <strong>ctx</s
 <em>X509_check_host(3)</em>,
 <em>X509_check_email(3)</em>,
 <em>X509_check_ip(3)</em>,
-<em>openssl-x509(1)</em></p>
+<em>x509(1)</em></p>
 <p>
 </p>
 <hr />
@@ -375,8 +375,8 @@ and has no effect.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2009-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2009-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

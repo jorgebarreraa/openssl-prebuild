@@ -53,12 +53,12 @@
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>SSL_CTX_set_mode()</code> adds the mode set via bit-mask in <strong>mode</strong> to <strong>ctx</strong>.
+<p><code>SSL_CTX_set_mode()</code> adds the mode set via bitmask in <strong>mode</strong> to <strong>ctx</strong>.
 Options already set before are not cleared.
-<code>SSL_CTX_clear_mode()</code> removes the mode set via bit-mask in <strong>mode</strong> from <strong>ctx</strong>.</p>
-<p><code>SSL_set_mode()</code> adds the mode set via bit-mask in <strong>mode</strong> to <strong>ssl</strong>.
+<code>SSL_CTX_clear_mode()</code> removes the mode set via bitmask in <strong>mode</strong> from <strong>ctx</strong>.</p>
+<p><code>SSL_set_mode()</code> adds the mode set via bitmask in <strong>mode</strong> to <strong>ssl</strong>.
 Options already set before are not cleared.
-<code>SSL_clear_mode()</code> removes the mode set via bit-mask in <strong>mode</strong> from <strong>ssl</strong>.</p>
+<code>SSL_clear_mode()</code> removes the mode set via bitmask in <strong>mode</strong> from <strong>ssl</strong>.</p>
 <p><code>SSL_CTX_get_mode()</code> returns the mode set for <strong>ctx</strong>.</p>
 <p><code>SSL_get_mode()</code> returns the mode set for <strong>ssl</strong>.</p>
 <p>
@@ -138,22 +138,6 @@ in draft-ietf-tls-downgrade-scsv-00.</p>
 SSL_ERROR_WANT_ASYNC with this mode set if an asynchronous capable engine is
 used to perform cryptographic operations. See <em>SSL_get_error(3)</em>.</p>
 </dd>
-<dt><strong><a name="ssl_mode_no_ktls_tx" class="item">SSL_MODE_NO_KTLS_TX</a></strong></dt>
-
-<dd>
-<p>Disable the use of the kernel TLS egress data-path.
-By default kernel TLS is enabled if it is supported by the negotiated ciphersuites
-and extensions and OpenSSL has been compiled with support for it.
-The kernel TLS data-path implements the record layer,
-and the crypto algorithm. The kernel will utilize the best hardware
-available for crypto. Using the kernel data-path should reduce the memory
-footprint of OpenSSL because no buffering is required. Also, the throughput
-should improve because data copy is avoided when user data is encrypted into
-kernel memory instead of the usual encrypt than copy to kernel.</p>
-<p>Kernel TLS might not support all the features of OpenSSL. For instance,
-renegotiation, and setting the maximum fragment size is not possible as of
-Linux 4.20.</p>
-</dd>
 <dt><strong><a name="ssl_mode_dtls_sctp_label_length_bug" class="item">SSL_MODE_DTLS_SCTP_LABEL_LENGTH_BUG</a></strong></dt>
 
 <dd>
@@ -171,9 +155,9 @@ default since 1.1.1.</p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><code>SSL_CTX_set_mode()</code> and <code>SSL_set_mode()</code> return the new mode bit-mask
+<p><code>SSL_CTX_set_mode()</code> and <code>SSL_set_mode()</code> return the new mode bitmask
 after adding <strong>mode</strong>.</p>
-<p><code>SSL_CTX_get_mode()</code> and <code>SSL_get_mode()</code> return the current bit-mask.</p>
+<p><code>SSL_CTX_get_mode()</code> and <code>SSL_get_mode()</code> return the current bitmask.</p>
 <p>
 </p>
 <hr />
@@ -184,14 +168,13 @@ after adding <strong>mode</strong>.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>SSL_MODE_ASYNC was added in OpenSSL 1.1.0.
-SSL_MODE_NO_KTLS_TX was added in OpenSSL 3.0.</p>
+<p>SSL_MODE_ASYNC was added in OpenSSL 1.1.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

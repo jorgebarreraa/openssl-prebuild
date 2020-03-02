@@ -134,7 +134,7 @@ in case of success and 0 in case of failure. If OCSP_resp_get1_id() returns 0,
 no freeing of the results is necessary.</p>
 <p><code>OCSP_check_validity()</code> checks the validity of <strong>thisupd</strong> and <strong>nextupd</strong> values
 which will be typically obtained from <code>OCSP_resp_find_status()</code> or
-OCSP_single_get0_status(). If <strong>sec</strong> is nonzero it indicates how many seconds
+OCSP_single_get0_status(). If <strong>sec</strong> is non-zero it indicates how many seconds
 leeway should be allowed in the check. If <strong>maxsec</strong> is positive it indicates
 the maximum age of <strong>thisupd</strong> in seconds.</p>
 <p><code>OCSP_basic_verify()</code> checks that the basic response message <strong>bs</strong> is correctly
@@ -183,7 +183,7 @@ ID of interest and then check its validity using <code>OCSP_check_validity()</co
 can then take appropriate action based on the status of the certificate.</p>
 <p>An OCSP response for a certificate contains <strong>thisUpdate</strong> and <strong>nextUpdate</strong>
 fields. Normally the current time should be between these two values. To
-account for clock skew the <strong>maxsec</strong> field can be set to nonzero in
+account for clock skew the <strong>maxsec</strong> field can be set to non-zero in
 <code>OCSP_check_validity()</code>. Some responders do not set the <strong>nextUpdate</strong> field, this
 would otherwise mean an ancient response would be considered valid: the
 <strong>maxsec</strong> parameter to <code>OCSP_check_validity()</code> can be used to limit the permitted
@@ -207,7 +207,7 @@ parameters can be set to NULL if their value is not required.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

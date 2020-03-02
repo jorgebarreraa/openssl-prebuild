@@ -61,7 +61,7 @@
 <p><code>SSL_CTX_set_client_hello_cb()</code> sets the callback function, which is automatically
 called during the early stages of ClientHello processing on the server.
 The argument supplied when setting the callback is passed back to the
-callback at run time.  A callback that returns failure (0) will cause the
+callback at runtime.  A callback that returns failure (0) will cause the
 connection to terminate, and callbacks returning failure should indicate
 what alert value is to be sent in the <strong>al</strong> parameter.  A callback may
 also return a negative value to suspend the handshake, and the handshake
@@ -138,7 +138,7 @@ should not be assumed to be valid.</p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
 <p><em>ssl(7)</em>, <em>SSL_CTX_set_tlsext_servername_callback(3)</em>,
-<em>SSL_bytes_to_cipher_list(3)</em></p>
+<em>SSL_bytes_to_cipher_list</em></p>
 <p>
 </p>
 <hr />
@@ -152,8 +152,8 @@ were added in OpenSSL 1.1.1.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

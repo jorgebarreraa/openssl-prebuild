@@ -75,7 +75,7 @@ PEM_write_bio_PKCS7, PEM_write_PKCS7 - PEM routines</p>
                                    pem_password_cb *cb, void *u);
  EVP_PKEY *PEM_read_PrivateKey(FILE *fp, EVP_PKEY **x,
                                pem_password_cb *cb, void *u);
- int PEM_write_bio_PrivateKey(BIO *bp, const EVP_PKEY *x, const EVP_CIPHER *enc,
+ int PEM_write_bio_PrivateKey(BIO *bp, EVP_PKEY *x, const EVP_CIPHER *enc,
                               unsigned char *kstr, int klen,
                               pem_password_cb *cb, void *u);
  int PEM_write_bio_PrivateKey_traditional(BIO *bp, EVP_PKEY *x,
@@ -84,17 +84,18 @@ PEM_write_bio_PKCS7, PEM_write_PKCS7 - PEM routines</p>
                                           pem_password_cb *cb, void *u);
  int PEM_write_PrivateKey(FILE *fp, EVP_PKEY *x, const EVP_CIPHER *enc,
                           unsigned char *kstr, int klen,
-                          pem_password_cb *cb, void *u);
+                          pem_password_cb *cb, void *u);</pre>
+<pre>
  int PEM_write_bio_PKCS8PrivateKey(BIO *bp, EVP_PKEY *x, const EVP_CIPHER *enc,
                                    char *kstr, int klen,
                                    pem_password_cb *cb, void *u);
  int PEM_write_PKCS8PrivateKey(FILE *fp, EVP_PKEY *x, const EVP_CIPHER *enc,
                                char *kstr, int klen,
                                pem_password_cb *cb, void *u);
- int PEM_write_bio_PKCS8PrivateKey_nid(BIO *bp, const EVP_PKEY *x, int nid,
+ int PEM_write_bio_PKCS8PrivateKey_nid(BIO *bp, EVP_PKEY *x, int nid,
                                        char *kstr, int klen,
                                        pem_password_cb *cb, void *u);
- int PEM_write_PKCS8PrivateKey_nid(FILE *fp, const EVP_PKEY *x, int nid,
+ int PEM_write_PKCS8PrivateKey_nid(FILE *fp, EVP_PKEY *x, int nid,
                                    char *kstr, int klen,
                                    pem_password_cb *cb, void *u);</pre>
 <pre>
@@ -201,9 +202,9 @@ by header lines.</p>
 <p>For more details about the meaning of arguments see the
 <strong>PEM FUNCTION ARGUMENTS</strong> section.</p>
 <p>Each operation has four functions associated with it. For
-brevity the term &quot;<strong><em>TYPE</em></strong> functions&quot; will be used below to collectively
-refer to the <strong>PEM_read_bio_<em>TYPE</em></strong>(), <strong>PEM_read_<em>TYPE</em></strong>(),
-<strong>PEM_write_bio_<em>TYPE</em></strong>(), and <strong>PEM_write_<em>TYPE</em></strong>() functions.</p>
+brevity the term &quot;<strong>TYPE</strong> functions&quot; will be used below to collectively
+refer to the <code>PEM_read_bio_TYPE()</code>, <code>PEM_read_TYPE()</code>,
+<code>PEM_write_bio_TYPE()</code>, and <code>PEM_write_TYPE()</code> functions.</p>
 <p>The <strong>PrivateKey</strong> functions read or write a private key in PEM format using an
 EVP_PKEY structure. The write routines use PKCS#8 private key format and are
 equivalent to PEM_write_bio_PKCS8PrivateKey().The read functions transparently
@@ -213,15 +214,15 @@ handle traditional and PKCS#8 format encrypted and unencrypted keys.</p>
 be used for compatibility with legacy programs.</p>
 <p>PEM_write_bio_PKCS8PrivateKey() and PEM_write_PKCS8PrivateKey() write a private
 key in an EVP_PKEY structure in PKCS#8 EncryptedPrivateKeyInfo format using
-PKCS#5 v2.0 password based encryption algorithms. The <em>cipher</em> argument
+PKCS#5 v2.0 password based encryption algorithms. The <strong>cipher</strong> argument
 specifies the encryption algorithm to use: unlike some other PEM routines the
 encryption is applied at the PKCS#8 level and not in the PEM headers. If
-<em>cipher</em> is NULL then no encryption is used and a PKCS#8 PrivateKeyInfo
+<strong>cipher</strong> is NULL then no encryption is used and a PKCS#8 PrivateKeyInfo
 structure is used instead.</p>
 <p>PEM_write_bio_PKCS8PrivateKey_nid() and PEM_write_PKCS8PrivateKey_nid()
 also write out a private key as a PKCS#8 EncryptedPrivateKeyInfo however
 it uses PKCS#5 v1.5 or PKCS#12 encryption algorithms instead. The algorithm
-to use is specified in the <em>nid</em> parameter and should be the NID of the
+to use is specified in the <strong>nid</strong> parameter and should be the NID of the
 corresponding OBJECT IDENTIFIER (see NOTES section).</p>
 <p>The <strong>PUBKEY</strong> functions process a public key using an EVP_PKEY
 structure. The public key is encoded as a SubjectPublicKeyInfo
@@ -276,30 +277,30 @@ structure.</p>
 <hr />
 <h1><a name="pem_function_arguments">PEM FUNCTION ARGUMENTS</a></h1>
 <p>The PEM functions have many common arguments.</p>
-<p>The <em>bp</em> BIO parameter (if present) specifies the BIO to read from
+<p>The <strong>bp</strong> BIO parameter (if present) specifies the BIO to read from
 or write to.</p>
-<p>The <em>fp</em> FILE parameter (if present) specifies the FILE pointer to
+<p>The <strong>fp</strong> FILE parameter (if present) specifies the FILE pointer to
 read from or write to.</p>
-<p>The PEM read functions all take an argument <em><strong>TYPE</strong> **x</em> and return
-a <em><strong>TYPE</strong> *</em> pointer. Where <em><strong>TYPE</strong></em> is whatever structure the function
-uses. If <em>x</em> is NULL then the parameter is ignored. If <em>x</em> is not
-NULL but <em>*x</em> is NULL then the structure returned will be written
-to <em>*x</em>. If neither <em>x</em> nor <em>*x</em> is NULL then an attempt is made
-to reuse the structure at <em>*x</em> (but see BUGS and EXAMPLES sections).
-Irrespective of the value of <em>x</em> a pointer to the structure is always
+<p>The PEM read functions all take an argument <strong>TYPE **x</strong> and return
+a <strong>TYPE *</strong> pointer. Where <strong>TYPE</strong> is whatever structure the function
+uses. If <strong>x</strong> is NULL then the parameter is ignored. If <strong>x</strong> is not
+NULL but <strong>*x</strong> is NULL then the structure returned will be written
+to <strong>*x</strong>. If neither <strong>x</strong> nor <strong>*x</strong> is NULL then an attempt is made
+to reuse the structure at <strong>*x</strong> (but see BUGS and EXAMPLES sections).
+Irrespective of the value of <strong>x</strong> a pointer to the structure is always
 returned (or NULL if an error occurred).</p>
-<p>The PEM functions which write private keys take an <em>enc</em> parameter
+<p>The PEM functions which write private keys take an <strong>enc</strong> parameter
 which specifies the encryption algorithm to use, encryption is done
 at the PEM level. If this parameter is set to NULL then the private
 key is written in unencrypted form.</p>
-<p>The <em>cb</em> argument is the callback to use when querying for the pass
+<p>The <strong>cb</strong> argument is the callback to use when querying for the pass
 phrase used for encrypted PEM structures (normally only private keys).</p>
-<p>For the PEM write routines if the <em>kstr</em> parameter is not NULL then
-<em>klen</em> bytes at <em>kstr</em> are used as the passphrase and <em>cb</em> is
+<p>For the PEM write routines if the <strong>kstr</strong> parameter is not NULL then
+<strong>klen</strong> bytes at <strong>kstr</strong> are used as the passphrase and <strong>cb</strong> is
 ignored.</p>
-<p>If the <em>cb</em> parameters is set to NULL and the <em>u</em> parameter is not
-NULL then the <em>u</em> parameter is interpreted as a null terminated string
-to use as the passphrase. If both <em>cb</em> and <em>u</em> are NULL then the
+<p>If the <strong>cb</strong> parameters is set to NULL and the <strong>u</strong> parameter is not
+NULL then the <strong>u</strong> parameter is interpreted as a null terminated string
+to use as the passphrase. If both <strong>cb</strong> and <strong>u</strong> are NULL then the
 default callback routine is used which will typically prompt for the
 passphrase on the current terminal with echoing turned off.</p>
 <p>The default passphrase callback is sometimes inappropriate (for example
@@ -307,15 +308,15 @@ in a GUI application) so an alternative can be supplied. The callback
 routine has the following form:</p>
 <pre>
  int cb(char *buf, int size, int rwflag, void *u);</pre>
-<p><em>buf</em> is the buffer to write the passphrase to. <em>size</em> is the maximum
-length of the passphrase (i.e. the size of buf). <em>rwflag</em> is a flag
+<p><strong>buf</strong> is the buffer to write the passphrase to. <strong>size</strong> is the maximum
+length of the passphrase (i.e. the size of buf). <strong>rwflag</strong> is a flag
 which is set to 0 when reading and 1 when writing. A typical routine
 will ask the user to verify the passphrase (for example by prompting
-for it twice) if <em>rwflag</em> is 1. The <em>u</em> parameter has the same
-value as the <em>u</em> parameter passed to the PEM routine. It allows
+for it twice) if <strong>rwflag</strong> is 1. The <strong>u</strong> parameter has the same
+value as the <strong>u</strong> parameter passed to the PEM routine. It allows
 arbitrary data to be passed to the callback by the application
 (for example a window handle in a GUI application). The callback
-<em>must</em> return the number of characters in the passphrase or -1 if
+<strong>must</strong> return the number of characters in the passphrase or -1 if
 an error occurred.</p>
 <p>
 </p>
@@ -335,7 +336,7 @@ this:</p>
  X509 *x;</pre>
 <pre>
  PEM_read_bio_X509(bp, &amp;x, 0, NULL);</pre>
-<p>this is a bug because an attempt will be made to reuse the data at <em>x</em>
+<p>this is a bug because an attempt will be made to reuse the data at <strong>x</strong>
 which is an uninitialised pointer.</p>
 <p>These functions make no assumption regarding the pass phrase received from the
 password callback.
@@ -360,14 +361,14 @@ used by <code>EVP_get_cipherbyname()</code> and an initialization vector used by
 cipher encoded as a set of hexadecimal digits. After those two lines is
 the base64-encoded encrypted data.</p>
 <p>The encryption key is derived using <code>EVP_BytesToKey()</code>. The cipher's
-initialization vector is passed to <code>EVP_BytesToKey()</code> as the <em>salt</em>
+initialization vector is passed to <code>EVP_BytesToKey()</code> as the <strong>salt</strong>
 parameter. Internally, <strong>PKCS5_SALT_LEN</strong> bytes of the salt are used
 (regardless of the size of the initialization vector). The user's
-password is passed to <code>EVP_BytesToKey()</code> using the <em>data</em> and <em>datal</em>
+password is passed to <code>EVP_BytesToKey()</code> using the <strong>data</strong> and <strong>datal</strong>
 parameters. Finally, the library uses an iteration count of 1 for
 <code>EVP_BytesToKey()</code>.</p>
-<p>The <em>key</em> derived by <code>EVP_BytesToKey()</code> along with the original initialization
-vector is then used to decrypt the encrypted data. The <em>iv</em> produced by
+<p>The <strong>key</strong> derived by <code>EVP_BytesToKey()</code> along with the original initialization
+vector is then used to decrypt the encrypted data. The <strong>iv</strong> produced by
 <code>EVP_BytesToKey()</code> is not utilized or needed, and NULL should be passed to
 the function.</p>
 <p>The pseudo code to derive the key would look similar to:</p>
@@ -394,7 +395,7 @@ the function.</p>
 an existing structure. Therefore the following:</p>
 <pre>
  PEM_read_bio_X509(bp, &amp;x, 0, NULL);</pre>
-<p>where <em>x</em> already contains a valid certificate, may not work, whereas:</p>
+<p>where <strong>x</strong> already contains a valid certificate, may not work, whereas:</p>
 <pre>
  X509_free(x);
  x = PEM_read_bio_X509(bp, NULL, 0, NULL);</pre>
@@ -483,7 +484,7 @@ as they will be formally deprecated in a future releases.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

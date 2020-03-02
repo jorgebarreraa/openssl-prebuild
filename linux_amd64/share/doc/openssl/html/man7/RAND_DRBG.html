@@ -41,7 +41,7 @@
 
 		<li><a href="#automatic_reseeding">Automatic Reseeding</a></li>
 		<li><a href="#manual_reseeding">Manual Reseeding</a></li>
-		<li><a href="#entropy_input_and_additional_data">Entropy Input and Additional Data</a></li>
+		<li><a href="#entropy_input_vs__additional_data">Entropy Input vs. Additional Data</a></li>
 		<li><a href="#configuring_the_random_seed_source">Configuring the Random Seed Source</a></li>
 		<li><a href="#reseeding_the_master_drbg_with_automatic_seeding_enabled">Reseeding the master DRBG with automatic seeding enabled</a></li>
 		<li><a href="#reseeding_the_master_drbg_with_automatic_seeding_disabled">Reseeding the master DRBG with automatic seeding disabled</a></li>
@@ -236,10 +236,9 @@ reseeding of the DRBG with fresh entropy by setting the
 <p>The document [NIST SP 800-90C] describes prediction resistance requests
 in detail and imposes strict conditions on the entropy sources that are
 approved for providing prediction resistance.
-A request for prediction resistance can only be satisfied by pulling fresh
-entropy from a live entropy source (section 5.5.2 of [NIST SP 800-90C]).
-It is up to the user to ensure that a live entropy source is configured
-and is being used.</p>
+Since the default DRBG implementation does not have access to such an approved
+entropy source, a request for prediction resistance will currently always fail.
+In other words, prediction resistance is currently not supported yet by the DRBG.</p>
 <p>For the three shared DRBGs (and only for these) there is another way to
 reseed them manually:
 If <em>RAND_add(3)</em> is called with a positive <em>randomness</em> argument
@@ -250,7 +249,7 @@ call and reseed, pulling randomness from &lt;master&gt;.</p>
 previous OpenSSL versions to call <code>RAND_add()</code> before calling <code>RAND_bytes()</code>.</p>
 <p>
 </p>
-<h2><a name="entropy_input_and_additional_data">Entropy Input and Additional Data</a></h2>
+<h2><a name="entropy_input_vs__additional_data">Entropy Input vs. Additional Data</a></h2>
 <p>The DRBG distinguishes two different types of random input: <em>entropy</em>,
 which comes from a trusted source, and <em>additional input</em>',
 which can optionally be added by the user and is considered untrusted.
@@ -275,7 +274,7 @@ DRBG, depending on whether automatic reseeding is available or not.</p>
 pulls the necessary entropy from its source automatically.
 However, both calls are permitted, and do reseed the RNG.</p>
 <p><code>RAND_add()</code> can be used to add both kinds of random input, depending on the
-value of the <em>randomness</em> argument:</p>
+value of the <strong>randomness</strong> argument:</p>
 <dl>
 <dt><strong><a name="randomness_0" class="item">randomness == 0:</a></strong></dt>
 
@@ -298,12 +297,6 @@ In this case the missing randomness will be obtained by pulling random input
 from the trusted entropy sources.</p>
 </dd>
 </dl>
-<p>NOTE: Manual reseeding is *not allowed* in FIPS mode, because
-[NIST SP-800-90Ar1] mandates that entropy *shall not* be provided by
-the consuming application for instantiation (Section 9.1) or
-reseeding (Section 9.2). For that reason, the <em>randomness</em>
-argument is ignored and the random bytes provided by the <em>RAND_add(3)</em> and
-<em>RAND_seed(3)</em> calls are treated as additional data.</p>
 <p>
 </p>
 <h2><a name="reseeding_the_master_drbg_with_automatic_seeding_disabled">Reseeding the master DRBG with automatic seeding disabled</a></h2>
@@ -334,7 +327,7 @@ nonce during instantiation.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

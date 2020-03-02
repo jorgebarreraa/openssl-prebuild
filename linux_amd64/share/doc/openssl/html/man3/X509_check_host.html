@@ -54,7 +54,7 @@
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>The certificate matching functions are used to check whether a
-certificate matches a given hostname, email address, or IP address.
+certificate matches a given host name, email address, or IP address.
 The validity of the certificate and its trust level has to be checked by
 other means.</p>
 <p>X509_check_host() checks if the certificate Subject Alternative
@@ -151,7 +151,7 @@ NULs.</p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
 <p>Applications are encouraged to use X509_VERIFY_PARAM_set1_host()
-rather than explicitly calling <em>X509_check_host(3)</em>. Hostname
+rather than explicitly calling <em>X509_check_host(3)</em>. Host name
 checks may be out of scope with the DANE-EE(3) certificate usage,
 and the internal checks will be suppressed as appropriate when
 DANE support is enabled.</p>
@@ -175,7 +175,7 @@ DANE support is enabled.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2012-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -88,13 +88,13 @@ DH parameters can be reused, as the actual key is newly generated during
 the negotiation. The risk in reusing DH parameters is that an attacker
 may specialize on a very often used DH group. Applications should therefore
 generate their own DH parameters during the installation process using the
-openssl <em>openssl-dhparam(1)</em> application. This application
+openssl <em>dhparam(1)</em> application. This application
 guarantees that &quot;strong&quot; primes are used.</p>
 <p>Files dh2048.pem, and dh4096.pem in the 'apps' directory of the current
 version of the OpenSSL distribution contain the 'SKIP' DH parameters,
 which use safe primes and were generated verifiably pseudo-randomly.
 These files can be converted into C code using the <strong>-C</strong> option of the
-<em>openssl-dhparam(1)</em> application. Generation of custom DH
+<em>dhparam(1)</em> application. Generation of custom DH
 parameters during installation should still be preferred to stop an
 attacker from specializing on a commonly used group. File dh1024.pem
 contains old parameters that must not be used by applications.</p>
@@ -147,13 +147,13 @@ partly left out.)</p>
 <h1><a name="see_also">SEE ALSO</a></h1>
 <p><em>ssl(7)</em>, <em>SSL_CTX_set_cipher_list(3)</em>,
 <em>SSL_CTX_set_options(3)</em>,
-<em>openssl-ciphers(1)</em>, <em>openssl-dhparam(1)</em></p>
+<em>ciphers(1)</em>, <em>dhparam(1)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -94,7 +94,7 @@ BIO_meth_set_callback_ctrl - Routines to build up BIO methods</p>
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>The <strong>BIO_METHOD</strong> type is a structure used for the implementation of new BIO
 types. It provides a set of functions used by OpenSSL for the implementation
-of the various BIO capabilities. See the <em>bio(7)</em> page for more information.</p>
+of the various BIO capabilities. See the <a href="/man7/bio.html">the bio manpage</a> page for more information.</p>
 <p><code>BIO_meth_new()</code> creates a new <strong>BIO_METHOD</strong> structure. It should be given a
 unique integer <strong>type</strong> and a string that represents its <strong>name</strong>.
 Use <code>BIO_get_new_index()</code> to get the value for <strong>type</strong>.</p>
@@ -104,7 +104,7 @@ include <strong>BIO_TYPE_BUFFER</strong> and <strong>BIO_TYPE_CIPHER</strong>. F
 type which have the &quot;filter&quot; bit set (<strong>BIO_TYPE_FILTER</strong>). Source/sink BIOs
 should have the &quot;source/sink&quot; bit set (<strong>BIO_TYPE_SOURCE_SINK</strong>). File descriptor
 based BIOs (e.g. socket, fd, connect, accept etc) should additionally have the
-&quot;descriptor&quot; bit set (<strong>BIO_TYPE_DESCRIPTOR</strong>). See the <em>BIO_find_type(3)</em> page for
+&quot;descriptor&quot; bit set (<strong>BIO_TYPE_DESCRIPTOR</strong>). See the <a href="/man3/BIO_find_type.html">the BIO_find_type manpage</a> page for
 more information.</p>
 <p><code>BIO_meth_free()</code> destroys a <strong>BIO_METHOD</strong> structure and frees up any memory
 associated with it.</p>
@@ -134,7 +134,7 @@ page for more information). This function will be called in response to the
 application calling <code>BIO_gets()</code>. The parameters for the function have the same
 meaning as for <code>BIO_gets()</code>.</p>
 <p><code>BIO_meth_get_ctrl()</code> and <code>BIO_meth_set_ctrl()</code> get and set the function used for
-processing ctrl messages in the BIO respectively. See the <em>BIO_ctrl(3)</em> page for
+processing ctrl messages in the BIO respectively. See the <a href="/man3/BIO_ctrl.html">the BIO_ctrl manpage</a> page for
 more information. This function will be called in response to the application
 calling <code>BIO_ctrl()</code>. The parameters for the function have the same meaning as for
 <code>BIO_ctrl()</code>.</p>
@@ -168,7 +168,7 @@ if an error occurred.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>bio(7)</em>, <em>BIO_find_type(3)</em>, <em>BIO_ctrl(3)</em>, <em>BIO_read_ex(3)</em>, <em>BIO_new(3)</em></p>
+<p><a href="/man7/bio.html">the bio manpage</a>, <a href="/man3/BIO_find_type.html">the BIO_find_type manpage</a>, <a href="/man3/BIO_ctrl.html">the BIO_ctrl manpage</a>, <em>BIO_read_ex</em>, <a href="/man3/BIO_new.html">the BIO_new manpage</a></p>
 <p>
 </p>
 <hr />
@@ -179,7 +179,7 @@ if an error occurred.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

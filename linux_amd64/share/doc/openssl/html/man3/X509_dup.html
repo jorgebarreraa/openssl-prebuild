@@ -81,18 +81,12 @@ EDIPARTYNAME_new,
 ESS_CERT_ID_dup,
 ESS_CERT_ID_free,
 ESS_CERT_ID_new,
-ESS_CERT_ID_V2_dup,
-ESS_CERT_ID_V2_free,
-ESS_CERT_ID_V2_new,
 ESS_ISSUER_SERIAL_dup,
 ESS_ISSUER_SERIAL_free,
 ESS_ISSUER_SERIAL_new,
 ESS_SIGNING_CERT_dup,
 ESS_SIGNING_CERT_free,
 ESS_SIGNING_CERT_new,
-ESS_SIGNING_CERT_V2_dup,
-ESS_SIGNING_CERT_V2_free,
-ESS_SIGNING_CERT_V2_new,
 EXTENDED_KEY_USAGE_free,
 EXTENDED_KEY_USAGE_new,
 GENERAL_NAMES_free,
@@ -151,39 +145,6 @@ OCSP_SIGNATURE_free,
 OCSP_SIGNATURE_new,
 OCSP_SINGLERESP_free,
 OCSP_SINGLERESP_new,
-OSSL_CMP_ITAV_free,
-OSSL_CMP_MSG_it,
-OSSL_CMP_MSG_free,
-OSSL_CMP_PKIHEADER_free,
-OSSL_CMP_PKIHEADER_it,
-OSSL_CMP_PKIHEADER_new,
-OSSL_CMP_PKISI_free,
-OSSL_CMP_PKISI_new,
-OSSL_CMP_PKISTATUS_it,
-OSSL_CRMF_CERTID_free,
-OSSL_CRMF_CERTID_it,
-OSSL_CRMF_CERTID_new,
-OSSL_CRMF_CERTTEMPLATE_free,
-OSSL_CRMF_CERTTEMPLATE_it,
-OSSL_CRMF_CERTTEMPLATE_new,
-OSSL_CRMF_ENCRYPTEDVALUE_free,
-OSSL_CRMF_ENCRYPTEDVALUE_it,
-OSSL_CRMF_ENCRYPTEDVALUE_new,
-OSSL_CRMF_MSGS_free,
-OSSL_CRMF_MSGS_it,
-OSSL_CRMF_MSGS_new,
-OSSL_CRMF_MSG_free,
-OSSL_CRMF_MSG_it,
-OSSL_CRMF_MSG_new,
-OSSL_CRMF_PBMPARAMETER_free,
-OSSL_CRMF_PBMPARAMETER_it,
-OSSL_CRMF_PBMPARAMETER_new,
-OSSL_CRMF_PKIPUBLICATIONINFO_free,
-OSSL_CRMF_PKIPUBLICATIONINFO_it,
-OSSL_CRMF_PKIPUBLICATIONINFO_new,
-OSSL_CRMF_SINGLEPUBINFO_free,
-OSSL_CRMF_SINGLEPUBINFO_it,
-OSSL_CRMF_SINGLEPUBINFO_new,
 OTHERNAME_free,
 OTHERNAME_new,
 PBE2PARAM_free,
@@ -234,10 +195,10 @@ POLICY_CONSTRAINTS_free,
 POLICY_CONSTRAINTS_new,
 POLICY_MAPPING_free,
 POLICY_MAPPING_new,
-PROFESSION_INFOS_free,
-PROFESSION_INFOS_new,
 PROFESSION_INFO_free,
 PROFESSION_INFO_new,
+PROFESSION_INFOS_free,
+PROFESSION_INFOS_new,
 PROXY_CERT_INFO_EXTENSION_free,
 PROXY_CERT_INFO_EXTENSION_new,
 PROXY_POLICY_free,
@@ -327,15 +288,15 @@ X509_dup,
 <pre>
  extern const ASN1_ITEM TYPE_it;
  TYPE *TYPE_new(void);
- TYPE *TYPE_dup(const TYPE *a);
+ TYPE *TYPE_dup(TYPE *a);
  void TYPE_free(TYPE *a);
  int TYPE_print_ctx(BIO *out, TYPE *a, int indent, const ASN1_PCTX *pctx);</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>In the description below, <strong><em>TYPE</em></strong> is used
-as a placeholder for any of the OpenSSL datatypes, such as <strong>X509</strong>.</p>
+<p>In the description below, <em>TYPE</em> is used
+as a placeholder for any of the OpenSSL datatypes, such as <em>X509</em>.</p>
 <p>The OpenSSL ASN1 parsing library templates are like a data-driven bytecode
 interpreter.
 Every ASN1 object as a global variable, TYPE_it, that describes the item
@@ -346,29 +307,28 @@ static variable.</p>
 to generate the function declarations.</p>
 <p>The macro IMPLEMENT_ASN1_FUNCTIONS() is used once in a source file
 to generate the function bodies.</p>
-<p><strong><em>TYPE</em>_new</strong>() allocates an empty object of the indicated type.
-The object returned must be released by calling <strong><em>TYPE</em>_free</strong>().</p>
-<p><strong><em>TYPE</em>_dup</strong>() copies an existing object, leaving it untouched.</p>
-<p><strong><em>TYPE</em>_free</strong>() releases the object and all pointers and sub-objects
+<p><code>TYPE_new()</code> allocates an empty object of the indicated type.
+The object returned must be released by calling <code>TYPE_free()</code>.</p>
+<p><code>TYPE_dup()</code> copies an existing object.</p>
+<p><code>TYPE_free()</code> releases the object and all pointers and sub-objects
 within it.</p>
-<p><strong><em>TYPE</em>_print_ctx</strong>() prints the object <em>a</em> on the specified BIO <em>out</em>.
-Each line will be prefixed with <em>indent</em> spaces.
-The <em>pctx</em> specifies the printing context and is for internal
+<p><code>TYPE_print_ctx()</code> prints the object <strong>a</strong> on the specified BIO <strong>out</strong>.
+Each line will be prefixed with <strong>indent</strong> spaces.
+The <strong>pctx</strong> specifies the printing context and is for internal
 use; use NULL to get the default behavior.  If a print function is
-user-defined, then pass in any <em>pctx</em> down to any nested calls.</p>
+user-defined, then pass in any <strong>pctx</strong> down to any nested calls.</p>
 <p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><strong><em>TYPE</em>_new</strong>() and <strong><em>TYPE</em>_dup</strong>() return a pointer to the object or NULL on
-failure.</p>
-<p><strong><em>TYPE</em>_print_ctx</strong>() returns 1 on success or zero on failure.</p>
+<p><code>TYPE_new()</code> and <code>TYPE_dup()</code> return a pointer to the object or NULL on failure.</p>
+<p><code>TYPE_print_ctx()</code> returns 1 on success or zero on failure.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

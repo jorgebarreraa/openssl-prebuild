@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "CMS_COMPRESS 3"
-.TH CMS_COMPRESS 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH CMS_COMPRESS 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -144,7 +144,8 @@ CMS_compress \- create a CMS CompressedData structure
 is the compression algorithm to use or \fBNID_undef\fR to use the default
 algorithm (zlib compression). \fBin\fR is the content to be compressed.
 \&\fBflags\fR is an optional set of flags.
-.PP
+.SH "NOTES"
+.IX Header "NOTES"
 The only currently supported compression algorithm is zlib using the \s-1NID\s0
 NID_zlib_compression.
 .PP
@@ -166,7 +167,8 @@ returned suitable for streaming I/O: no data is read from the \s-1BIO\s0 \fBin\f
 The compressed data is included in the CMS_ContentInfo structure, unless
 \&\fB\s-1CMS_DETACHED\s0\fR is set in which case it is omitted. This is rarely used in
 practice and is not supported by \fISMIME_write_CMS()\fR.
-.PP
+.SH "NOTES"
+.IX Header "NOTES"
 If the flag \fB\s-1CMS_STREAM\s0\fR is set the returned \fBCMS_ContentInfo\fR structure is
 \&\fBnot\fR complete and outputting its contents via a function that does not
 properly finalize the \fBCMS_ContentInfo\fR structure will give unpredictable
@@ -193,7 +195,7 @@ The \fB\s-1CMS_STREAM\s0\fR flag was added in OpenSSL 1.0.0.
 .IX Header "COPYRIGHT"
 Copyright 2008\-2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

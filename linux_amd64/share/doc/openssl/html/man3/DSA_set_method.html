@@ -78,7 +78,7 @@ be released during the change. It is possible to have DSA keys that only
 work with certain DSA_METHOD implementations (eg. from an ENGINE module
 that supports embedded hardware-protected keys), and in such cases
 attempting to change the DSA_METHOD for the key can have unexpected
-results. See <em>DSA_meth_new(3)</em> for information on constructing custom DSA_METHOD
+results. See <a href="/man3/DSA_meth_new.html">the DSA_meth_new manpage</a> for information on constructing custom DSA_METHOD
 objects;</p>
 <p><code>DSA_new_method()</code> allocates and initializes a DSA structure so that <strong>engine</strong>
 will be used for the DSA operations. If <strong>engine</strong> is NULL, the default engine
@@ -91,7 +91,7 @@ controlled by <code>DSA_set_default_method()</code> is used.</p>
 <p><code>DSA_OpenSSL()</code> and <code>DSA_get_default_method()</code> return pointers to the respective
 <strong>DSA_METHOD</strong>s.</p>
 <p><code>DSA_set_default_method()</code> returns no value.</p>
-<p><code>DSA_set_method()</code> returns nonzero if the provided <strong>meth</strong> was successfully set as
+<p><code>DSA_set_method()</code> returns non-zero if the provided <strong>meth</strong> was successfully set as
 the method for <strong>dsa</strong> (including unloading the ENGINE handle if the previous
 method was supplied by an ENGINE).</p>
 <p><code>DSA_new_method()</code> returns NULL and sets an error code that can be
@@ -107,7 +107,7 @@ fails. Otherwise it returns a pointer to the newly allocated structure.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

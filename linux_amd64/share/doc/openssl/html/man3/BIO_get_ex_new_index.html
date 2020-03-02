@@ -33,27 +33,16 @@
 <hr />
 <h1><a name="name">NAME</a></h1>
 <p>BIO_get_ex_new_index, BIO_set_ex_data, BIO_get_ex_data,
-BIO_set_app_data, BIO_get_app_data,
+ENGINE_get_ex_new_index, ENGINE_set_ex_data, ENGINE_get_ex_data,
+UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data,
+X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data,
+X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data,
+X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data,
 DH_get_ex_new_index, DH_set_ex_data, DH_get_ex_data,
 DSA_get_ex_new_index, DSA_set_ex_data, DSA_get_ex_data,
 ECDH_get_ex_new_index, ECDH_set_ex_data, ECDH_get_ex_data,
 EC_KEY_get_ex_new_index, EC_KEY_set_ex_data, EC_KEY_get_ex_data,
-ENGINE_get_ex_new_index, ENGINE_set_ex_data, ENGINE_get_ex_data,
-RAND_DRBG_set_ex_data, RAND_DRBG_get_ex_data, RAND_DRBG_get_ex_new_index,
-RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data,
-RSA_set_app_data, RSA_get_app_data,
-SSL_get_ex_new_index, SSL_set_ex_data, SSL_get_ex_data,
-SSL_set_app_data, SSL_get_app_data,
-SSL_CTX_get_ex_new_index, SSL_CTX_set_ex_data, SSL_CTX_get_ex_data,
-SSL_CTX_set_app_data, SSL_CTX_get_app_data,
-SSL_SESSION_get_ex_new_index, SSL_SESSION_set_ex_data, SSL_SESSION_get_ex_data,
-SSL_SESSION_set_app_data, SSL_SESSION_get_app_data,
-UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data,
-UI_set_app_data, UI_get_app_data,
-X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data,
-X509_STORE_CTX_set_app_data, X509_STORE_CTX_get_app_data,
-X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data,
-X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data
+RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data
 - application-specific data</p>
 <p>
 </p>
@@ -70,9 +59,6 @@ X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data
  int TYPE_set_ex_data(TYPE *d, int idx, void *arg);</pre>
 <pre>
  void *TYPE_get_ex_data(TYPE *d, int idx);</pre>
-<pre>
- #define TYPE_set_app_data(TYPE *d, void *arg)
- #define TYPE_get_app_data(TYPE *d)</pre>
 <p>
 </p>
 <hr />
@@ -88,15 +74,6 @@ with the correct <strong>index</strong> value.</p>
 an offset into the opaque exdata part of the TYPE object.</p>
 <p><code>TYPE_get_ex_data()</code> is a function that calls <code>CRYPTO_get_ex_data()</code> with
 an offset into the opaque exdata part of the TYPE object.</p>
-<p>For compatibility with previous releases, the exdata index of zero is
-reserved for &quot;application data.&quot; There are two convenience functions for
-this.
-<code>TYPE_set_app_data()</code> is a macro that invokes <code>TYPE_set_ex_data()</code> with
-<strong>idx</strong> set to zero.
-<code>TYPE_get_app_data()</code> is a macro that invokes <code>TYPE_get_ex_data()</code> with
-<strong>idx</strong> set to zero.
-Note that these functions are not defined for the <strong>RAND_DRBG</strong> type because
-there are no backward compatibility concerns.</p>
 <p>
 </p>
 <hr />
@@ -114,7 +91,7 @@ there are no backward compatibility concerns.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

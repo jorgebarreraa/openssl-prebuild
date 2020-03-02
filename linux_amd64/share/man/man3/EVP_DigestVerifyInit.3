@@ -124,22 +124,18 @@
 .\" ========================================================================
 .\"
 .IX Title "EVP_DIGESTVERIFYINIT 3"
-.TH EVP_DIGESTVERIFYINIT 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EVP_DIGESTVERIFYINIT 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EVP_DigestVerifyInit_ex, EVP_DigestVerifyInit, EVP_DigestVerifyUpdate,
-EVP_DigestVerifyFinal, EVP_DigestVerify \- EVP signature verification functions
+EVP_DigestVerifyInit, EVP_DigestVerifyUpdate, EVP_DigestVerifyFinal, EVP_DigestVerify \- EVP signature verification functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/evp.h>
 \&
-\& int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
-\&                             const char *mdname, const char *props,
-\&                             EVP_PKEY *pkey, EVP_SIGNATURE *signature);
 \& int EVP_DigestVerifyInit(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
 \&                          const EVP_MD *type, ENGINE *e, EVP_PKEY *pkey);
 \& int EVP_DigestVerifyUpdate(EVP_MD_CTX *ctx, const void *d, size_t cnt);
@@ -151,79 +147,25 @@ EVP_DigestVerifyFinal, EVP_DigestVerify \- EVP signature verification functions
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
 The \s-1EVP\s0 signature routines are a high level interface to digital signatures.
-Input data is digested first before the signature verification takes place.
 .PP
-\&\fIEVP_DigestVerifyInit_ex()\fR sets up verification context \fBctx\fR to use a digest
-with the name \fBmdname\fR and public key \fBpkey\fR. The signature algorithm
-\&\fBsignature\fR will be used for the actual signature verification which must be
-compatible with the public key. The name of the digest to be used is passed to
-the provider of the signature algorithm in use. How that provider interprets the
-digest name is provider specific. The provider may implement that digest
-directly itself or it may (optionally) choose to fetch it (which could result in
-a digest from a different provider being selected). If the provider supports
-fetching the digest then it may use the \fBprops\fR argument for the properties to
-be used during the fetch.
+\&\fIEVP_DigestVerifyInit()\fR sets up verification context \fBctx\fR to use digest
+\&\fBtype\fR from \s-1ENGINE\s0 \fBe\fR and public key \fBpkey\fR. \fBctx\fR must be created
+with \fIEVP_MD_CTX_new()\fR before calling this function. If \fBpctx\fR is not \s-1NULL\s0, the
+\&\s-1EVP_PKEY_CTX\s0 of the verification operation will be written to \fB*pctx\fR: this
+can be used to set alternative verification options. Note that any existing
+value in \fB*pctx\fR is overwritten. The \s-1EVP_PKEY_CTX\s0 value returned must not be freed
+directly by the application if \fBctx\fR is not assigned an \s-1EVP_PKEY_CTX\s0 value before
+being passed to \fIEVP_DigestVerifyInit()\fR (which means the \s-1EVP_PKEY_CTX\s0 is created
+inside \fIEVP_DigestVerifyInit()\fR and it will be freed automatically when the
+\&\s-1EVP_MD_CTX\s0 is freed).
 .PP
-The \fBsignature\fR parameter may be \s-1NULL\s0 in which case a suitable signature
-algorithm implementation will be implicitly fetched based on the type of key in
-use. See \fIprovider\fR\|(7) for further information about providers and fetching
-algorithms.
-.PP
-The OpenSSL default and legacy providers support fetching digests and can fetch
-those digests from any available provider. The OpenSSL fips provider also
-supports fetching digests but will only fetch digests that are themselves
-implemented inside the fips provider.
-.PP
-\&\fBctx\fR must be created with \fIEVP_MD_CTX_new()\fR before calling this function. If
-\&\fBpctx\fR is not \s-1NULL\s0, the \s-1EVP_PKEY_CTX\s0 of the verification operation will be
-written to \fB*pctx\fR: this can be used to set alternative verification options.
-Note that any existing value in \fB*pctx\fR is overwritten. The \s-1EVP_PKEY_CTX\s0 value
-returned must not be freed directly by the application if \fBctx\fR is not assigned
-an \s-1EVP_PKEY_CTX\s0 value before being passed to \fIEVP_DigestVerifyInit_ex()\fR (which
-means the \s-1EVP_PKEY_CTX\s0 is created inside \fIEVP_DigestVerifyInit_ex()\fR and it will
-be freed automatically when the \s-1EVP_MD_CTX\s0 is freed).
-.PP
-No \fB\s-1EVP_PKEY_CTX\s0\fR will be created by \fIEVP_DigestSignInit_ex()\fR if the passed
-\&\fBctx\fR has already been assigned one via \fIEVP_MD_CTX_set_pkey_ctx\fR\|(3). See also
-\&\s-1\fISM2\s0\fR\|(7).
-.PP
-Not all digests can be used for all key types. The following combinations apply.
-.IP "\s-1DSA\s0" 4
-.IX Item "DSA"
-Supports \s-1SHA1\s0, \s-1SHA224\s0, \s-1SHA256\s0, \s-1SHA384\s0 and \s-1SHA512\s0
-.IP "\s-1ECDSA\s0" 4
-.IX Item "ECDSA"
-Supports \s-1SHA1\s0, \s-1SHA224\s0, \s-1SHA256\s0, \s-1SHA384\s0, \s-1SHA512\s0 and \s-1SM3\s0
-.IP "\s-1RSA\s0 with no padding" 4
-.IX Item "RSA with no padding"
-Supports no digests (the digest \fBtype\fR must be \s-1NULL\s0)
-.IP "\s-1RSA\s0 with X931 padding" 4
-.IX Item "RSA with X931 padding"
-Supports \s-1SHA1\s0, \s-1SHA256\s0, \s-1SHA384\s0 and \s-1SHA512\s0
-.IP "All other \s-1RSA\s0 padding types" 4
-.IX Item "All other RSA padding types"
-Support \s-1SHA1\s0, \s-1SHA224\s0, \s-1SHA256\s0, \s-1SHA384\s0, \s-1SHA512\s0, \s-1MD5\s0, \s-1MD5_SHA1\s0, \s-1MD2\s0, \s-1MD4\s0, \s-1MDC2\s0,
-\&\s-1SHA3\-224\s0, \s-1SHA3\-256\s0, \s-1SHA3\-384\s0, \s-1SHA3\-512\s0
-.IP "Ed25519 and Ed448" 4
-.IX Item "Ed25519 and Ed448"
-Support no digests (the digest \fBtype\fR must be \s-1NULL\s0)
-.IP "\s-1HMAC\s0" 4
-.IX Item "HMAC"
-Supports any digest
-.IP "\s-1CMAC\s0, Poly1305 and SipHash" 4
-.IX Item "CMAC, Poly1305 and SipHash"
-Will ignore any digest provided.
-.PP
-If RSA-PSS is used and restrictions apply then the digest must match.
-.PP
-\&\fIEVP_DigestVerifyInit()\fR works in the same way as \fIEVP_DigestVerifyInit_ex()\fR except
-that the \fBmdname\fR parameter will be inferred from the supplied digest \fBtype\fR,
-and \fBprops\fR will be \s-1NULL\s0. Where supplied the \s-1ENGINE\s0 \fBe\fR will be used for the
-signature verification and digest algorithm implementations. \fBe\fR may be \s-1NULL\s0.
+No \fB\s-1EVP_PKEY_CTX\s0\fR will be created by \fIEVP_DigestSignInit()\fR if the passed \fBctx\fR
+has already been assigned one via \fIEVP_MD_CTX_set_pkey_ctx\fR\|(3). See also \s-1\fISM2\s0\fR\|(7).
 .PP
 \&\fIEVP_DigestVerifyUpdate()\fR hashes \fBcnt\fR bytes of data at \fBd\fR into the
 verification context \fBctx\fR. This function can be called several times on the
-same \fBctx\fR to include additional data.
+same \fBctx\fR to include additional data. This function is currently implemented
+using a macro.
 .PP
 \&\fIEVP_DigestVerifyFinal()\fR verifies the data in \fBctx\fR against the signature in
 \&\fBsig\fR of length \fBsiglen\fR.
@@ -276,22 +218,17 @@ will occur.
 \&\fIEVP_DigestInit\fR\|(3),
 \&\fIevp\fR\|(7), \s-1\fIHMAC\s0\fR\|(3), \s-1\fIMD2\s0\fR\|(3),
 \&\s-1\fIMD5\s0\fR\|(3), \s-1\fIMDC2\s0\fR\|(3), \s-1\fIRIPEMD160\s0\fR\|(3),
-\&\s-1\fISHA1\s0\fR\|(3), \fIopenssl\-dgst\fR\|(1),
+\&\s-1\fISHA1\s0\fR\|(3), \fIdgst\fR\|(1),
 \&\s-1\fIRAND\s0\fR\|(7)
 .SH "HISTORY"
 .IX Header "HISTORY"
 \&\fIEVP_DigestVerifyInit()\fR, \fIEVP_DigestVerifyUpdate()\fR and \fIEVP_DigestVerifyFinal()\fR
 were added in OpenSSL 1.0.0.
-.PP
-\&\fIEVP_DigestVerifyInit_ex()\fR was added in OpenSSL 3.0.
-.PP
-\&\fIEVP_DigestVerifyUpdate()\fR was converted from a macro to a function in OpenSSL
-3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2006\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2006\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

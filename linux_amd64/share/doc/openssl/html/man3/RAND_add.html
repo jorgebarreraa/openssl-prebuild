@@ -50,12 +50,12 @@ RAND_keep_random_devices_open
  void RAND_seed(const void *buf, int num);</pre>
 <pre>
  void RAND_keep_random_devices_open(int keep);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
  int RAND_event(UINT iMsg, WPARAM wParam, LPARAM lParam);
- void RAND_screen(void);</pre>
+ void RAND_screen(void);
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -84,17 +84,13 @@ can be found in the literature; for example [NIST SP 800-90B].
 The content of <strong>buf</strong> cannot be recovered from subsequent random generator output.
 Applications that intend to save and restore random state in an external file
 should consider using <em>RAND_load_file(3)</em> instead.</p>
-<p>NOTE: In FIPS mode, random data provided by the application is not considered to
-be a trusted entropy source. It is mixed into the internal state of the RNG as
-additional data only and this does not count as a full reseed.
-For more details, see <em>RAND_DRBG(7)</em>.</p>
 <p><code>RAND_seed()</code> is equivalent to <code>RAND_add()</code> with <strong>randomness</strong> set to <strong>num</strong>.</p>
 <p><code>RAND_keep_random_devices_open()</code> is used to control file descriptor
 usage by the random seed sources. Some seed sources maintain open file
 descriptors by default, which allows such sources to operate in a
 <code>chroot(2)</code> jail without the associated device nodes being available. When
 the <strong>keep</strong> argument is zero, this call disables the retention of file
-descriptors. Conversely, a nonzero argument enables the retention of
+descriptors. Conversely, a non-zero argument enables the retention of
 file descriptors. This function is usually called during initialization
 and it takes effect immediately.</p>
 <p><code>RAND_event()</code> and <code>RAND_screen()</code> are equivalent to <code>RAND_poll()</code> and exist
@@ -115,8 +111,7 @@ with enough data, 0 otherwise.</p>
 <p><em>RAND_bytes(3)</em>,
 <em>RAND_egd(3)</em>,
 <em>RAND_load_file(3)</em>,
-<em>RAND(7)</em>
-<em>RAND_DRBG(7)</em></p>
+<em>RAND(7)</em></p>
 <p>
 </p>
 <hr />
@@ -128,7 +123,7 @@ not be used.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

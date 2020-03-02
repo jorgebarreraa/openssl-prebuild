@@ -33,9 +33,9 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>d2i_PrivateKey, d2i_PublicKey, d2i_KeyParams, d2i_AutoPrivateKey,
-i2d_PrivateKey, i2d_PublicKey, i2d_KeyParams, i2d_KeyParams_bio,
-d2i_PrivateKey_bio, d2i_PrivateKey_fp, d2i_KeyParams_bio
+<p>d2i_PrivateKey, d2i_PublicKey, d2i_AutoPrivateKey,
+i2d_PrivateKey, i2d_PublicKey,
+d2i_PrivateKey_bio, d2i_PrivateKey_fp
 - decode and encode functions for reading and saving EVP_PKEY structures</p>
 <p>
 </p>
@@ -48,19 +48,13 @@ d2i_PrivateKey_bio, d2i_PrivateKey_fp, d2i_KeyParams_bio
                           long length);
  EVP_PKEY *d2i_PublicKey(int type, EVP_PKEY **a, const unsigned char **pp,
                          long length);
- EVP_PKEY *d2i_KeyParams(int type, EVP_PKEY **a, const unsigned char **pp,
-                         long length);
  EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
-                              long length);</pre>
-<pre>
- int i2d_PrivateKey(const EVP_PKEY *a, unsigned char **pp);
- int i2d_PublicKey(const EVP_PKEY *a, unsigned char **pp);
- int i2d_KeyParams(const EVP_PKEY *a, unsigned char **pp);
- int i2d_KeyParams_bio(BIO *bp, const EVP_PKEY *pkey);</pre>
+                              long length);
+ int i2d_PrivateKey(EVP_PKEY *a, unsigned char **pp);
+ int i2d_PublicKey(EVP_PKEY *a, unsigned char **pp);</pre>
 <pre>
  EVP_PKEY *d2i_PrivateKey_bio(BIO *bp, EVP_PKEY **a);
- EVP_PKEY *d2i_PrivateKey_fp(FILE *fp, EVP_PKEY **a)
- EVP_PKEY *d2i_KeyParams_bio(int type, EVP_PKEY **a, BIO *in);</pre>
+ EVP_PKEY *d2i_PrivateKey_fp(FILE *fp, EVP_PKEY **a)</pre>
 <p>
 </p>
 <hr />
@@ -69,15 +63,13 @@ d2i_PrivateKey_bio, d2i_PrivateKey_fp, d2i_KeyParams_bio
 use any key specific format or PKCS#8 unencrypted PrivateKeyInfo format. The
 <strong>type</strong> parameter should be a public key algorithm constant such as
 <strong>EVP_PKEY_RSA</strong>. An error occurs if the decoded key does not match <strong>type</strong>.
-d2i_PublicKey() does the same for public keys.
-d2i_KeyParams() does the same for key parameters.</p>
+d2i_PublicKey() does the same for public keys.</p>
 <p>d2i_AutoPrivateKey() is similar to d2i_PrivateKey() except it attempts to
 automatically detect the private key format.</p>
 <p>i2d_PrivateKey() encodes <strong>key</strong>. It uses a key specific format or, if none is
 defined for that key type, PKCS#8 unencrypted PrivateKeyInfo format.
-i2d_PublicKey() does the same for public keys.
-i2d_KeyParams() does the same for key parameters.
-These functions are similar to the d2i_X509() functions; see <em>d2i_X509(3)</em>.</p>
+i2d_PublicKey() does the same for public keys.</p>
+<p>These functions are similar to the d2i_X509() functions; see <em>d2i_X509(3)</em>.</p>
 <p>
 </p>
 <hr />
@@ -96,12 +88,11 @@ EC_GROUP.</p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
 <p>The d2i_PrivateKey(), d2i_AutoPrivateKey(), d2i_PrivateKey_bio(), d2i_PrivateKey_fp(),
-d2i_PublicKey(), d2i_KeyParams() and d2i_KeyParams_bio() functions return a valid
-<strong>EVP_KEY</strong> structure or <strong>NULL</strong> if an error occurs. The error code can be
-obtained by calling <em>ERR_get_error(3)</em>.</p>
-<p>i2d_PrivateKey(), i2d_PublicKey(), i2d_KeyParams() i2d_KeyParams_bio() return
-the number of bytes successfully encoded or a negative value if an error occurs.
-The error code can be obtained by calling <em>ERR_get_error(3)</em>.</p>
+and d2i_PublicKey() functions return a valid <strong>EVP_KEY</strong> structure or <strong>NULL</strong> if an
+error occurs. The error code can be obtained by calling <em>ERR_get_error(3)</em>.</p>
+<p>i2d_PrivateKey() and i2d_PublicKey() return the number of bytes successfully
+encoded or a negative value if an error occurs. The error code can be obtained
+by calling <em>ERR_get_error(3)</em>.</p>
 <p>
 </p>
 <hr />
@@ -113,7 +104,7 @@ The error code can be obtained by calling <em>ERR_get_error(3)</em>.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

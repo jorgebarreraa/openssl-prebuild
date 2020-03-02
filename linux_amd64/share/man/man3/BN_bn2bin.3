@@ -124,16 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "BN_BN2BIN 3"
-.TH BN_BN2BIN 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH BN_BN2BIN 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-BN_bn2binpad,
-BN_bn2bin, BN_bin2bn, BN_bn2lebinpad, BN_lebin2bn,
-BN_bn2nativepad, BN_native2bn, BN_bn2hex, BN_bn2dec, BN_hex2bn, BN_dec2bn,
-BN_print, BN_print_fp, BN_bn2mpi, BN_mpi2bn \- format conversions
+BN_bn2binpad, BN_bn2bin, BN_bin2bn, BN_bn2lebinpad, BN_lebin2bn, BN_bn2hex, BN_bn2dec, BN_hex2bn, BN_dec2bn, BN_print, BN_print_fp, BN_bn2mpi, BN_mpi2bn \- format conversions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -145,9 +142,6 @@ BN_print, BN_print_fp, BN_bn2mpi, BN_mpi2bn \- format conversions
 \&
 \& int BN_bn2lebinpad(const BIGNUM *a, unsigned char *to, int tolen);
 \& BIGNUM *BN_lebin2bn(const unsigned char *s, int len, BIGNUM *ret);
-\&
-\& int BN_bn2nativepad(const BIGNUM *a, unsigned char *to, int tolen);
-\& BIGNUM *BN_native2bn(const unsigned char *s, int len, BIGNUM *ret);
 \&
 \& char *BN_bn2hex(const BIGNUM *a);
 \& char *BN_bn2dec(const BIGNUM *a);
@@ -168,7 +162,7 @@ memory.
 .PP
 \&\fIBN_bn2binpad()\fR also converts the absolute value of \fBa\fR into big-endian form
 and stores it at \fBto\fR. \fBtolen\fR indicates the length of the output buffer
-\&\fBto\fR. The result is padded with zeros if necessary. If \fBtolen\fR is less than
+\&\fBto\fR. The result is padded with zeroes if necessary. If \fBtolen\fR is less than
 BN_num_bytes(\fBa\fR) an error is returned.
 .PP
 \&\fIBN_bin2bn()\fR converts the positive integer in big-endian form of length
@@ -177,11 +171,6 @@ BN_num_bytes(\fBa\fR) an error is returned.
 .PP
 \&\fIBN_bn2lebinpad()\fR and \fIBN_lebin2bn()\fR are identical to \fIBN_bn2binpad()\fR and
 \&\fIBN_bin2bn()\fR except the buffer is in little-endian format.
-.PP
-\&\fIBN_bn2nativepad()\fR and \fIBN_native2bn()\fR are identical to \fIBN_bn2binpad()\fR and
-\&\fIBN_bin2bn()\fR except the buffer is in native format, i.e. most significant
-byte first on big-endian platforms, and least significant byte first on
-little-endian platforms.
 .PP
 \&\fIBN_bn2hex()\fR and \fIBN_bn2dec()\fR return printable strings containing the
 hexadecimal and decimal encoding of \fBa\fR respectively. For negative
@@ -241,7 +230,7 @@ The error codes can be obtained by \fIERR_get_error\fR\|(3).
 .IX Header "COPYRIGHT"
 Copyright 2000\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

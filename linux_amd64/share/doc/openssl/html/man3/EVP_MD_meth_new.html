@@ -33,8 +33,8 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_MD_meth_new, EVP_MD_meth_dup, EVP_MD_meth_free,
-EVP_MD_meth_set_input_blocksize,
+<p>EVP_MD_meth_dup,
+EVP_MD_meth_new, EVP_MD_meth_free, EVP_MD_meth_set_input_blocksize,
 EVP_MD_meth_set_result_size, EVP_MD_meth_set_app_datasize,
 EVP_MD_meth_set_flags, EVP_MD_meth_set_init, EVP_MD_meth_set_update,
 EVP_MD_meth_set_final, EVP_MD_meth_set_copy, EVP_MD_meth_set_cleanup,
@@ -43,7 +43,7 @@ EVP_MD_meth_get_result_size, EVP_MD_meth_get_app_datasize,
 EVP_MD_meth_get_flags, EVP_MD_meth_get_init, EVP_MD_meth_get_update,
 EVP_MD_meth_get_final, EVP_MD_meth_get_copy, EVP_MD_meth_get_cleanup,
 EVP_MD_meth_get_ctrl
-- Routines to build up legacy EVP_MD methods</p>
+- Routines to build up EVP_MD methods</p>
 <p>
 </p>
 <hr />
@@ -93,11 +93,9 @@ EVP_MD_meth_get_ctrl
 <p>The <strong>EVP_MD</strong> type is a structure for digest method implementation.
 It can also have associated public/private key signing and verifying
 routines.</p>
-<p><code>EVP_MD_meth_new()</code> creates a new <strong>EVP_MD</strong> structure.
-These <strong>EVP_MD</strong> structures are reference counted.</p>
+<p><code>EVP_MD_meth_new()</code> creates a new <strong>EVP_MD</strong> structure.</p>
 <p><code>EVP_MD_meth_dup()</code> creates a copy of <strong>md</strong>.</p>
-<p><code>EVP_MD_meth_free()</code> decrements the reference count for the <strong>EVP_MD</strong> structure.
-If the reference count drops to 0 then the structure is freed.</p>
+<p><code>EVP_MD_meth_free()</code> destroys a <strong>EVP_MD</strong> structure.</p>
 <p><code>EVP_MD_meth_set_input_blocksize()</code> sets the internal input block size
 for the method <strong>md</strong> to <strong>blocksize</strong> bytes.</p>
 <p><code>EVP_MD_meth_set_result_size()</code> sets the size of the result that the
@@ -205,16 +203,13 @@ respective <strong>md</strong> function.</p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
 <p>The <strong>EVP_MD</strong> structure was openly available in OpenSSL before version
-1.1.
-The functions described here were added in OpenSSL 1.1.
-The <strong>EVP_MD</strong> structure created with these functions became reference
-counted in OpenSSL 3.0.</p>
+1.1.  The functions described here were added in OpenSSL 1.1.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

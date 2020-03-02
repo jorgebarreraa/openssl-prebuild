@@ -35,8 +35,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_PKEY_derive_init, EVP_PKEY_derive_set_peer, EVP_PKEY_derive
-- derive public key algorithm shared secret</p>
+<p>EVP_PKEY_derive_init, EVP_PKEY_derive_set_peer, EVP_PKEY_derive - derive public key algorithm shared secret</p>
 <p>
 </p>
 <hr />
@@ -51,36 +50,32 @@
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>EVP_PKEY_derive_init()</code> initializes a public key algorithm context <em>ctx</em> for
-shared secret derivation using the algorithm given when the context was created
-using <em>EVP_PKEY_CTX_new(3)</em> or variants thereof.  The algorithm is used to
-fetch a <strong>EVP_KEYEXCH</strong> method implicitly, see <em>provider(7)/Implicit fetch</em> for
-more information about implict fetches.</p>
-<p><code>EVP_PKEY_derive_set_peer()</code> sets the peer key: this will normally
+<p>The <code>EVP_PKEY_derive_init()</code> function initializes a public key algorithm
+context using key <strong>pkey</strong> for shared secret derivation.</p>
+<p>The <code>EVP_PKEY_derive_set_peer()</code> function sets the peer key: this will normally
 be a public key.</p>
-<p><code>EVP_PKEY_derive()</code> derives a shared secret using <em>ctx</em>.
-If <em>key</em> is NULL then the maximum size of the output buffer is written to the
-<em>keylen</em> parameter. If <em>key</em> is not NULL then before the call the <em>keylen</em>
-parameter should contain the length of the <em>key</em> buffer, if the call is
-successful the shared secret is written to <em>key</em> and the amount of data
-written to <em>keylen</em>.</p>
+<p>The <code>EVP_PKEY_derive()</code> derives a shared secret using <strong>ctx</strong>.
+If <strong>key</strong> is <strong>NULL</strong> then the maximum size of the output buffer is written to
+the <strong>keylen</strong> parameter. If <strong>key</strong> is not <strong>NULL</strong> then before the call the
+<strong>keylen</strong> parameter should contain the length of the <strong>key</strong> buffer, if the call
+is successful the shared secret is written to <strong>key</strong> and the amount of data
+written to <strong>keylen</strong>.</p>
 <p>
 </p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
-<p>After the call to <code>EVP_PKEY_derive_init()</code>, algorithm
-specific control operations can be performed to set any appropriate parameters
-for the operation.</p>
+<p>After the call to <code>EVP_PKEY_derive_init()</code> algorithm specific control
+operations can be performed to set any appropriate parameters for the
+operation.</p>
 <p>The function <code>EVP_PKEY_derive()</code> can be called more than once on the same
 context if several operations are performed using the same parameters.</p>
 <p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><code>EVP_PKEY_derive_init()</code> and <code>EVP_PKEY_derive()</code> return 1
-for success and 0 or a negative value for failure.
-In particular a return value of -2 indicates the operation is not supported by
-the public key algorithm.</p>
+<p><code>EVP_PKEY_derive_init()</code> and <code>EVP_PKEY_derive()</code> return 1 for success and 0
+or a negative value for failure. In particular a return value of -2
+indicates the operation is not supported by the public key algorithm.</p>
 <p>
 </p>
 <hr />
@@ -127,8 +122,7 @@ the public key algorithm.</p>
 <em>EVP_PKEY_decrypt(3)</em>,
 <em>EVP_PKEY_sign(3)</em>,
 <em>EVP_PKEY_verify(3)</em>,
-<em>EVP_PKEY_verify_recover(3)</em>,
-<em>EVP_KEYEXCH_fetch(3)</em></p>
+<em>EVP_PKEY_verify_recover(3)</em>,</p>
 <p>
 </p>
 <hr />
@@ -138,8 +132,8 @@ the public key algorithm.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

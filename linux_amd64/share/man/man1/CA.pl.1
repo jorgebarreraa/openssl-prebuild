@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "CA.PL 1"
-.TH CA.PL 1 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH CA.PL 1 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -148,17 +148,17 @@ CA.pl \- friendlier interface for OpenSSL certificate programs
 \&\fB\-signcert\fR |
 \&\fB\-crl\fR |
 \&\fB\-newca\fR
-[\fB\-extra\-cmd\fR \fIextra-params\fR]
+[\fB\-extra\-cmd\fR extra\-params]
 .PP
-\&\fB\s-1CA\s0.pl\fR \fB\-pkcs12\fR [\fB\-extra\-pkcs12\fR \fIextra-params\fR] [\fIcertname\fR]
+\&\fB\s-1CA\s0.pl\fR \fB\-pkcs12\fR [\fB\-extra\-pkcs12\fR extra\-params] [\fBcertname\fR]
 .PP
-\&\fB\s-1CA\s0.pl\fR \fB\-verify\fR [\fB\-extra\-verify\fR \fIextra-params\fR] \fIcertfile\fR ...
+\&\fB\s-1CA\s0.pl\fR \fB\-verify\fR [\fB\-extra\-verify\fR extra\-params] \fBcertfile\fR...
 .PP
-\&\fB\s-1CA\s0.pl\fR \fB\-revoke\fR [\fB\-extra\-ca\fR \fIextra-params\fR] \fIcertfile\fR [\fIreason\fR]
+\&\fB\s-1CA\s0.pl\fR \fB\-revoke\fR [\fB\-extra\-ca\fR extra\-params] \fBcertfile\fR [\fBreason\fR]
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
 The \fB\s-1CA\s0.pl\fR script is a perl script that supplies the relevant command line
-arguments to the \fIopenssl\fR\|(1) command for some common certificate operations.
+arguments to the \fBopenssl\fR command for some common certificate operations.
 It is intended to simplify the process of certificate creation and management
 by the use of some simple options.
 .SH "OPTIONS"
@@ -169,75 +169,77 @@ Prints a usage message.
 .IP "\fB\-newcert\fR" 4
 .IX Item "-newcert"
 Creates a new self signed certificate. The private key is written to the file
-\&\fInewkey.pem\fR and the request written to the file \fInewreq.pem\fR.
-Invokes \fIopenssl\-req\fR\|(1).
+\&\*(L"newkey.pem\*(R" and the request written to the file \*(L"newreq.pem\*(R".
+This argument invokes \fBopenssl req\fR command.
 .IP "\fB\-newreq\fR" 4
 .IX Item "-newreq"
 Creates a new certificate request. The private key is written to the file
-\&\fInewkey.pem\fR and the request written to the file \fInewreq.pem\fR.
-Executes \fIopenssl\-req\fR\|(1) under the hood.
+\&\*(L"newkey.pem\*(R" and the request written to the file \*(L"newreq.pem\*(R".
+Executes \fBopenssl req\fR command below the hood.
 .IP "\fB\-newreq\-nodes\fR" 4
 .IX Item "-newreq-nodes"
 Is like \fB\-newreq\fR except that the private key will not be encrypted.
-Uses \fIopenssl\-req\fR\|(1).
+Uses \fBopenssl req\fR command.
 .IP "\fB\-newca\fR" 4
 .IX Item "-newca"
 Creates a new \s-1CA\s0 hierarchy for use with the \fBca\fR program (or the \fB\-signcert\fR
 and \fB\-xsign\fR options). The user is prompted to enter the filename of the \s-1CA\s0
 certificates (which should also contain the private key) or by hitting \s-1ENTER\s0
 details of the \s-1CA\s0 will be prompted for. The relevant files and directories
-are created in a directory called \fIdemoCA\fR in the current directory.
-Uses \fIopenssl\-req\fR\|(1) and \fIopenssl\-ca\fR\|(1).
+are created in a directory called \*(L"demoCA\*(R" in the current directory.
+\&\fBopenssl req\fR and \fBopenssl ca\fR commands are get invoked.
 .IP "\fB\-pkcs12\fR" 4
 .IX Item "-pkcs12"
 Create a PKCS#12 file containing the user certificate, private key and \s-1CA\s0
 certificate. It expects the user certificate and private key to be in the
-file \fInewcert.pem\fR and the \s-1CA\s0 certificate to be in the file \fIdemoCA/cacert.pem\fR,
-it creates a file \fInewcert.p12\fR. This command can thus be called after the
+file \*(L"newcert.pem\*(R" and the \s-1CA\s0 certificate to be in the file demoCA/cacert.pem,
+it creates a file \*(L"newcert.p12\*(R". This command can thus be called after the
 \&\fB\-sign\fR option. The PKCS#12 file can be imported directly into a browser.
 If there is an additional argument on the command line it will be used as the
 \&\*(L"friendly name\*(R" for the certificate (which is typically displayed in the browser
 list box), otherwise the name \*(L"My Certificate\*(R" is used.
-Delegates work to \fIopenssl\-pkcs12\fR\|(1).
+Delegates work to \fBopenssl pkcs12\fR command.
 .IP "\fB\-sign\fR, \fB\-signcert\fR, \fB\-xsign\fR" 4
 .IX Item "-sign, -signcert, -xsign"
-Calls the \fIopenssl\-ca\fR\|(1) command to sign a certificate request. It expects the
-request to be in the file \fInewreq.pem\fR. The new certificate is written to the
-file \fInewcert.pem\fR except in the case of the \fB\-xsign\fR option when it is
-written to standard output.
+Calls the \fBca\fR program to sign a certificate request. It expects the request
+to be in the file \*(L"newreq.pem\*(R". The new certificate is written to the file
+\&\*(L"newcert.pem\*(R" except in the case of the \fB\-xsign\fR option when it is written
+to standard output. Leverages \fBopenssl ca\fR command.
 .IP "\fB\-signCA\fR" 4
 .IX Item "-signCA"
 This option is the same as the \fB\-signreq\fR option except it uses the
 configuration file section \fBv3_ca\fR and so makes the signed request a
 valid \s-1CA\s0 certificate. This is useful when creating intermediate \s-1CA\s0 from
-a root \s-1CA\s0.  Extra params are passed to \fIopenssl\-ca\fR\|(1).
+a root \s-1CA\s0.  Extra params are passed on to \fBopenssl ca\fR command.
 .IP "\fB\-signcert\fR" 4
 .IX Item "-signcert"
 This option is the same as \fB\-sign\fR except it expects a self signed certificate
-to be present in the file \fInewreq.pem\fR.
-Extra params are passed to \fIopenssl\-x509\fR\|(1) and \fIopenssl\-ca\fR\|(1).
+to be present in the file \*(L"newreq.pem\*(R".
+Extra params are passed on to \fBopenssl x509\fR and \fBopenssl ca\fR commands.
 .IP "\fB\-crl\fR" 4
 .IX Item "-crl"
-Generate a \s-1CRL\s0. Executes \fIopenssl\-ca\fR\|(1).
-.IP "\fB\-revoke\fR \fIcertfile\fR [\fIreason\fR]" 4
+Generate a \s-1CRL\s0. Executes \fBopenssl ca\fR command.
+.IP "\fB\-revoke certfile [reason]\fR" 4
 .IX Item "-revoke certfile [reason]"
 Revoke the certificate contained in the specified \fBcertfile\fR. An optional
 reason may be specified, and must be one of: \fBunspecified\fR,
 \&\fBkeyCompromise\fR, \fBCACompromise\fR, \fBaffiliationChanged\fR, \fBsuperseded\fR,
 \&\fBcessationOfOperation\fR, \fBcertificateHold\fR, or \fBremoveFromCRL\fR.
-Leverages \fIopenssl\-ca\fR\|(1).
+Leverages \fBopenssl ca\fR command.
 .IP "\fB\-verify\fR" 4
 .IX Item "-verify"
-Verifies certificates against the \s-1CA\s0 certificate for \fIdemoCA\fR. If no
+Verifies certificates against the \s-1CA\s0 certificate for \*(L"demoCA\*(R". If no
 certificates are specified on the command line it tries to verify the file
-\&\fInewcert.pem\fR.  Invokes \fIopenssl\-verify\fR\|(1).
-.IP "\fB\-extra\-req\fR | \fB\-extra\-ca\fR | \fB\-extra\-pkcs12\fR | \fB\-extra\-x509\fR | \fB\-extra\-verify\fR \fIextra-params\fR" 4
-.IX Item "-extra-req | -extra-ca | -extra-pkcs12 | -extra-x509 | -extra-verify extra-params"
-For each option \fBextra\-\f(BIcmd\fB\fR, pass \fIextra-params\fR to the \fIopenssl\fR\|(1)
-sub-command with the same name as \fIcmd\fR, if that sub-command is invoked.
-For example, if \fIopenssl\-req\fR\|(1) is invoked, the \fIextra-params\fR given with
-\&\fB\-extra\-req\fR will be passed to it.
-Users should consult \fIopenssl\fR\|(1) command documentation for more information.
+\&\*(L"newcert.pem\*(R".  Invokes \fBopenssl verify\fR command.
+.IP "\fB\-extra\-req\fR | \fB\-extra\-ca\fR | \fB\-extra\-pkcs12\fR | \fB\-extra\-x509\fR | \fB\-extra\-verify\fR <extra\-params>" 4
+.IX Item "-extra-req | -extra-ca | -extra-pkcs12 | -extra-x509 | -extra-verify <extra-params>"
+The purpose of these parameters is to allow optional parameters to be supplied
+to \fBopenssl\fR that this command executes. The \fB\-extra\-cmd\fR are specific to the
+option being used and the \fBopenssl\fR command getting invoked. For example
+when this command invokes \fBopenssl req\fR extra parameters can be passed on
+with the \fB\-extra\-req\fR parameter. The
+\&\fBopenssl\fR commands being invoked per option are documented below.
+Users should consult \fBopenssl\fR command documentation for more information.
 .SH "EXAMPLES"
 .IX Header "EXAMPLES"
 Create a \s-1CA\s0 hierarchy:
@@ -258,7 +260,7 @@ the request and finally create a PKCS#12 file containing it.
 .SH "DSA CERTIFICATES"
 .IX Header "DSA CERTIFICATES"
 Although the \fB\s-1CA\s0.pl\fR creates \s-1RSA\s0 CAs and requests it is still possible to
-use it with \s-1DSA\s0 certificates and requests using the \fIopenssl\-req\fR\|(1) command
+use it with \s-1DSA\s0 certificates and requests using the \fIreq\fR\|(1) command
 directly. The following example shows the steps that would typically be taken.
 .PP
 Create some \s-1DSA\s0 parameters:
@@ -279,8 +281,7 @@ Create the \s-1CA\s0 directories and files:
 \& CA.pl \-newca
 .Ve
 .PP
-enter a filename (for example, \fIcacert.pem\fR) when prompted for the \s-1CA\s0 file
-name.
+enter cacert.pem when prompted for the \s-1CA\s0 file name.
 .PP
 Create a \s-1DSA\s0 certificate request and private key (a different set of parameters
 can optionally be created first):
@@ -314,23 +315,18 @@ be wrong. In this case the command:
 can be used and the \fB\s-1OPENSSL_CONF\s0\fR environment variable changed to point to
 the correct path of the configuration file.
 .PP
-The script is intended as a simple front end for the \fIopenssl\fR\|(1) program for
-use by a beginner. Its behaviour isn't always what is wanted. For more control
-over the behaviour of the certificate commands call the \fIopenssl\fR\|(1) command
-directly.
+The script is intended as a simple front end for the \fBopenssl\fR program for use
+by a beginner. Its behaviour isn't always what is wanted. For more control over the
+behaviour of the certificate commands call the \fBopenssl\fR command directly.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIopenssl\fR\|(1),
-\&\fIopenssl\-x509\fR\|(1),
-\&\fIopenssl\-ca\fR\|(1),
-\&\fIopenssl\-req\fR\|(1),
-\&\fIopenssl\-pkcs12\fR\|(1),
+\&\fIx509\fR\|(1), \fIca\fR\|(1), \fIreq\fR\|(1), \fIpkcs12\fR\|(1),
 \&\fIconfig\fR\|(5)
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2017 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

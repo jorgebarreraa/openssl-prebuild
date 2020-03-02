@@ -22,7 +22,6 @@
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -37,9 +36,7 @@
 <p>SSL_CTX_set_cipher_list,
 SSL_set_cipher_list,
 SSL_CTX_set_ciphersuites,
-SSL_set_ciphersuites,
-OSSL_default_cipher_list,
-OSSL_default_ciphersuites
+SSL_set_ciphersuites
 - choose list of available SSL_CIPHERs</p>
 <p>
 </p>
@@ -53,16 +50,13 @@ OSSL_default_ciphersuites
 <pre>
  int SSL_CTX_set_ciphersuites(SSL_CTX *ctx, const char *str);
  int SSL_set_ciphersuites(SSL *s, const char *str);</pre>
-<pre>
- const char *OSSL_default_cipher_list(void);
- const char *OSSL_default_ciphersuites(void);</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p><code>SSL_CTX_set_cipher_list()</code> sets the list of available ciphers (TLSv1.2 and below)
 for <strong>ctx</strong> using the control string <strong>str</strong>. The format of the string is described
-in <em>openssl-ciphers(1)</em>. The list of ciphers is inherited by all
+in <em>ciphers(1)</em>. The list of ciphers is inherited by all
 <strong>ssl</strong> objects created from <strong>ctx</strong>. This function does not impact TLSv1.3
 ciphersuites. Use <code>SSL_CTX_set_ciphersuites()</code> to configure those.</p>
 <p><code>SSL_set_cipher_list()</code> sets the list of ciphers (TLSv1.2 and below) only for
@@ -86,9 +80,6 @@ ciphersuite names in order of preference. Valid TLSv1.3 ciphersuite names are:</
 <p>&quot;TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256&quot;</p>
 <p><code>SSL_set_ciphersuites()</code> is the same as <code>SSL_CTX_set_ciphersuites()</code> except it
 configures the ciphersuites for <strong>ssl</strong>.</p>
-<p><code>OSSL_default_cipher_list()</code> returns the default cipher string for TLSv1.2
-(and earlier) ciphers. <code>OSSL_default_ciphersuites()</code> returns the default
-cipher string for TLSv1.3 ciphersuites.</p>
 <p>
 </p>
 <hr />
@@ -117,9 +108,6 @@ client only supports export RSA ciphers with an asymmetric key length
 of 512 bits and the server is not configured to use temporary RSA
 keys), the &quot;no shared cipher&quot; (SSL_R_NO_SHARED_CIPHER) error is generated
 and the handshake will fail.</p>
-<p><code>OSSL_default_cipher_list()</code> and <code>OSSL_default_ciphersuites()</code> replace
-SSL_DEFAULT_CIPHER_LIST and TLS_DEFAULT_CIPHERSUITES, respectively. The
-cipher list defines are deprecated as of 3.0.</p>
 <p>
 </p>
 <hr />
@@ -135,18 +123,13 @@ ciphersuite list was configured, and 0 otherwise.</p>
 <p><em>ssl(7)</em>, <em>SSL_get_ciphers(3)</em>,
 <em>SSL_CTX_use_certificate(3)</em>,
 <em>SSL_CTX_set_tmp_dh_callback(3)</em>,
-<em>openssl-ciphers(1)</em></p>
-<p>
-</p>
-<hr />
-<h1><a name="history">HISTORY</a></h1>
-<p><code>OSSL_default_cipher_list()</code> and <code>OSSL_default_ciphersites()</code> are new in 3.0.</p>
+<em>ciphers(1)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

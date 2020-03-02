@@ -22,7 +22,6 @@
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#warnings">WARNINGS</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -47,9 +46,6 @@ padding</p>
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/rsa.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  int RSA_padding_add_PKCS1_type_1(unsigned char *to, int tlen,
                                   const unsigned char *f, int fl);</pre>
@@ -96,8 +92,6 @@ padding</p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated.
-Applications should instead use the EVP PKEY APIs.</p>
 <p>The <code>RSA_padding_xxx_xxx()</code> functions are called from the RSA encrypt,
 decrypt, sign and verify functions. Normally they should not be called
 from application programs.</p>
@@ -189,14 +183,9 @@ including PKCS1_OAEP.</p>
 <p>
 </p>
 <hr />
-<h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
-<p>
-</p>
-<hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -48,9 +48,8 @@ X509_STORE_CTX_get_check_issued,
 X509_STORE_CTX_get_get_issuer,
 X509_STORE_CTX_get_verify_cb,
 X509_STORE_CTX_set_verify_cb,
-X509_STORE_CTX_verify_cb,
-X509_STORE_CTX_print_verify_cb
-- get and set X509_STORE_CTX components such as verification callback</p>
+X509_STORE_CTX_verify_cb
+- get and set verification callback</p>
 <p>
 </p>
 <hr />
@@ -58,8 +57,7 @@ X509_STORE_CTX_print_verify_cb
 <pre>
  #include &lt;openssl/x509_vfy.h&gt;</pre>
 <pre>
- typedef int (*X509_STORE_CTX_verify_cb)(int, X509_STORE_CTX *);
- int X509_STORE_CTX_print_verify_cb(int ok, X509_STORE_CTX *ctx);</pre>
+ typedef int (*X509_STORE_CTX_verify_cb)(int, X509_STORE_CTX *);</pre>
 <pre>
  X509_STORE_CTX_verify_cb X509_STORE_CTX_get_verify_cb(X509_STORE_CTX *ctx);</pre>
 <pre>
@@ -97,11 +95,6 @@ is performing the verification operation. A callback can examine this
 structure and receive additional information about the error, for example
 by calling X509_STORE_CTX_get_current_cert(). Additional application data can
 be passed to the callback via the <strong>ex_data</strong> mechanism.</p>
-<p>X509_STORE_CTX_print_verify_cb() is a verification callback function that,
-when a certificate verification has failed, adds an entry to the error queue
-with code <strong>X509_R_CERTIFICATE_VERIFICATION_FAILED</strong> and with diagnostic details,
-including the most relevant fields of the target certificate that failed to
-verify and, if appropriate, of the available untrusted and trusted certificates.</p>
 <p>X509_STORE_CTX_get_verify_cb() returns the value of the current callback
 for the specific <strong>ctx</strong>.</p>
 <p>X509_STORE_CTX_get_get_issuer(),
@@ -239,13 +232,12 @@ X509_STORE_CTX_get_get_crl(), X509_STORE_CTX_get_check_crl(),
 X509_STORE_CTX_get_cert_crl(), X509_STORE_CTX_get_check_policy(),
 X509_STORE_CTX_get_lookup_certs(), X509_STORE_CTX_get_lookup_crls()
 and X509_STORE_CTX_get_cleanup() functions were added in OpenSSL 1.1.0.</p>
-<p>X509_STORE_CTX_print_verify_cb() was added in OpenSSL 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2009-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2009-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

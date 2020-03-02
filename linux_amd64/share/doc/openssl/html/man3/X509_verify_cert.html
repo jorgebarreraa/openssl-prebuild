@@ -20,6 +20,7 @@
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
+	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#bugs">BUGS</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
@@ -48,7 +49,20 @@
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>The X509_verify_cert() function attempts to discover and validate a
 certificate chain based on parameters in <strong>ctx</strong>. A complete description of
-the process is contained in the <em>openssl-verify(1)</em> manual page.</p>
+the process is contained in the <em>verify(1)</em> manual page.</p>
+<p>
+</p>
+<hr />
+<h1><a name="return_values">RETURN VALUES</a></h1>
+<p>If a complete chain can be built and validated this function returns 1,
+otherwise it return zero, in exceptional circumstances it can also
+return a negative code.</p>
+<p>If the function fails additional error information can be obtained by
+examining <strong>ctx</strong> using, for example X509_STORE_CTX_get_error().</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>Applications rarely call this function directly but it is used by
 OpenSSL internally for certificate validation, in both the S/MIME and
 SSL/TLS code.</p>
@@ -62,19 +76,9 @@ Applications must check for &lt;= 0 return value on error.</p>
 <p>
 </p>
 <hr />
-<h1><a name="return_values">RETURN VALUES</a></h1>
-<p>If a complete chain can be built and validated this function returns 1,
-otherwise it return zero, in exceptional circumstances it can also
-return a negative code.</p>
-<p>If the function fails additional error information can be obtained by
-examining <strong>ctx</strong> using, for example X509_STORE_CTX_get_error().</p>
-<p>
-</p>
-<hr />
 <h1><a name="bugs">BUGS</a></h1>
-<p>This function uses the header <em class="file">&lt;x509.h</em> &gt;&gt;
-as opposed to most chain verification
-functions which use <em class="file">&lt;x509_vfy.h</em> &gt;&gt;.</p>
+<p>This function uses the header <strong>x509.h</strong> as opposed to most chain verification
+functions which use <strong>x509_vfy.h</strong>.</p>
 <p>
 </p>
 <hr />
@@ -85,7 +89,7 @@ functions which use <em class="file">&lt;x509_vfy.h</em> &gt;&gt;.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2009-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -124,43 +124,34 @@
 .\" ========================================================================
 .\"
 .IX Title "BN_RAND 3"
-.TH BN_RAND 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH BN_RAND 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-BN_rand_ex, BN_rand, BN_priv_rand_ex, BN_priv_rand, BN_pseudo_rand,
-BN_rand_range_ex, BN_rand_range, BN_priv_rand_range_ex, BN_priv_rand_range,
-BN_pseudo_rand_range
-\&\- generate pseudo\-random number
+BN_rand, BN_priv_rand, BN_pseudo_rand, BN_rand_range, BN_priv_rand_range, BN_pseudo_rand_range \&\- generate pseudo\-random number
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/bn.h>
 \&
-\& int BN_rand_ex(BIGNUM *rnd, int bits, int top, int bottom, BN_CTX *ctx);
 \& int BN_rand(BIGNUM *rnd, int bits, int top, int bottom);
 \&
-\& int BN_priv_rand_ex(BIGNUM *rnd, int bits, int top, int bottom, BN_CTX *ctx);
 \& int BN_priv_rand(BIGNUM *rnd, int bits, int top, int bottom);
 \&
 \& int BN_pseudo_rand(BIGNUM *rnd, int bits, int top, int bottom);
 \&
-\& int BN_rand_range_ex(BIGNUM *rnd, BIGNUM *range, BN_CTX *ctx);
 \& int BN_rand_range(BIGNUM *rnd, BIGNUM *range);
 \&
-\& int BN_priv_rand_range_ex(BIGNUM *rnd, BIGNUM *range, BN_CTX *ctx);
 \& int BN_priv_rand_range(BIGNUM *rnd, BIGNUM *range);
 \&
 \& int BN_pseudo_rand_range(BIGNUM *rnd, BIGNUM *range);
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-\&\fIBN_rand_ex()\fR generate a cryptographically strong pseudo-random
-number of \fBbits\fR in length and stores it in \fBrnd\fR using the random number
-generator for the library context associated with \fBctx\fR. The parameter \fBctx\fR
-may be \s-1NULL\s0 in which case the default library context is used.
+\&\fIBN_rand()\fR generates a cryptographically strong pseudo-random number of
+\&\fBbits\fR in length and stores it in \fBrnd\fR.
 If \fBbits\fR is less than zero, or too small to
 accommodate the requirements specified by the \fBtop\fR and \fBbottom\fR
 parameters, an error is returned.
@@ -175,20 +166,11 @@ If \fBbottom\fR is \fB\s-1BN_RAND_BOTTOM_ODD\s0\fR, the number will be odd; if i
 is \fB\s-1BN_RAND_BOTTOM_ANY\s0\fR it can be odd or even.
 If \fBbits\fR is 1 then \fBtop\fR cannot also be \fB\s-1BN_RAND_FLG_TOPTWO\s0\fR.
 .PP
-\&\fIBN_rand()\fR is the same as \fIBN_rand_ex()\fR except that the default library context
-is always used.
+\&\fIBN_rand_range()\fR generates a cryptographically strong pseudo-random
+number \fBrnd\fR in the range 0 <= \fBrnd\fR < \fBrange\fR.
 .PP
-\&\fIBN_rand_range_ex()\fR generates a cryptographically strong pseudo-random
-number \fBrnd\fR in the range 0 <= \fBrnd\fR < \fBrange\fR using the random number
-generator for the library context associated with \fBctx\fR. The parameter \fBctx\fR
-may be \s-1NULL\s0 in which case the default library context is used.
-.PP
-\&\fIBN_rand_range()\fR is the same as \fIBN_rand_range_ex()\fR except that the default
-library context is always used.
-.PP
-\&\fIBN_priv_rand_ex()\fR, \fIBN_priv_rand()\fR, \fIBN_priv_rand_rand_ex()\fR and
-\&\fIBN_priv_rand_range()\fR have the same semantics as \fIBN_rand_ex()\fR, \fIBN_rand()\fR,
-\&\fIBN_rand_range_ex()\fR and \fIBN_rand_range()\fR respectively.  They are intended to be
+\&\fIBN_priv_rand()\fR and \fIBN_priv_rand_range()\fR have the same semantics as
+\&\fIBN_rand()\fR and \fIBN_rand_range()\fR respectively.  They are intended to be
 used for generating values that should remain private, and mirror the
 same difference between \fIRAND_bytes\fR\|(3) and \fIRAND_priv_bytes\fR\|(3).
 .SH "NOTES"
@@ -219,14 +201,11 @@ a future release.
 .IP "\(bu" 2
 The
 \&\fIBN_priv_rand()\fR and \fIBN_priv_rand_range()\fR functions were added in OpenSSL 1.1.1.
-.IP "\(bu" 2
-The \fIBN_rand_ex()\fR, \fIBN_priv_rand_ex()\fR, \fIBN_rand_range_ex()\fR and
-\&\fIBN_priv_rand_range_ex()\fR functions were added in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

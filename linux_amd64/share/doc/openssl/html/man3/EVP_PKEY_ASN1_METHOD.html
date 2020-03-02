@@ -279,7 +279,6 @@ It's called by <em>EVP_PKEY_free(3)</em>, <em>EVP_PKEY_set_type(3)</em>,
  int (*pkey_ctrl) (EVP_PKEY *pkey, int op, long arg1, void *arg2);</pre>
 <p>The <code>pkey_ctrl()</code> method adds extra algorithm specific control.
 It's called by <em>EVP_PKEY_get_default_digest_nid(3)</em>,
-<em>EVP_PKEY_supports_digest_nid(3)</em>,
 <em>EVP_PKEY_set1_tls_encodedpoint(3)</em>,
 <em>EVP_PKEY_get1_tls_encodedpoint(3)</em>, <em>PKCS7_SIGNER_INFO_set(3)</em>,
 <em>PKCS7_RECIP_INFO_set(3)</em>, ...</p>
@@ -367,14 +366,6 @@ They are called by <em>EVP_PKEY_check(3)</em>, <em>EVP_PKEY_public_check(3)</em>
 public key data for an EVP_PKEY. They MUST return 0 on error, or 1 on success.
 They are called by <em>EVP_PKEY_new_raw_private_key(3)</em>, and
 <em>EVP_PKEY_new_raw_public_key(3)</em> respectively.</p>
-<pre>
- size_t (*dirty) (const EVP_PKEY *pk);
- void *(*export_to) (const EVP_PKEY *pk, EVP_KEYMGMT *keymgmt);</pre>
-<p><code>dirty_cnt()</code> returns the internal key's dirty count.
-This can be used to synchronise different copies of the same keys.</p>
-<p>The <code>export_to()</code> method exports the key material from the given key to
-a provider, through the <em>EVP_KEYMGMT(3)</em> interface, if that provider
-supports importing key material.</p>
 <p>
 </p>
 <h2><a name="functions">Functions</a></h2>
@@ -433,7 +424,7 @@ or 1 on success.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

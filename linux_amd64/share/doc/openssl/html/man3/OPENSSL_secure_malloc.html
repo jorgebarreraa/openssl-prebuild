@@ -47,7 +47,7 @@ CRYPTO_secure_used - secure heap storage</p>
 <pre>
  #include &lt;openssl/crypto.h&gt;</pre>
 <pre>
- int CRYPTO_secure_malloc_init(size_t size, size_t minsize);</pre>
+ int CRYPTO_secure_malloc_init(size_t size, int minsize);</pre>
 <pre>
  int CRYPTO_secure_malloc_initialized();</pre>
 <pre>
@@ -85,10 +85,8 @@ This protects long-term storage of private keys, but will not necessarily
 put all intermediate values and computations there.</p>
 <p><code>CRYPTO_secure_malloc_init()</code> creates the secure heap, with the specified
 <code>size</code> in bytes. The <code>minsize</code> parameter is the minimum size to
-allocate from the heap or zero to use a reasonable default value.
-Both <code>size</code> and, if specified, <code>minsize</code> must be a power of two and
-<code>minsize</code> should generally be small, for example 16 or 32.
-<code>minsize</code> must be less than a quarter of <code>size</code> in any case.</p>
+allocate from the heap. Both <code>size</code> and <code>minsize</code> must be a power
+of two.</p>
 <p><code>CRYPTO_secure_malloc_initialized()</code> indicates whether or not the secure
 heap as been initialized and is available.</p>
 <p><code>CRYPTO_secure_malloc_done()</code> releases the heap and makes the memory unavailable
@@ -148,14 +146,12 @@ allocated.</p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
 <p>The <code>OPENSSL_secure_clear_free()</code> function was added in OpenSSL 1.1.0g.</p>
-<p>The second argument to <code>CRYPTO_secure_malloc_init()</code> was changed from an <strong>int</strong> to
-a <strong>size_t</strong> in OpenSSL 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

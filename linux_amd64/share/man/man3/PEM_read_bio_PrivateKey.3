@@ -124,36 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "PEM_READ_BIO_PRIVATEKEY 3"
-.TH PEM_READ_BIO_PRIVATEKEY 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH PEM_READ_BIO_PRIVATEKEY 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-pem_password_cb,
-PEM_read_bio_PrivateKey, PEM_read_PrivateKey, PEM_write_bio_PrivateKey,
-PEM_write_bio_PrivateKey_traditional, PEM_write_PrivateKey,
-PEM_write_bio_PKCS8PrivateKey, PEM_write_PKCS8PrivateKey,
-PEM_write_bio_PKCS8PrivateKey_nid, PEM_write_PKCS8PrivateKey_nid,
-PEM_read_bio_PUBKEY, PEM_read_PUBKEY, PEM_write_bio_PUBKEY, PEM_write_PUBKEY,
-PEM_read_bio_RSAPrivateKey, PEM_read_RSAPrivateKey,
-PEM_write_bio_RSAPrivateKey, PEM_write_RSAPrivateKey,
-PEM_read_bio_RSAPublicKey, PEM_read_RSAPublicKey, PEM_write_bio_RSAPublicKey,
-PEM_write_RSAPublicKey, PEM_read_bio_RSA_PUBKEY, PEM_read_RSA_PUBKEY,
-PEM_write_bio_RSA_PUBKEY, PEM_write_RSA_PUBKEY, PEM_read_bio_DSAPrivateKey,
-PEM_read_DSAPrivateKey, PEM_write_bio_DSAPrivateKey, PEM_write_DSAPrivateKey,
-PEM_read_bio_DSA_PUBKEY, PEM_read_DSA_PUBKEY, PEM_write_bio_DSA_PUBKEY,
-PEM_write_DSA_PUBKEY, PEM_read_bio_Parameters, PEM_write_bio_Parameters,
-PEM_read_bio_DSAparams, PEM_read_DSAparams,
-PEM_write_bio_DSAparams, PEM_write_DSAparams, PEM_read_bio_DHparams,
-PEM_read_DHparams, PEM_write_bio_DHparams, PEM_write_DHparams,
-PEM_read_bio_X509, PEM_read_X509, PEM_write_bio_X509, PEM_write_X509,
-PEM_read_bio_X509_AUX, PEM_read_X509_AUX, PEM_write_bio_X509_AUX,
-PEM_write_X509_AUX, PEM_read_bio_X509_REQ, PEM_read_X509_REQ,
-PEM_write_bio_X509_REQ, PEM_write_X509_REQ, PEM_write_bio_X509_REQ_NEW,
-PEM_write_X509_REQ_NEW, PEM_read_bio_X509_CRL, PEM_read_X509_CRL,
-PEM_write_bio_X509_CRL, PEM_write_X509_CRL, PEM_read_bio_PKCS7, PEM_read_PKCS7,
-PEM_write_bio_PKCS7, PEM_write_PKCS7 \- PEM routines
+pem_password_cb, PEM_read_bio_PrivateKey, PEM_read_PrivateKey, PEM_write_bio_PrivateKey, PEM_write_bio_PrivateKey_traditional, PEM_write_PrivateKey, PEM_write_bio_PKCS8PrivateKey, PEM_write_PKCS8PrivateKey, PEM_write_bio_PKCS8PrivateKey_nid, PEM_write_PKCS8PrivateKey_nid, PEM_read_bio_PUBKEY, PEM_read_PUBKEY, PEM_write_bio_PUBKEY, PEM_write_PUBKEY, PEM_read_bio_RSAPrivateKey, PEM_read_RSAPrivateKey, PEM_write_bio_RSAPrivateKey, PEM_write_RSAPrivateKey, PEM_read_bio_RSAPublicKey, PEM_read_RSAPublicKey, PEM_write_bio_RSAPublicKey, PEM_write_RSAPublicKey, PEM_read_bio_RSA_PUBKEY, PEM_read_RSA_PUBKEY, PEM_write_bio_RSA_PUBKEY, PEM_write_RSA_PUBKEY, PEM_read_bio_DSAPrivateKey, PEM_read_DSAPrivateKey, PEM_write_bio_DSAPrivateKey, PEM_write_DSAPrivateKey, PEM_read_bio_DSA_PUBKEY, PEM_read_DSA_PUBKEY, PEM_write_bio_DSA_PUBKEY, PEM_write_DSA_PUBKEY, PEM_read_bio_Parameters, PEM_write_bio_Parameters, PEM_read_bio_DSAparams, PEM_read_DSAparams, PEM_write_bio_DSAparams, PEM_write_DSAparams, PEM_read_bio_DHparams, PEM_read_DHparams, PEM_write_bio_DHparams, PEM_write_DHparams, PEM_read_bio_X509, PEM_read_X509, PEM_write_bio_X509, PEM_write_X509, PEM_read_bio_X509_AUX, PEM_read_X509_AUX, PEM_write_bio_X509_AUX, PEM_write_X509_AUX, PEM_read_bio_X509_REQ, PEM_read_X509_REQ, PEM_write_bio_X509_REQ, PEM_write_X509_REQ, PEM_write_bio_X509_REQ_NEW, PEM_write_X509_REQ_NEW, PEM_read_bio_X509_CRL, PEM_read_X509_CRL, PEM_write_bio_X509_CRL, PEM_write_X509_CRL, PEM_read_bio_PKCS7, PEM_read_PKCS7, PEM_write_bio_PKCS7, PEM_write_PKCS7 \- PEM routines
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -165,7 +142,7 @@ PEM_write_bio_PKCS7, PEM_write_PKCS7 \- PEM routines
 \&                                   pem_password_cb *cb, void *u);
 \& EVP_PKEY *PEM_read_PrivateKey(FILE *fp, EVP_PKEY **x,
 \&                               pem_password_cb *cb, void *u);
-\& int PEM_write_bio_PrivateKey(BIO *bp, const EVP_PKEY *x, const EVP_CIPHER *enc,
+\& int PEM_write_bio_PrivateKey(BIO *bp, EVP_PKEY *x, const EVP_CIPHER *enc,
 \&                              unsigned char *kstr, int klen,
 \&                              pem_password_cb *cb, void *u);
 \& int PEM_write_bio_PrivateKey_traditional(BIO *bp, EVP_PKEY *x,
@@ -175,16 +152,17 @@ PEM_write_bio_PKCS7, PEM_write_PKCS7 \- PEM routines
 \& int PEM_write_PrivateKey(FILE *fp, EVP_PKEY *x, const EVP_CIPHER *enc,
 \&                          unsigned char *kstr, int klen,
 \&                          pem_password_cb *cb, void *u);
+\&
 \& int PEM_write_bio_PKCS8PrivateKey(BIO *bp, EVP_PKEY *x, const EVP_CIPHER *enc,
 \&                                   char *kstr, int klen,
 \&                                   pem_password_cb *cb, void *u);
 \& int PEM_write_PKCS8PrivateKey(FILE *fp, EVP_PKEY *x, const EVP_CIPHER *enc,
 \&                               char *kstr, int klen,
 \&                               pem_password_cb *cb, void *u);
-\& int PEM_write_bio_PKCS8PrivateKey_nid(BIO *bp, const EVP_PKEY *x, int nid,
+\& int PEM_write_bio_PKCS8PrivateKey_nid(BIO *bp, EVP_PKEY *x, int nid,
 \&                                       char *kstr, int klen,
 \&                                       pem_password_cb *cb, void *u);
-\& int PEM_write_PKCS8PrivateKey_nid(FILE *fp, const EVP_PKEY *x, int nid,
+\& int PEM_write_PKCS8PrivateKey_nid(FILE *fp, EVP_PKEY *x, int nid,
 \&                                   char *kstr, int klen,
 \&                                   pem_password_cb *cb, void *u);
 \&
@@ -292,9 +270,9 @@ For more details about the meaning of arguments see the
 \&\fB\s-1PEM\s0 \s-1FUNCTION\s0 \s-1ARGUMENTS\s0\fR section.
 .PP
 Each operation has four functions associated with it. For
-brevity the term "\fB\f(BI\s-1TYPE\s0\fB\fR functions" will be used below to collectively
-refer to the \fBPEM_read_bio_\f(BI\s-1TYPE\s0\fB\fR(), \fBPEM_read_\f(BI\s-1TYPE\s0\fB\fR(),
-\&\fBPEM_write_bio_\f(BI\s-1TYPE\s0\fB\fR(), and \fBPEM_write_\f(BI\s-1TYPE\s0\fB\fR() functions.
+brevity the term "\fB\s-1TYPE\s0\fR functions" will be used below to collectively
+refer to the \fIPEM_read_bio_TYPE()\fR, \fIPEM_read_TYPE()\fR,
+\&\fIPEM_write_bio_TYPE()\fR, and \fIPEM_write_TYPE()\fR functions.
 .PP
 The \fBPrivateKey\fR functions read or write a private key in \s-1PEM\s0 format using an
 \&\s-1EVP_PKEY\s0 structure. The write routines use PKCS#8 private key format and are
@@ -307,16 +285,16 @@ be used for compatibility with legacy programs.
 .PP
 \&\fIPEM_write_bio_PKCS8PrivateKey()\fR and \fIPEM_write_PKCS8PrivateKey()\fR write a private
 key in an \s-1EVP_PKEY\s0 structure in PKCS#8 EncryptedPrivateKeyInfo format using
-PKCS#5 v2.0 password based encryption algorithms. The \fIcipher\fR argument
+PKCS#5 v2.0 password based encryption algorithms. The \fBcipher\fR argument
 specifies the encryption algorithm to use: unlike some other \s-1PEM\s0 routines the
 encryption is applied at the PKCS#8 level and not in the \s-1PEM\s0 headers. If
-\&\fIcipher\fR is \s-1NULL\s0 then no encryption is used and a PKCS#8 PrivateKeyInfo
+\&\fBcipher\fR is \s-1NULL\s0 then no encryption is used and a PKCS#8 PrivateKeyInfo
 structure is used instead.
 .PP
 \&\fIPEM_write_bio_PKCS8PrivateKey_nid()\fR and \fIPEM_write_PKCS8PrivateKey_nid()\fR
 also write out a private key as a PKCS#8 EncryptedPrivateKeyInfo however
 it uses PKCS#5 v1.5 or PKCS#12 encryption algorithms instead. The algorithm
-to use is specified in the \fInid\fR parameter and should be the \s-1NID\s0 of the
+to use is specified in the \fBnid\fR parameter and should be the \s-1NID\s0 of the
 corresponding \s-1OBJECT\s0 \s-1IDENTIFIER\s0 (see \s-1NOTES\s0 section).
 .PP
 The \fB\s-1PUBKEY\s0\fR functions process a public key using an \s-1EVP_PKEY\s0
@@ -384,36 +362,36 @@ structure.
 .IX Header "PEM FUNCTION ARGUMENTS"
 The \s-1PEM\s0 functions have many common arguments.
 .PP
-The \fIbp\fR \s-1BIO\s0 parameter (if present) specifies the \s-1BIO\s0 to read from
+The \fBbp\fR \s-1BIO\s0 parameter (if present) specifies the \s-1BIO\s0 to read from
 or write to.
 .PP
-The \fIfp\fR \s-1FILE\s0 parameter (if present) specifies the \s-1FILE\s0 pointer to
+The \fBfp\fR \s-1FILE\s0 parameter (if present) specifies the \s-1FILE\s0 pointer to
 read from or write to.
 .PP
-The \s-1PEM\s0 read functions all take an argument \fI\f(BI\s-1TYPE\s0\fI **x\fR and return
-a \fI\f(BI\s-1TYPE\s0\fI *\fR pointer. Where \fI\f(BI\s-1TYPE\s0\fI\fR is whatever structure the function
-uses. If \fIx\fR is \s-1NULL\s0 then the parameter is ignored. If \fIx\fR is not
-\&\s-1NULL\s0 but \fI*x\fR is \s-1NULL\s0 then the structure returned will be written
-to \fI*x\fR. If neither \fIx\fR nor \fI*x\fR is \s-1NULL\s0 then an attempt is made
-to reuse the structure at \fI*x\fR (but see \s-1BUGS\s0 and \s-1EXAMPLES\s0 sections).
-Irrespective of the value of \fIx\fR a pointer to the structure is always
+The \s-1PEM\s0 read functions all take an argument \fB\s-1TYPE\s0 **x\fR and return
+a \fB\s-1TYPE\s0 *\fR pointer. Where \fB\s-1TYPE\s0\fR is whatever structure the function
+uses. If \fBx\fR is \s-1NULL\s0 then the parameter is ignored. If \fBx\fR is not
+\&\s-1NULL\s0 but \fB*x\fR is \s-1NULL\s0 then the structure returned will be written
+to \fB*x\fR. If neither \fBx\fR nor \fB*x\fR is \s-1NULL\s0 then an attempt is made
+to reuse the structure at \fB*x\fR (but see \s-1BUGS\s0 and \s-1EXAMPLES\s0 sections).
+Irrespective of the value of \fBx\fR a pointer to the structure is always
 returned (or \s-1NULL\s0 if an error occurred).
 .PP
-The \s-1PEM\s0 functions which write private keys take an \fIenc\fR parameter
+The \s-1PEM\s0 functions which write private keys take an \fBenc\fR parameter
 which specifies the encryption algorithm to use, encryption is done
 at the \s-1PEM\s0 level. If this parameter is set to \s-1NULL\s0 then the private
 key is written in unencrypted form.
 .PP
-The \fIcb\fR argument is the callback to use when querying for the pass
+The \fBcb\fR argument is the callback to use when querying for the pass
 phrase used for encrypted \s-1PEM\s0 structures (normally only private keys).
 .PP
-For the \s-1PEM\s0 write routines if the \fIkstr\fR parameter is not \s-1NULL\s0 then
-\&\fIklen\fR bytes at \fIkstr\fR are used as the passphrase and \fIcb\fR is
+For the \s-1PEM\s0 write routines if the \fBkstr\fR parameter is not \s-1NULL\s0 then
+\&\fBklen\fR bytes at \fBkstr\fR are used as the passphrase and \fBcb\fR is
 ignored.
 .PP
-If the \fIcb\fR parameters is set to \s-1NULL\s0 and the \fIu\fR parameter is not
-\&\s-1NULL\s0 then the \fIu\fR parameter is interpreted as a null terminated string
-to use as the passphrase. If both \fIcb\fR and \fIu\fR are \s-1NULL\s0 then the
+If the \fBcb\fR parameters is set to \s-1NULL\s0 and the \fBu\fR parameter is not
+\&\s-1NULL\s0 then the \fBu\fR parameter is interpreted as a null terminated string
+to use as the passphrase. If both \fBcb\fR and \fBu\fR are \s-1NULL\s0 then the
 default callback routine is used which will typically prompt for the
 passphrase on the current terminal with echoing turned off.
 .PP
@@ -425,15 +403,15 @@ routine has the following form:
 \& int cb(char *buf, int size, int rwflag, void *u);
 .Ve
 .PP
-\&\fIbuf\fR is the buffer to write the passphrase to. \fIsize\fR is the maximum
-length of the passphrase (i.e. the size of buf). \fIrwflag\fR is a flag
+\&\fBbuf\fR is the buffer to write the passphrase to. \fBsize\fR is the maximum
+length of the passphrase (i.e. the size of buf). \fBrwflag\fR is a flag
 which is set to 0 when reading and 1 when writing. A typical routine
 will ask the user to verify the passphrase (for example by prompting
-for it twice) if \fIrwflag\fR is 1. The \fIu\fR parameter has the same
-value as the \fIu\fR parameter passed to the \s-1PEM\s0 routine. It allows
+for it twice) if \fBrwflag\fR is 1. The \fBu\fR parameter has the same
+value as the \fBu\fR parameter passed to the \s-1PEM\s0 routine. It allows
 arbitrary data to be passed to the callback by the application
 (for example a window handle in a \s-1GUI\s0 application). The callback
-\&\fImust\fR return the number of characters in the passphrase or \-1 if
+\&\fBmust\fR return the number of characters in the passphrase or \-1 if
 an error occurred.
 .SH "NOTES"
 .IX Header "NOTES"
@@ -456,7 +434,7 @@ this:
 \& PEM_read_bio_X509(bp, &x, 0, NULL);
 .Ve
 .PP
-this is a bug because an attempt will be made to reuse the data at \fIx\fR
+this is a bug because an attempt will be made to reuse the data at \fBx\fR
 which is an uninitialised pointer.
 .PP
 These functions make no assumption regarding the pass phrase received from the
@@ -485,15 +463,15 @@ cipher encoded as a set of hexadecimal digits. After those two lines is
 the base64\-encoded encrypted data.
 .PP
 The encryption key is derived using \fIEVP_BytesToKey()\fR. The cipher's
-initialization vector is passed to \fIEVP_BytesToKey()\fR as the \fIsalt\fR
+initialization vector is passed to \fIEVP_BytesToKey()\fR as the \fBsalt\fR
 parameter. Internally, \fB\s-1PKCS5_SALT_LEN\s0\fR bytes of the salt are used
 (regardless of the size of the initialization vector). The user's
-password is passed to \fIEVP_BytesToKey()\fR using the \fIdata\fR and \fIdatal\fR
+password is passed to \fIEVP_BytesToKey()\fR using the \fBdata\fR and \fBdatal\fR
 parameters. Finally, the library uses an iteration count of 1 for
 \&\fIEVP_BytesToKey()\fR.
 .PP
-The \fIkey\fR derived by \fIEVP_BytesToKey()\fR along with the original initialization
-vector is then used to decrypt the encrypted data. The \fIiv\fR produced by
+The \fBkey\fR derived by \fIEVP_BytesToKey()\fR along with the original initialization
+vector is then used to decrypt the encrypted data. The \fBiv\fR produced by
 \&\fIEVP_BytesToKey()\fR is not utilized or needed, and \s-1NULL\s0 should be passed to
 the function.
 .PP
@@ -524,7 +502,7 @@ an existing structure. Therefore the following:
 \& PEM_read_bio_X509(bp, &x, 0, NULL);
 .Ve
 .PP
-where \fIx\fR already contains a valid certificate, may not work, whereas:
+where \fBx\fR already contains a valid certificate, may not work, whereas:
 .PP
 .Vb 2
 \& X509_free(x);
@@ -629,7 +607,7 @@ as they will be formally deprecated in a future releases.
 .IX Header "COPYRIGHT"
 Copyright 2001\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

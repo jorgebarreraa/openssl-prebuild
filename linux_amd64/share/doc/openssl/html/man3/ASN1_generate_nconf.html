@@ -56,27 +56,27 @@
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>These functions generate the ASN1 encoding of a string
 in an <strong>ASN1_TYPE</strong> structure.</p>
-<p><em>str</em> contains the string to encode <em>nconf</em> or <em>cnf</em> contains
+<p><strong>str</strong> contains the string to encode <strong>nconf</strong> or <strong>cnf</strong> contains
 the optional configuration information where additional strings
-will be read from. <em>nconf</em> will typically come from a config
-file whereas <em>cnf</em> is obtained from an <strong>X509V3_CTX</strong> structure
+will be read from. <strong>nconf</strong> will typically come from a config
+file whereas <strong>cnf</strong> is obtained from an <strong>X509V3_CTX</strong> structure
 which will typically be used by X509 v3 certificate extension
-functions. <em>cnf</em> or <em>nconf</em> can be set to NULL if no additional
+functions. <strong>cnf</strong> or <strong>nconf</strong> can be set to <strong>NULL</strong> if no additional
 configuration will be used.</p>
 <p>
 </p>
 <hr />
 <h1><a name="generation_string_format">GENERATION STRING FORMAT</a></h1>
-<p>The actual data encoded is determined by the string <em>str</em> and
+<p>The actual data encoded is determined by the string <strong>str</strong> and
 the configuration information. The general format of the string
 is:</p>
 <dl>
-<dt><strong><a name="modifier_type_value" class="item">[<em>modifier</em>,]<em>type</em>[:<em>value</em>]</a></strong></dt>
+<dt><strong><a name="modifier_type_value" class="item"><strong>[modifier,]type[:value]</strong></a></strong></dt>
 
 </dl>
 <p>That is zero or more comma separated modifiers followed by a type
-followed by an optional colon and a value. The formats of <em>type</em>,
-<em>value</em> and <em>modifier</em> are explained below.</p>
+followed by an optional colon and a value. The formats of <strong>type</strong>,
+<strong>value</strong> and <strong>modifier</strong> are explained below.</p>
 <p>
 </p>
 <h2><a name="supported_types">Supported Types</a></h2>
@@ -86,7 +86,7 @@ only the <strong>ASCII</strong> format is permissible.</p>
 <dt><strong><a name="boolean_bool" class="item"><strong>BOOLEAN</strong>, <strong>BOOL</strong></a></strong></dt>
 
 <dd>
-<p>This encodes a boolean type. The <em>value</em> string is mandatory and
+<p>This encodes a boolean type. The <strong>value</strong> string is mandatory and
 should be <strong>TRUE</strong> or <strong>FALSE</strong>. Additionally <strong>TRUE</strong>, <strong>true</strong>, <strong>Y</strong>,
 <strong>y</strong>, <strong>YES</strong>, <strong>yes</strong>, <strong>FALSE</strong>, <strong>false</strong>, <strong>N</strong>, <strong>n</strong>, <strong>NO</strong> and <strong>no</strong>
 are acceptable.</p>
@@ -94,12 +94,12 @@ are acceptable.</p>
 <dt><strong><a name="null" class="item"><strong>NULL</strong></a></strong></dt>
 
 <dd>
-<p>Encode the <strong>NULL</strong> type, the <em>value</em> string must not be present.</p>
+<p>Encode the <strong>NULL</strong> type, the <strong>value</strong> string must not be present.</p>
 </dd>
 <dt><strong><a name="integer_int" class="item"><strong>INTEGER</strong>, <strong>INT</strong></a></strong></dt>
 
 <dd>
-<p>Encodes an ASN1 <strong>INTEGER</strong> type. The <em>value</em> string represents
+<p>Encodes an ASN1 <strong>INTEGER</strong> type. The <strong>value</strong> string represents
 the value of the integer, it can be prefaced by a minus sign and
 is normally interpreted as a decimal value unless the prefix <strong>0x</strong>
 is included.</p>
@@ -113,7 +113,7 @@ is included.</p>
 <dt><strong><a name="object_oid" class="item"><strong>OBJECT</strong>, <strong>OID</strong></a></strong></dt>
 
 <dd>
-<p>Encodes an ASN1 <strong>OBJECT IDENTIFIER</strong>, the <em>value</em> string can be
+<p>Encodes an ASN1 <strong>OBJECT IDENTIFIER</strong>, the <strong>value</strong> string can be
 a short name, a long name or numerical format.</p>
 </dd>
 <dt><strong><a name="utctime_utc" class="item"><strong>UTCTIME</strong>, <strong>UTC</strong></a></strong></dt>
@@ -131,16 +131,16 @@ the format <strong>YYYYMMDDHHMMSSZ</strong>.</p>
 <dt><strong><a name="octetstring_oct" class="item"><strong>OCTETSTRING</strong>, <strong>OCT</strong></a></strong></dt>
 
 <dd>
-<p>Encodes an ASN1 <strong>OCTET STRING</strong>. <em>value</em> represents the contents
+<p>Encodes an ASN1 <strong>OCTET STRING</strong>. <strong>value</strong> represents the contents
 of this structure, the format strings <strong>ASCII</strong> and <strong>HEX</strong> can be
-used to specify the format of <em>value</em>.</p>
+used to specify the format of <strong>value</strong>.</p>
 </dd>
 <dt><strong><a name="bitstring_bitstr" class="item"><strong>BITSTRING</strong>, <strong>BITSTR</strong></a></strong></dt>
 
 <dd>
-<p>Encodes an ASN1 <strong>BIT STRING</strong>. <em>value</em> represents the contents
+<p>Encodes an ASN1 <strong>BIT STRING</strong>. <strong>value</strong> represents the contents
 of this structure, the format strings <strong>ASCII</strong>, <strong>HEX</strong> and <strong>BITLIST</strong>
-can be used to specify the format of <em>value</em>.</p>
+can be used to specify the format of <strong>value</strong>.</p>
 <p>If the format is anything other than <strong>BITLIST</strong> the number of unused
 bits is set to zero.</p>
 </dd>
@@ -151,16 +151,16 @@ bits is set to zero.</p>
 <strong>NUMERIC</strong></a></strong></dt>
 
 <dd>
-<p>These encode the corresponding string types. <em>value</em> represents the
+<p>These encode the corresponding string types. <strong>value</strong> represents the
 contents of this structure. The format can be <strong>ASCII</strong> or <strong>UTF8</strong>.</p>
 </dd>
 <dt><strong><a name="sequence_seq_set" class="item"><strong>SEQUENCE</strong>, <strong>SEQ</strong>, <strong>SET</strong></a></strong></dt>
 
 <dd>
-<p>Formats the result as an ASN1 <strong>SEQUENCE</strong> or <strong>SET</strong> type. <em>value</em>
+<p>Formats the result as an ASN1 <strong>SEQUENCE</strong> or <strong>SET</strong> type. <strong>value</strong>
 should be a section name which will contain the contents. The
 field names in the section are ignored and the values are in the
-generated string format. If <em>value</em> is absent then an empty SEQUENCE
+generated string format. If <strong>value</strong> is absent then an empty SEQUENCE
 will be encoded.</p>
 </dd>
 </dl>
@@ -212,7 +212,7 @@ bits are zero.</p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
 <p>ASN1_generate_nconf() and ASN1_generate_v3() return the encoded
-data as an <strong>ASN1_TYPE</strong> structure or NULL if an error occurred.</p>
+data as an <strong>ASN1_TYPE</strong> structure or <strong>NULL</strong> if an error occurred.</p>
 <p>The error codes that can be obtained by <em>ERR_get_error(3)</em>.</p>
 <p>
 </p>
@@ -303,8 +303,8 @@ structure:</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2002-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2002-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

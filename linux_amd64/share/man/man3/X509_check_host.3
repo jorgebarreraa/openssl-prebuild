@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "X509_CHECK_HOST 3"
-.TH X509_CHECK_HOST 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH X509_CHECK_HOST 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -147,7 +147,7 @@ X509_check_host, X509_check_email, X509_check_ip, X509_check_ip_asc \- X.509 cer
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
 The certificate matching functions are used to check whether a
-certificate matches a given hostname, email address, or \s-1IP\s0 address.
+certificate matches a given host name, email address, or \s-1IP\s0 address.
 The validity of the certificate and its trust level has to be checked by
 other means.
 .PP
@@ -254,7 +254,7 @@ NULs.
 .SH "NOTES"
 .IX Header "NOTES"
 Applications are encouraged to use \fIX509_VERIFY_PARAM_set1_host()\fR
-rather than explicitly calling \fIX509_check_host\fR\|(3). Hostname
+rather than explicitly calling \fIX509_check_host\fR\|(3). Host name
 checks may be out of scope with the \s-1\fIDANE\-EE\s0\fR\|(3) certificate usage,
 and the internal checks will be suppressed as appropriate when
 \&\s-1DANE\s0 support is enabled.
@@ -273,7 +273,7 @@ These functions were added in OpenSSL 1.0.2.
 .IX Header "COPYRIGHT"
 Copyright 2012\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

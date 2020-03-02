@@ -124,38 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "EC_POINT_NEW 3"
-.TH EC_POINT_NEW 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EC_POINT_NEW 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EC_POINT_set_Jprojective_coordinates_GFp,
-EC_POINT_point2buf,
-EC_POINT_new,
-EC_POINT_free,
-EC_POINT_clear_free,
-EC_POINT_copy,
-EC_POINT_dup,
-EC_POINT_method_of,
-EC_POINT_set_to_infinity,
-EC_POINT_get_Jprojective_coordinates_GFp,
-EC_POINT_set_affine_coordinates,
-EC_POINT_get_affine_coordinates,
-EC_POINT_set_compressed_coordinates,
-EC_POINT_set_affine_coordinates_GFp,
-EC_POINT_get_affine_coordinates_GFp,
-EC_POINT_set_compressed_coordinates_GFp,
-EC_POINT_set_affine_coordinates_GF2m,
-EC_POINT_get_affine_coordinates_GF2m,
-EC_POINT_set_compressed_coordinates_GF2m,
-EC_POINT_point2oct,
-EC_POINT_oct2point,
-EC_POINT_point2bn,
-EC_POINT_bn2point,
-EC_POINT_point2hex,
-EC_POINT_hex2point
-\&\- Functions for creating, destroying and manipulating EC_POINT objects
+EC_POINT_set_Jprojective_coordinates_GFp, EC_POINT_point2buf, EC_POINT_new, EC_POINT_free, EC_POINT_clear_free, EC_POINT_copy, EC_POINT_dup, EC_POINT_method_of, EC_POINT_set_to_infinity, EC_POINT_get_Jprojective_coordinates_GFp, EC_POINT_set_affine_coordinates, EC_POINT_get_affine_coordinates, EC_POINT_set_compressed_coordinates, EC_POINT_set_affine_coordinates_GFp, EC_POINT_get_affine_coordinates_GFp, EC_POINT_set_compressed_coordinates_GFp, EC_POINT_set_affine_coordinates_GF2m, EC_POINT_get_affine_coordinates_GF2m, EC_POINT_set_compressed_coordinates_GF2m, EC_POINT_point2oct, EC_POINT_oct2point, EC_POINT_point2bn, EC_POINT_bn2point, EC_POINT_point2hex, EC_POINT_hex2point \&\- Functions for creating, destroying and manipulating EC_POINT objects
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -369,7 +344,7 @@ error.
 .IX Header "COPYRIGHT"
 Copyright 2013\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

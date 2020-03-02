@@ -42,25 +42,19 @@ RSA_generate_multi_prime_key - generate RSA key pair</p>
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/rsa.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  int RSA_generate_key_ex(RSA *rsa, int bits, BIGNUM *e, BN_GENCB *cb);
  int RSA_generate_multi_prime_key(RSA *rsa, int bits, int primes, BIGNUM *e, BN_GENCB *cb);</pre>
-<p>Deprecated since OpenSSL 0.9.8, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x00908000L
  RSA *RSA_generate_key(int bits, unsigned long e,
-                       void (*callback)(int, int, void *), void *cb_arg);</pre>
+                       void (*callback)(int, int, void *), void *cb_arg);
+ #endif</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated.
-Applications should instead use <em>EVP_PKEY_keygen_init(3)</em> and
-<em>EVP_PKEY_keygen(3)</em>.</p>
 <p><code>RSA_generate_key_ex()</code> generates a 2-prime RSA key pair and stores it in the
 <strong>RSA</strong> structure provided in <strong>rsa</strong>. The pseudo-random number generator must
 be seeded prior to calling <code>RSA_generate_key_ex()</code>.</p>
@@ -127,15 +121,14 @@ The error codes can be obtained by <em>ERR_get_error(3)</em>.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
 <p><code>RSA_generate_key()</code> was deprecated in OpenSSL 0.9.8; use
 <code>RSA_generate_key_ex()</code> instead.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

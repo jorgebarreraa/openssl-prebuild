@@ -76,7 +76,7 @@ decryption has been attempted and any session ticket application data is
 available. If ticket decryption was successful then the <strong>ss</strong> argument contains
 the session data. The <strong>keyname</strong> and <strong>keyname_len</strong> arguments identify the key
 used to decrypt the session ticket. The <strong>status</strong> argument is the result of the
-ticket decryption. See the <a href="#notes">NOTES</a> section below for further details. The value
+ticket decryption. See the <em>NOTES</em> section below for further details. The value
 of <strong>arg</strong> is the same as that given to <code>SSL_CTX_set_session_ticket_cb()</code>. The
 <strong>dec_cb</strong> callback is defined as type <strong>SSL_CTX_decrypt_session_ticket_fn</strong>.</p>
 <p>SSL_SESSION_set1_ticket_appdata() sets the application data specified by
@@ -195,7 +195,7 @@ SSL_SESSION_get0_ticket_appdata() functions return 1 on success and 0 on
 failure.</p>
 <p>The <strong>gen_cb</strong> callback must return 1 to continue the connection. A return of 0
 will terminate the connection with an INTERNAL_ERROR alert.</p>
-<p>The <strong>dec_cb</strong> callback must return a value as described in <a href="#notes">NOTES</a> above.</p>
+<p>The <strong>dec_cb</strong> callback must return a value as described in <em>NOTES</em> above.</p>
 <p>
 </p>
 <hr />
@@ -213,7 +213,7 @@ and <code>SSL_SESSION_get_ticket_appdata()</code> functions were added in OpenSS
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

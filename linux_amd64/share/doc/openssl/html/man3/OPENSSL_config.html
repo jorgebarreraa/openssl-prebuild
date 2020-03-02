@@ -42,12 +42,11 @@
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/conf.h&gt;</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
  void OPENSSL_config(const char *appname);
- void OPENSSL_no_config(void);</pre>
+ void OPENSSL_no_config(void);
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -116,7 +115,7 @@ deprecated in OpenSSL 1.1.0 by <code>OPENSSL_init_crypto()</code>.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2004-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

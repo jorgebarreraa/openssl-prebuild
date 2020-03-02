@@ -69,10 +69,10 @@ and frequently a utility function exists to create and initialize such BIOs.</p>
 in a memory leak.</p>
 <p>Calling <code>BIO_free_all()</code> on a single BIO has the same effect as calling
 <code>BIO_free()</code> on it other than the discarded return value.</p>
-<p>Normally the <em>type</em> argument is supplied by a function which returns a
+<p>Normally the <strong>type</strong> argument is supplied by a function which returns a
 pointer to a BIO_METHOD. There is a naming convention for such functions:
-a source/sink BIO typically starts with <em>BIO_s_</em> and 
-a filter BIO with <em>BIO_f_</em>.</p>
+a source/sink BIO is normally called BIO_s_*() and a filter BIO
+BIO_f_*();</p>
 <p>
 </p>
 <hr />
@@ -101,8 +101,8 @@ a filter BIO with <em>BIO_f_</em>.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

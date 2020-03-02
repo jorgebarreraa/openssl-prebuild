@@ -124,14 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "BIO_GET_DATA 3"
-.TH BIO_GET_DATA 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH BIO_GET_DATA 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-BIO_set_data, BIO_get_data, BIO_set_init, BIO_get_init, BIO_set_shutdown,
-BIO_get_shutdown \- functions for managing BIO state information
+BIO_set_data, BIO_get_data, BIO_set_init, BIO_get_init, BIO_set_shutdown, BIO_get_shutdown \- functions for managing BIO state information
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -153,7 +152,7 @@ the \s-1BIO\s0. This data can subsequently be retrieved via a call to \fIBIO_get
 This can be used by custom BIOs for storing implementation specific information.
 .PP
 The \fIBIO_set_init()\fR function sets the value of the \s-1BIO\s0's \*(L"init\*(R" flag to indicate
-whether initialisation has been completed for this \s-1BIO\s0 or not. A nonzero value
+whether initialisation has been completed for this \s-1BIO\s0 or not. A non-zero value
 indicates that initialisation is complete, whilst zero indicates that it is not.
 Often initialisation will complete during initial construction of the \s-1BIO\s0. For
 some BIOs however, initialisation may not complete until after additional steps
@@ -173,7 +172,7 @@ associated with this \s-1BIO\s0, or \s-1NULL\s0 if none has been set.
 \&\fIBIO_get_shutdown()\fR returns the stat of the \s-1BIO\s0's shutdown (i.e. \s-1BIO_CLOSE\s0) flag.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIbio\fR\|(7), \fIBIO_meth_new\fR\|(3)
+bio, BIO_meth_new
 .SH "HISTORY"
 .IX Header "HISTORY"
 The functions described here were added in OpenSSL 1.1.0.
@@ -181,7 +180,7 @@ The functions described here were added in OpenSSL 1.1.0.
 .IX Header "COPYRIGHT"
 Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

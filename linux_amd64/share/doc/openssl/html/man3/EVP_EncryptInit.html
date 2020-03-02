@@ -21,12 +21,11 @@
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#cipher_listing">CIPHER LISTING</a></li>
-	<li><a href="#aead_interface">AEAD INTERFACE</a></li>
+	<li><a href="#aead_interface">AEAD Interface</a></li>
 	<ul>
 
 		<li><a href="#gcm_and_ocb_modes">GCM and OCB Modes</a></li>
 		<li><a href="#ccm_mode">CCM Mode</a></li>
-		<li><a href="#siv_mode">SIV Mode</a></li>
 		<li><a href="#chacha20_poly1305">ChaCha20-Poly1305</a></li>
 	</ul>
 
@@ -46,10 +45,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_CIPHER_fetch,
-EVP_CIPHER_up_ref,
-EVP_CIPHER_free,
-EVP_CIPHER_CTX_new,
+<p>EVP_CIPHER_CTX_new,
 EVP_CIPHER_CTX_reset,
 EVP_CIPHER_CTX_free,
 EVP_EncryptInit_ex,
@@ -69,18 +65,10 @@ EVP_DecryptInit,
 EVP_DecryptFinal,
 EVP_CipherInit,
 EVP_CipherFinal,
-EVP_Cipher,
 EVP_get_cipherbyname,
 EVP_get_cipherbynid,
 EVP_get_cipherbyobj,
-EVP_CIPHER_is_a,
-EVP_CIPHER_name,
-EVP_CIPHER_number,
-EVP_CIPHER_names_do_all,
-EVP_CIPHER_provider,
 EVP_CIPHER_nid,
-EVP_CIPHER_get_params,
-EVP_CIPHER_gettable_params,
 EVP_CIPHER_block_size,
 EVP_CIPHER_key_length,
 EVP_CIPHER_iv_length,
@@ -88,16 +76,10 @@ EVP_CIPHER_flags,
 EVP_CIPHER_mode,
 EVP_CIPHER_type,
 EVP_CIPHER_CTX_cipher,
-EVP_CIPHER_CTX_name,
 EVP_CIPHER_CTX_nid,
-EVP_CIPHER_CTX_get_params,
-EVP_CIPHER_gettable_ctx_params,
-EVP_CIPHER_CTX_set_params,
-EVP_CIPHER_settable_ctx_params,
 EVP_CIPHER_CTX_block_size,
 EVP_CIPHER_CTX_key_length,
 EVP_CIPHER_CTX_iv_length,
-EVP_CIPHER_CTX_tag_length,
 EVP_CIPHER_CTX_get_app_data,
 EVP_CIPHER_CTX_set_app_data,
 EVP_CIPHER_CTX_type,
@@ -106,8 +88,7 @@ EVP_CIPHER_CTX_mode,
 EVP_CIPHER_param_to_asn1,
 EVP_CIPHER_asn1_to_param,
 EVP_CIPHER_CTX_set_padding,
-EVP_enc_null,
-EVP_CIPHER_do_all_provided
+EVP_enc_null
 - EVP cipher routines</p>
 <p>
 </p>
@@ -116,10 +97,6 @@ EVP_CIPHER_do_all_provided
 <pre>
  #include &lt;openssl/evp.h&gt;</pre>
 <pre>
- EVP_CIPHER *EVP_CIPHER_fetch(OPENSSL_CTX *ctx, const char *algorithm,
-                              const char *properties);
- int EVP_CIPHER_up_ref(EVP_CIPHER *cipher);
- void EVP_CIPHER_free(EVP_CIPHER *cipher);
  EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
  int EVP_CIPHER_CTX_reset(EVP_CIPHER_CTX *ctx);
  void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *ctx);</pre>
@@ -154,9 +131,6 @@ EVP_CIPHER_do_all_provided
                     const unsigned char *key, const unsigned char *iv, int enc);
  int EVP_CipherFinal(EVP_CIPHER_CTX *ctx, unsigned char *outm, int *outl);</pre>
 <pre>
- int EVP_Cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
-                const unsigned char *in, unsigned int inl);</pre>
-<pre>
  int EVP_CIPHER_CTX_set_padding(EVP_CIPHER_CTX *x, int padding);
  int EVP_CIPHER_CTX_set_key_length(EVP_CIPHER_CTX *x, int keylen);
  int EVP_CIPHER_CTX_ctrl(EVP_CIPHER_CTX *ctx, int type, int arg, void *ptr);
@@ -167,13 +141,6 @@ EVP_CIPHER_do_all_provided
  const EVP_CIPHER *EVP_get_cipherbyobj(const ASN1_OBJECT *a);</pre>
 <pre>
  int EVP_CIPHER_nid(const EVP_CIPHER *e);
- int EVP_CIPHER_number(const EVP_CIPHER *e);
- int EVP_CIPHER_is_a(const EVP_CIPHER *cipher, const char *name);
- void EVP_CIPHER_names_do_all(const EVP_CIPHER *cipher,
-                              void (*fn)(const char *name, void *data),
-                              void *data);
- const char *EVP_CIPHER_name(const EVP_CIPHER *cipher);
- const OSSL_PROVIDER *EVP_CIPHER_provider(const EVP_CIPHER *cipher);
  int EVP_CIPHER_block_size(const EVP_CIPHER *e);
  int EVP_CIPHER_key_length(const EVP_CIPHER *e);
  int EVP_CIPHER_iv_length(const EVP_CIPHER *e);
@@ -183,18 +150,9 @@ EVP_CIPHER_do_all_provided
 <pre>
  const EVP_CIPHER *EVP_CIPHER_CTX_cipher(const EVP_CIPHER_CTX *ctx);
  int EVP_CIPHER_CTX_nid(const EVP_CIPHER_CTX *ctx);
- const char *EVP_CIPHER_CTX_name(const EVP_CIPHER_CTX *ctx);</pre>
-<pre>
- int EVP_CIPHER_get_params(EVP_CIPHER *cipher, OSSL_PARAM params[]);
- int EVP_CIPHER_CTX_set_params(EVP_CIPHER_CTX *ctx, const OSSL_PARAM params[]);
- int EVP_CIPHER_CTX_get_params(EVP_CIPHER_CTX *ctx, OSSL_PARAM params[]);
- const OSSL_PARAM *EVP_CIPHER_gettable_params(const EVP_CIPHER *cipher);
- const OSSL_PARAM *EVP_CIPHER_settable_ctx_params(const EVP_CIPHER *cipher);
- const OSSL_PARAM *EVP_CIPHER_gettable_ctx_params(const EVP_CIPHER *cipher);
  int EVP_CIPHER_CTX_block_size(const EVP_CIPHER_CTX *ctx);
  int EVP_CIPHER_CTX_key_length(const EVP_CIPHER_CTX *ctx);
  int EVP_CIPHER_CTX_iv_length(const EVP_CIPHER_CTX *ctx);
- int EVP_CIPHER_CTX_tag_length(const EVP_CIPHER_CTX *ctx);
  void *EVP_CIPHER_CTX_get_app_data(const EVP_CIPHER_CTX *ctx);
  void EVP_CIPHER_CTX_set_app_data(const EVP_CIPHER_CTX *ctx, void *data);
  int EVP_CIPHER_CTX_type(const EVP_CIPHER_CTX *ctx);
@@ -202,27 +160,12 @@ EVP_CIPHER_do_all_provided
 <pre>
  int EVP_CIPHER_param_to_asn1(EVP_CIPHER_CTX *c, ASN1_TYPE *type);
  int EVP_CIPHER_asn1_to_param(EVP_CIPHER_CTX *c, ASN1_TYPE *type);</pre>
-<pre>
- void EVP_CIPHER_do_all_provided(OPENSSL_CTX *libctx,
-                                 void (*fn)(EVP_CIPHER *cipher, void *arg),
-                                 void *arg);</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>The EVP cipher routines are a high level interface to certain
 symmetric ciphers.</p>
-<p>The <strong>EVP_CIPHER</strong> type is a structure for cipher method implementation.</p>
-<p><code>EVP_CIPHER_fetch()</code> fetches the cipher implementation for the given
-<strong>algorithm</strong> from any provider offering it, within the criteria given
-by the <strong>properties</strong>.
-See <em>provider(7)/Fetching algorithms</em> for further information.</p>
-<p>The returned value must eventually be freed with <code>EVP_CIPHER_free()</code>.</p>
-<p><code>EVP_CIPHER_up_ref()</code> increments the reference count for an <strong>EVP_CIPHER</strong>
-structure.</p>
-<p><code>EVP_CIPHER_free()</code> decrements the reference count for the <strong>EVP_CIPHER</strong>
-structure.
-If the reference count drops to 0 then the structure is freed.</p>
 <p><code>EVP_CIPHER_CTX_new()</code> creates a cipher context.</p>
 <p><code>EVP_CIPHER_CTX_free()</code> clears all information from a cipher context
 and free up any allocated memory associate with it, including <strong>ctx</strong>
@@ -230,19 +173,16 @@ itself. This function should be called after all operations using a
 cipher are complete so sensitive information does not remain in
 memory.</p>
 <p><code>EVP_EncryptInit_ex()</code> sets up cipher context <strong>ctx</strong> for encryption
-with cipher <strong>type</strong>. <strong>type</strong> is typically supplied by a function such
-as EVP_aes_256_cbc(), or a value explicitly fetched with
-<code>EVP_CIPHER_fetch()</code>. If <strong>impl</strong> is non-NULL, its implementation of the
-cipher <strong>type</strong> is used if there is one, and if not, the default
-implementation is used. <strong>key</strong> is the symmetric key to use
+with cipher <strong>type</strong> from ENGINE <strong>impl</strong>. <strong>ctx</strong> must be created
+before calling this function. <strong>type</strong> is normally supplied
+by a function such as EVP_aes_256_cbc(). If <strong>impl</strong> is NULL then the
+default implementation is used. <strong>key</strong> is the symmetric key to use
 and <strong>iv</strong> is the IV to use (if necessary), the actual number of bytes
 used for the key and IV depends on the cipher. It is possible to set
 all parameters to NULL except <strong>type</strong> in an initial call and supply
 the remaining parameters in subsequent calls, all of which have <strong>type</strong>
 set to NULL. This is done when the default cipher parameters are not
-appropriate.
-For EVP_CIPH_GCM_MODE the IV will be generated internally if it is not
-specified.</p>
+appropriate.</p>
 <p><code>EVP_EncryptUpdate()</code> encrypts <strong>inl</strong> bytes from the buffer <strong>in</strong> and
 writes the encrypted version to <strong>out</strong>. This function can be called
 multiple times to encrypt successive blocks of data. The amount
@@ -289,14 +229,6 @@ identical to <code>EVP_EncryptFinal_ex()</code>, <code>EVP_DecryptFinal_ex()</co
 <code>EVP_CipherFinal_ex()</code>. In previous releases they also cleaned up
 the <strong>ctx</strong>, but this is no longer done and <code>EVP_CIPHER_CTX_clean()</code>
 must be called to free any context resources.</p>
-<p><code>EVP_Cipher()</code> encrypts or decrypts a maximum <em>inl</em> amount of bytes from
-<em>in</em> and leaves the result in <em>out</em>.
-If the cipher doesn't have the flag <strong>EVP_CIPH_FLAG_CUSTOM_CIPHER</strong> set,
-then <em>inl</em> must be a multiple of <code>EVP_CIPHER_block_size()</code>.  If it isn't,
-the result is undefined.  If the cipher has that flag set, then <em>inl</em>
-can be any size.
-This function is historic and shouldn't be used in an application, please
-consider using <code>EVP_CipherUpdate()</code> and EVP_CipherFinal_ex instead.</p>
 <p><code>EVP_get_cipherbyname()</code>, <code>EVP_get_cipherbynid()</code> and <code>EVP_get_cipherbyobj()</code>
 return an EVP_CIPHER structure when passed a cipher name, a NID or an
 ASN1_OBJECT structure.</p>
@@ -312,18 +244,6 @@ standard block padding and the padding is checked and removed when
 decrypting. If the <strong>pad</strong> parameter is zero then no padding is
 performed, the total amount of data encrypted or decrypted must then
 be a multiple of the block size or an error will occur.</p>
-<p><code>EVP_CIPHER_get_params()</code> retrieves the requested list of algorithm
-<strong>params</strong> from a <strong>cipher</strong>.</p>
-<p><code>EVP_CIPHER_CTX_set_params()</code> Sets the list of operation <strong>params</strong> into a CIPHER
-context <strong>ctx</strong>.</p>
-<p><code>EVP_CIPHER_CTX_get_params()</code> retrieves the requested list of operation
-<strong>params</strong> from CIPHER context <strong>ctx</strong>.</p>
-<p><code>EVP_CIPHER_gettable_params()</code>, <code>EVP_CIPHER_gettable_ctx_params()</code>, and
-<code>EVP_CIPHER_settable_ctx_params()</code> get a constant <strong>OSSL_PARAM</strong> array
-that describes the retrievable and settable parameters, i.e. parameters
-that can be used with <code>EVP_CIPHER_get_params()</code>, <code>EVP_CIPHER_CTX_get_params()</code>
-and <code>EVP_CIPHER_CTX_set_params()</code>, respectively.
-See <em>OSSL_PARAM(3)</em> for the use of <strong>OSSL_PARAM</strong> as parameter descriptor.</p>
 <p><code>EVP_CIPHER_key_length()</code> and <code>EVP_CIPHER_CTX_key_length()</code> return the key
 length of a cipher when passed an <strong>EVP_CIPHER</strong> or <strong>EVP_CIPHER_CTX</strong>
 structure. The constant <strong>EVP_MAX_KEY_LENGTH</strong> is the maximum key length
@@ -337,9 +257,6 @@ length to any value other than the fixed value is an error.</p>
 length of a cipher when passed an <strong>EVP_CIPHER</strong> or <strong>EVP_CIPHER_CTX</strong>.
 It will return zero if the cipher does not use an IV.  The constant
 <strong>EVP_MAX_IV_LENGTH</strong> is the maximum IV length for all ciphers.</p>
-<p><code>EVP_CIPHER_CTX_tag_length()</code> returns the tag length of a AEAD cipher when passed
-a <strong>EVP_CIPHER_CTX</strong>. It will return zero if the cipher does not support a tag.
-It returns a default value if the tag length has not been set.</p>
 <p><code>EVP_CIPHER_block_size()</code> and <code>EVP_CIPHER_CTX_block_size()</code> return the block
 size of a cipher when passed an <strong>EVP_CIPHER</strong> or <strong>EVP_CIPHER_CTX</strong>
 structure. The constant <strong>EVP_MAX_BLOCK_LENGTH</strong> is also the maximum block
@@ -350,32 +267,13 @@ IDENTIFIER as such it ignores the cipher parameters and 40 bit RC2 and
 128 bit RC2 have the same NID. If the cipher does not have an object
 identifier or does not have ASN1 support this function will return
 <strong>NID_undef</strong>.</p>
-<p><code>EVP_CIPHER_is_a()</code> returns 1 if <em>cipher</em> is an implementation of an
-algorithm that's identifiable with <em>name</em>, otherwise 0.
-If <em>cipher</em> is a legacy cipher (it's the return value from the likes
-of EVP_aes128() rather than the result of an EVP_CIPHER_fetch()), only
-cipher names registered with the default library context (see
-<em>OPENSSL_CTX(3)</em>) will be considered.</p>
-<p><code>EVP_CIPHER_number()</code> returns the internal dynamic number assigned to
-the <em>cipher</em>.  This is only useful with fetched <strong>EVP_CIPHER</strong>s.</p>
-<p><code>EVP_CIPHER_name()</code> and <code>EVP_CIPHER_CTX_name()</code> return the name of the passed
-cipher or context.  For fetched ciphers with multiple names, only one
-of them is returned; it's recommended to use <code>EVP_CIPHER_names_do_all()</code>
-instead.</p>
-<p><code>EVP_CIPHER_names_do_all()</code> traverses all names for the <em>cipher</em>, and
-calls <em>fn</em> with each name and <em>data</em>.  This is only useful with
-fetched <strong>EVP_CIPHER</strong>s.</p>
-<p><code>EVP_CIPHER_provider()</code> returns an <strong>OSSL_PROVIDER</strong> pointer to the provider
-that implements the given <strong>EVP_CIPHER</strong>.</p>
 <p><code>EVP_CIPHER_CTX_cipher()</code> returns the <strong>EVP_CIPHER</strong> structure when passed
 an <strong>EVP_CIPHER_CTX</strong> structure.</p>
 <p><code>EVP_CIPHER_mode()</code> and <code>EVP_CIPHER_CTX_mode()</code> return the block cipher mode:
 EVP_CIPH_ECB_MODE, EVP_CIPH_CBC_MODE, EVP_CIPH_CFB_MODE, EVP_CIPH_OFB_MODE,
 EVP_CIPH_CTR_MODE, EVP_CIPH_GCM_MODE, EVP_CIPH_CCM_MODE, EVP_CIPH_XTS_MODE,
-EVP_CIPH_WRAP_MODE, EVP_CIPH_OCB_MODE or EVP_CIPH_SIV_MODE. If the cipher is a
-stream cipher then EVP_CIPH_STREAM_CIPHER is returned.</p>
-<p><code>EVP_CIPHER_flags()</code> returns any flags associated with the cipher. See
-<code>EVP_CIPHER_meth_set_flags()</code> for a list of currently defined flags.</p>
+EVP_CIPH_WRAP_MODE or EVP_CIPH_OCB_MODE. If the cipher is a stream cipher then
+EVP_CIPH_STREAM_CIPHER is returned.</p>
 <p>EVP_CIPHER_param_to_asn1() sets the AlgorithmIdentifier &quot;parameter&quot; based
 on the passed cipher. This will typically include any parameters and an
 IV. The cipher IV (if any) must be set when this call is made. This call
@@ -398,17 +296,10 @@ and set.</p>
 based on the cipher context. The EVP_CIPHER can provide its own random key
 generation routine to support keys of a specific form. <strong>Key</strong> must point to a
 buffer at least as big as the value returned by <code>EVP_CIPHER_CTX_key_length()</code>.</p>
-<p><code>EVP_CIPHER_do_all_provided()</code> traverses all ciphers implemented by all activated
-providers in the given library context <em>libctx</em>, and for each of the
-implementations, calls the given function <em>fn</em> with the implementation method
-and the given <em>arg</em> as argument.</p>
 <p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><code>EVP_CIPHER_fetch()</code> returns a pointer to a <strong>EVP_CIPHER</strong> for success
-and <strong>NULL</strong> for failure.</p>
-<p><code>EVP_CIPHER_up_ref()</code> returns 1 for success or 0 otherwise.</p>
 <p><code>EVP_CIPHER_CTX_new()</code> returns a pointer to a newly created
 <strong>EVP_CIPHER_CTX</strong> for success and <strong>NULL</strong> for failure.</p>
 <p><code>EVP_EncryptInit_ex()</code>, <code>EVP_EncryptUpdate()</code> and <code>EVP_EncryptFinal_ex()</code>
@@ -417,10 +308,6 @@ return 1 for success and 0 for failure.</p>
 <code>EVP_DecryptFinal_ex()</code> returns 0 if the decrypt failed or 1 for success.</p>
 <p><code>EVP_CipherInit_ex()</code> and <code>EVP_CipherUpdate()</code> return 1 for success and 0 for failure.
 <code>EVP_CipherFinal_ex()</code> returns 0 for a decryption failure or 1 for success.</p>
-<p><code>EVP_Cipher()</code> returns the amount of encrypted / decrypted bytes, or -1
-on failure, if the flag <strong>EVP_CIPH_FLAG_CUSTOM_CIPHER</strong> is set for the
-cipher.  <code>EVP_Cipher()</code> returns 1 on success or 0 on failure, if the flag
-<strong>EVP_CIPH_FLAG_CUSTOM_CIPHER</strong> is not set for the cipher.</p>
 <p><code>EVP_CIPHER_CTX_reset()</code> returns 1 for success and 0 for failure.</p>
 <p><code>EVP_get_cipherbyname()</code>, <code>EVP_get_cipherbynid()</code> and <code>EVP_get_cipherbyobj()</code>
 return an <strong>EVP_CIPHER</strong> structure or NULL on error.</p>
@@ -432,8 +319,6 @@ length.</p>
 <p><code>EVP_CIPHER_CTX_set_padding()</code> always returns 1.</p>
 <p><code>EVP_CIPHER_iv_length()</code> and <code>EVP_CIPHER_CTX_iv_length()</code> return the IV
 length or zero if the cipher does not use an IV.</p>
-<p><code>EVP_CIPHER_CTX_tag_length()</code> return the tag length or zero if the cipher does not
-use a tag.</p>
 <p><code>EVP_CIPHER_type()</code> and <code>EVP_CIPHER_CTX_type()</code> return the NID of the cipher's
 OBJECT IDENTIFIER or NID_undef if it has no defined OBJECT IDENTIFIER.</p>
 <p><code>EVP_CIPHER_CTX_cipher()</code> returns an <strong>EVP_CIPHER</strong> structure.</p>
@@ -457,7 +342,7 @@ interface.</p>
 <p>
 </p>
 <hr />
-<h1><a name="aead_interface">AEAD INTERFACE</a></h1>
+<h1><a name="aead_interface">AEAD Interface</a></h1>
 <p>The EVP interface for Authenticated Encryption with Associated Data (AEAD)
 modes are subtly altered and several additional <em>ctrl</em> operations are supported
 depending on the mode specified.</p>
@@ -525,7 +410,7 @@ the length of the tag (with the <code>tag</code> parameter set to NULL) when enc
 The tag length is often referred to as <strong>M</strong>. If not set a default value is
 used (12 for AES). When decrypting, the tag needs to be set before passing
 in data to be decrypted, but as in GCM and OCB mode, it can be set after
-passing additional authenticated data (see <a href="#aead_interface">AEAD INTERFACE</a>).</p>
+passing additional authenticated data (see <a href="#aead_interface">AEAD Interface</a>).</p>
 </dd>
 <dt><strong>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_CCM_SET_L, ivlen, NULL)</strong></dt>
 
@@ -540,44 +425,6 @@ nonce value. The nonce length is given by <strong>15 - L</strong> so it is 7 by 
 AES.</p>
 </dd>
 </dl>
-<p>
-</p>
-<h2><a name="siv_mode">SIV Mode</a></h2>
-<p>For SIV mode ciphers the behaviour of the EVP interface is subtly
-altered and several additional ctrl operations are supported.</p>
-<p>To specify any additional authenticated data (AAD) and/or a Nonce, a call to
-<code>EVP_CipherUpdate()</code>, <code>EVP_EncryptUpdate()</code> or <code>EVP_DecryptUpdate()</code> should be made
-with the output parameter <strong>out</strong> set to <strong>NULL</strong>.</p>
-<p>RFC5297 states that the Nonce is the last piece of AAD before the actual
-encrypt/decrypt takes place. The API does not differentiate the Nonce from
-other AAD.</p>
-<p>When decrypting the return value of <code>EVP_DecryptFinal()</code> or <code>EVP_CipherFinal()</code>
-indicates if the operation was successful. If it does not indicate success
-the authentication operation has failed and any output data <strong>MUST NOT</strong>
-be used as it is corrupted.</p>
-<p>The following ctrls are supported in both SIV modes.</p>
-<dl>
-<dt><strong>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag);</strong></dt>
-
-<dd>
-<p>Writes <strong>taglen</strong> bytes of the tag value to the buffer indicated by <strong>tag</strong>.
-This call can only be made when encrypting data and <strong>after</strong> all data has been
-processed (e.g. after an <code>EVP_EncryptFinal()</code> call). For SIV mode the taglen must
-be 16.</p>
-</dd>
-<dt><strong>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, taglen, tag);</strong></dt>
-
-<dd>
-<p>Sets the expected tag to <strong>taglen</strong> bytes from <strong>tag</strong>. This call is only legal
-when decrypting data and must be made <strong>before</strong> any data is processed (e.g.
-before any <code>EVP_DecryptUpdate()</code> call). For SIV mode the taglen must be 16.</p>
-</dd>
-</dl>
-<p>SIV mode makes two passes over the input data, thus, only one call to
-<code>EVP_CipherUpdate()</code>, <code>EVP_EncryptUpdate()</code> or <code>EVP_DecryptUpdate()</code> should be made
-with <strong>out</strong> set to a non-<strong>NULL</strong> value. A call to <code>EVP_Decrypt_Final()</code> or
-<code>EVP_CipherFinal()</code> is not required, but will indicate if the update
-operation succeeded.</p>
 <p>
 </p>
 <h2><a name="chacha20_poly1305">ChaCha20-Poly1305</a></h2>
@@ -770,20 +617,20 @@ with a 128-bit key:</p>
 <h1><a name="see_also">SEE ALSO</a></h1>
 <p><em>evp(7)</em></p>
 <p>Supported ciphers are listed in:</p>
-<p><em>EVP_aes_128_gcm(3)</em>,
-<em>EVP_aria_128_gcm(3)</em>,
-<em>EVP_bf_cbc(3)</em>,
-<em>EVP_camellia_128_ecb(3)</em>,
-<em>EVP_cast5_cbc(3)</em>,
+<p><em>EVP_aes(3)</em>,
+<em>EVP_aria(3)</em>,
+<em>EVP_bf(3)</em>,
+<em>EVP_camellia(3)</em>,
+<em>EVP_cast5(3)</em>,
 <em>EVP_chacha20(3)</em>,
-<em>EVP_des_cbc(3)</em>,
-<em>EVP_desx_cbc(3)</em>,
-<em>EVP_idea_cbc(3)</em>,
-<em>EVP_rc2_cbc(3)</em>,
+<em>EVP_des(3)</em>,
+<em>EVP_desx(3)</em>,
+<em>EVP_idea(3)</em>,
+<em>EVP_rc2(3)</em>,
 <em>EVP_rc4(3)</em>,
-<em>EVP_rc5_32_12_16_cbc(3)</em>,
-<em>EVP_seed_cbc(3)</em>,
-<em>EVP_sm4_cbc(3)</em></p>
+<em>EVP_rc5(3)</em>,
+<em>EVP_seed(3)</em>,
+<em>EVP_sm4(3)</em></p>
 <p>
 </p>
 <hr />
@@ -793,15 +640,12 @@ with a 128-bit key:</p>
 <code>EVP_CIPHER_CTX_reset()</code> appeared and <code>EVP_CIPHER_CTX_cleanup()</code>
 disappeared.  <code>EVP_CIPHER_CTX_init()</code> remains as an alias for
 <code>EVP_CIPHER_CTX_reset()</code>.</p>
-<p>The <code>EVP_CIPHER_fetch()</code>, <code>EVP_CIPHER_free()</code>, <code>EVP_CIPHER_up_ref()</code>,
-<code>EVP_CIPHER_CTX_set_params()</code> and <code>EVP_CIPHER_CTX_get_params()</code> functions
-were added in 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

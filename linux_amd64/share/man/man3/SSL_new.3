@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "SSL_NEW 3"
-.TH SSL_NEW 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SSL_NEW 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -154,24 +154,10 @@ structure are freed.
 \&\fISSL_up_ref()\fR increments the reference count for an
 existing \fB\s-1SSL\s0\fR structure.
 .PP
-\&\fISSL_dup()\fR duplicates an existing \fB\s-1SSL\s0\fR structure into a new allocated one
-or just increments the reference count if the connection is active. All
+\&\fISSL_dup()\fR duplicates an existing \fB\s-1SSL\s0\fR structure into a new allocated one. All
 settings are inherited from the original \fB\s-1SSL\s0\fR structure. Dynamic data (i.e.
 existing connection details) are not copied, the new \fB\s-1SSL\s0\fR is set into an
 initial accept (server) or connect (client) state.
-.PP
-\&\fISSL_dup()\fR allows applications to configure an \s-1SSL\s0 handle for use in multiple
-\&\s-1SSL\s0 connections, and then duplicate it prior to initiating each connection
-with the duplicated handle.  Use of \fISSL_dup()\fR avoids the need to repeat
-the configuration of the handles for each connection.
-.PP
-For \fISSL_dup()\fR to work, the connection \s-1MUST\s0 be in its initial state and
-\&\s-1MUST\s0 \s-1NOT\s0 have not yet have started the \s-1SSL\s0 handshake.  For connections
-that are not in their initial state \fISSL_dup()\fR just increments an internal
-reference count and returns the \fIsame\fR handle.  It may be possible to
-use \fISSL_clear\fR\|(3) to recycle an \s-1SSL\s0 handle that is not in its initial
-state for re-use, but this is best avoided.  Instead, save and restore
-the session, if desired, and construct a fresh handle for each connection.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 The following return values can occur:
@@ -194,7 +180,7 @@ The return value points to an allocated \s-1SSL\s0 structure.
 .IX Header "COPYRIGHT"
 Copyright 2000\-2017 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

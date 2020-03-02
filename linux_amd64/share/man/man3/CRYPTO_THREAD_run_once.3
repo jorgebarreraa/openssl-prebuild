@@ -124,16 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "CRYPTO_THREAD_RUN_ONCE 3"
-.TH CRYPTO_THREAD_RUN_ONCE 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH CRYPTO_THREAD_RUN_ONCE 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-CRYPTO_THREAD_run_once,
-CRYPTO_THREAD_lock_new, CRYPTO_THREAD_read_lock, CRYPTO_THREAD_write_lock,
-CRYPTO_THREAD_unlock, CRYPTO_THREAD_lock_free,
-CRYPTO_atomic_add \- OpenSSL thread support
+CRYPTO_THREAD_run_once, CRYPTO_THREAD_lock_new, CRYPTO_THREAD_read_lock, CRYPTO_THREAD_write_lock, CRYPTO_THREAD_unlock, CRYPTO_THREAD_lock_free, CRYPTO_atomic_add \- OpenSSL thread support
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -206,17 +203,6 @@ application developer's responsibility to include windows.h prior to
 crypto.h where use of CRYPTO_THREAD_* types and functions is required.
 .SH "EXAMPLES"
 .IX Header "EXAMPLES"
-You can find out if OpenSSL was configured with thread support:
-.PP
-.Vb 6
-\& #include <openssl/opensslconf.h>
-\& #if defined(OPENSSL_THREADS)
-\&     /* thread support enabled */
-\& #else
-\&     /* no thread support */
-\& #endif
-.Ve
-.PP
 This example safely initializes and uses a lock.
 .PP
 .Vb 4
@@ -263,14 +249,26 @@ This can only be done at process exit or when a dynamically loaded library is
 no longer in use and is unloaded.
 The simplest solution is to just \*(L"leak\*(R" the lock in applications and not
 repeatedly load/unload shared libraries that allocate locks.
+.SH "NOTES"
+.IX Header "NOTES"
+You can find out if OpenSSL was configured with thread support:
+.PP
+.Vb 6
+\& #include <openssl/opensslconf.h>
+\& #if defined(OPENSSL_THREADS)
+\&     /* thread support enabled */
+\& #else
+\&     /* no thread support */
+\& #endif
+.Ve
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIcrypto\fR\|(7)
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2000\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

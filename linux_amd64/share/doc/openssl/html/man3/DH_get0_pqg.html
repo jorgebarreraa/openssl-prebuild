@@ -59,11 +59,7 @@ DH_get_length, DH_set_length - Routines for getting and setting data in a DH obj
  const BIGNUM *DH_get0_pub_key(const DH *dh);
  void DH_clear_flags(DH *dh, int flags);
  int DH_test_flags(const DH *dh, int flags);
- void DH_set_flags(DH *dh, int flags);</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
-<pre>
+ void DH_set_flags(DH *dh, int flags);
  ENGINE *DH_get0_engine(DH *d);
  long DH_get_length(const DH *dh);
  int DH_set_length(DH *dh, long length);</pre>
@@ -110,12 +106,11 @@ flags can be tested in one go. All flags that are currently set are returned, or
 zero if none of the flags are set. <code>DH_clear_flags()</code> clears the specified flags
 within the DH object.</p>
 <p>DH_get0_engine() returns a handle to the ENGINE that has been set for this DH
-object, or NULL if no such ENGINE has been set. This function is deprecated.</p>
+object, or NULL if no such ENGINE has been set.</p>
 <p>The <code>DH_get_length()</code> and <code>DH_set_length()</code> functions get and set the optional
-length parameter associated with this DH object. If the length is nonzero then
+length parameter associated with this DH object. If the length is non-zero then
 it is used, otherwise it is ignored. The <strong>length</strong> parameter indicates the
-length of the secret exponent (private key) in bits. These functions are
-deprecated.</p>
+length of the secret exponent (private key) in bits.</p>
 <p>
 </p>
 <hr />
@@ -146,15 +141,13 @@ or zero if no such length has been explicitly set.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>The DH_get0_engine(), <code>DH_get_length()</code> and <code>DH_set_length()</code> functions were
-deprecated in OpenSSL 3.0.</p>
 <p>The functions described here were added in OpenSSL 1.1.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

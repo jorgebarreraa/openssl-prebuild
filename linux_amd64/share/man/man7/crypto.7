@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "CRYPTO 7"
-.TH CRYPTO 7 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH CRYPTO 7 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -136,13 +136,13 @@ crypto \- OpenSSL cryptographic library
 See the individual manual pages for details.
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-The OpenSSL crypto library (\f(CW\*(C`libcrypto\*(C'\fR) implements a wide range of
-cryptographic algorithms used in various Internet standards. The services
-provided by this library are used by the OpenSSL implementations of \s-1SSL\s0, \s-1TLS\s0
+The OpenSSL \fBcrypto\fR library implements a wide range of cryptographic
+algorithms used in various Internet standards. The services provided
+by this library are used by the OpenSSL implementations of \s-1SSL\s0, \s-1TLS\s0
 and S/MIME, and they have also been used to implement \s-1SSH\s0, OpenPGP, and
 other cryptographic standards.
 .PP
-\&\f(CW\*(C`libcrypto\*(C'\fR consists of a number of sub-libraries that implement the
+\&\fBlibcrypto\fR consists of a number of sub-libraries that implement the
 individual algorithms.
 .PP
 The functionality includes symmetric encryption, public key
@@ -161,11 +161,11 @@ Some of the newer functions follow a naming convention using the numbers
 .PP
 The \fB0\fR version uses the supplied structure pointer directly
 in the parent and it will be freed up when the parent is freed.
-In the above example \fIcrl\fR would be freed but \fIrev\fR would not.
+In the above example \fBcrl\fR would be freed but \fBrev\fR would not.
 .PP
 The \fB1\fR function uses a copy of the supplied structure pointer
 (or in some cases increases its link count) in the parent and
-so both (\fIx\fR and \fIobj\fR above) should be freed up.
+so both (\fBx\fR and \fBobj\fR above) should be freed up.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 See the individual manual pages for details.
@@ -176,7 +176,7 @@ See the individual manual pages for details.
 .IX Header "COPYRIGHT"
 Copyright 2000\-2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

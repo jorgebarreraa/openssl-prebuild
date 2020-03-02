@@ -124,14 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_BYTES 3"
-.TH RAND_BYTES 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_BYTES 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-RAND_bytes, RAND_priv_bytes, RAND_bytes_ex, RAND_priv_bytes_ex,
-RAND_pseudo_bytes \- generate random data
+RAND_bytes, RAND_priv_bytes, RAND_pseudo_bytes \- generate random data
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -139,17 +138,14 @@ RAND_pseudo_bytes \- generate random data
 \&
 \& int RAND_bytes(unsigned char *buf, int num);
 \& int RAND_priv_bytes(unsigned char *buf, int num);
-\&
-\& int RAND_bytes_ex(OPENSSL_CTX *ctx, unsigned char *buf, int num);
-\& int RAND_priv_bytes_ex(OPENSSL_CTX *ctx, unsigned char *buf, int num);
 .Ve
 .PP
-Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
+Deprecated:
 .PP
-.Vb 1
+.Vb 3
+\& #if OPENSSL_API_COMPAT < 0x10100000L
 \& int RAND_pseudo_bytes(unsigned char *buf, int num);
+\& #endif
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -162,15 +158,6 @@ default \s-1RAND_METHOD\s0, this function uses a separate \*(L"private\*(R" \s-1
 instance so that a compromise of the \*(L"public\*(R" \s-1PRNG\s0 instance will not
 affect the secrecy of these private values, as described in \s-1\fIRAND\s0\fR\|(7)
 and \s-1\fIRAND_DRBG\s0\fR\|(7).
-.PP
-\&\fIRAND_bytes_ex()\fR and \fIRAND_priv_bytes_ex()\fR are the same as \fIRAND_bytes()\fR and
-\&\fIRAND_priv_bytes()\fR except that they both take an additional \fIctx\fR parameter.
-The \s-1DRBG\s0 used for the operation is the public or private \s-1DRBG\s0 associated with
-the specified \fIctx\fR. The parameter can be \s-1NULL\s0, in which case
-the default library context is used (see \s-1\fIOPENSSL_CTX\s0\fR\|(3).
-If the default \s-1RAND_METHOD\s0 has been changed then for compatibility reasons the
-\&\s-1RAND_METHOD\s0 will be used in preference and the \s-1DRBG\s0 of the library context
-ignored.
 .SH "NOTES"
 .IX Header "NOTES"
 Always check the error return value of \fIRAND_bytes()\fR and
@@ -197,13 +184,11 @@ obtained by \fIERR_get_error\fR\|(3).
 \&\fIRAND_pseudo_bytes()\fR was deprecated in OpenSSL 1.1.0; use \fIRAND_bytes()\fR instead.
 .IP "\(bu" 2
 The \fIRAND_priv_bytes()\fR function was added in OpenSSL 1.1.1.
-.IP "\(bu" 2
-The \fIRAND_bytes_ex()\fR and \fIRAND_priv_bytes_ex()\fR functions were added in OpenSSL 3.0
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

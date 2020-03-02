@@ -23,7 +23,6 @@
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#conforming_to">CONFORMING TO</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -43,9 +42,6 @@ MD4_Final, MD5_Init, MD5_Update, MD5_Final - MD2, MD4, and MD5 hash functions</p
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/md2.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  unsigned char *MD2(const unsigned char *d, unsigned long n, unsigned char *md);</pre>
 <pre>
@@ -54,9 +50,6 @@ MD4_Final, MD5_Init, MD5_Update, MD5_Final - MD2, MD4, and MD5 hash functions</p
  int MD2_Final(unsigned char *md, MD2_CTX *c);</pre>
 <pre>
  #include &lt;openssl/md4.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  unsigned char *MD4(const unsigned char *d, unsigned long n, unsigned char *md);</pre>
 <pre>
@@ -65,9 +58,6 @@ MD4_Final, MD5_Init, MD5_Update, MD5_Final - MD2, MD4, and MD5 hash functions</p
  int MD4_Final(unsigned char *md, MD4_CTX *c);</pre>
 <pre>
  #include &lt;openssl/md5.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  unsigned char *MD5(const unsigned char *d, unsigned long n, unsigned char *md);</pre>
 <pre>
@@ -78,9 +68,6 @@ MD4_Final, MD5_Init, MD5_Update, MD5_Final - MD2, MD4, and MD5 hash functions</p
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated.
-Applications should instead use <em>EVP_DigestInit_ex(3)</em>, <em>EVP_DigestUpdate(3)</em>
-and <em>EVP_DigestFinal_ex(3)</em>.</p>
 <p>MD2, MD4, and MD5 are cryptographic hash functions with a 128 bit output.</p>
 <p>MD2(), MD4(), and MD5() compute the MD2, MD4, and MD5 message digest
 of the <strong>n</strong> bytes at <strong>d</strong> and place it in <strong>md</strong> (which must have space
@@ -127,14 +114,9 @@ success, 0 otherwise.</p>
 <p>
 </p>
 <hr />
-<h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
-<p>
-</p>
-<hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

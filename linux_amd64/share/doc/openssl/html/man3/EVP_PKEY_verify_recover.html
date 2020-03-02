@@ -35,8 +35,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_PKEY_verify_recover_init, EVP_PKEY_verify_recover
-- recover signature using a public key algorithm</p>
+<p>EVP_PKEY_verify_recover_init, EVP_PKEY_verify_recover - recover signature using a public key algorithm</p>
 <p>
 </p>
 <hr />
@@ -52,18 +51,15 @@
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>EVP_PKEY_verify_recover_init()</code> initializes a public key algorithm context
-<em>ctx</em> for signing using the algorithm given when the context was created
-using <em>EVP_PKEY_CTX_new(3)</em> or variants thereof.  The algorithm is used to
-fetch a <strong>EVP_SIGNATURE</strong> method implicitly, see <em>provider(7)/Implicit fetch</em>
-for more information about implict fetches.</p>
+<p>The <code>EVP_PKEY_verify_recover_init()</code> function initializes a public key algorithm
+context using key <strong>pkey</strong> for a verify recover operation.</p>
 <p>The <code>EVP_PKEY_verify_recover()</code> function recovers signed data
-using <em>ctx</em>. The signature is specified using the <em>sig</em> and
-<em>siglen</em> parameters. If <em>rout</em> is NULL then the maximum size of the output
-buffer is written to the <em>routlen</em> parameter. If <em>rout</em> is not NULL then
-before the call the <em>routlen</em> parameter should contain the length of the
-<em>rout</em> buffer, if the call is successful recovered data is written to
-<em>rout</em> and the amount of data written to <em>routlen</em>.</p>
+using <strong>ctx</strong>. The signature is specified using the <strong>sig</strong> and
+<strong>siglen</strong> parameters. If <strong>rout</strong> is <strong>NULL</strong> then the maximum size of the output
+buffer is written to the <strong>routlen</strong> parameter. If <strong>rout</strong> is not <strong>NULL</strong> then
+before the call the <strong>routlen</strong> parameter should contain the length of the
+<strong>rout</strong> buffer, if the call is successful recovered data is written to
+<strong>rout</strong> and the amount of data written to <strong>routlen</strong>.</p>
 <p>
 </p>
 <hr />
@@ -146,8 +142,8 @@ indicates the operation is not supported by the public key algorithm.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2013-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2013-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -35,8 +35,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_PKEY_verify_init, EVP_PKEY_verify
-- signature verification using a public key algorithm</p>
+<p>EVP_PKEY_verify_init, EVP_PKEY_verify - signature verification using a public key algorithm</p>
 <p>
 </p>
 <hr />
@@ -52,15 +51,12 @@
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>EVP_PKEY_verify_init()</code> initializes a public key algorithm context <em>ctx</em> for
-signing using the algorithm given when the context was created
-using <em>EVP_PKEY_CTX_new(3)</em> or variants thereof.  The algorithm is used to
-fetch a <strong>EVP_SIGNATURE</strong> method implicitly, see <em>provider(7)/Implicit fetch</em>
-for more information about implict fetches.</p>
+<p>The <code>EVP_PKEY_verify_init()</code> function initializes a public key algorithm
+context using key <strong>pkey</strong> for a signature verification operation.</p>
 <p>The <code>EVP_PKEY_verify()</code> function performs a public key verification operation
-using <em>ctx</em>. The signature is specified using the <em>sig</em> and
-<em>siglen</em> parameters. The verified data (i.e. the data believed originally
-signed) is specified using the <em>tbs</em> and <em>tbslen</em> parameters.</p>
+using <strong>ctx</strong>. The signature is specified using the <strong>sig</strong> and
+<strong>siglen</strong> parameters. The verified data (i.e. the data believed originally
+signed) is specified using the <strong>tbs</strong> and <strong>tbslen</strong> parameters.</p>
 <p>
 </p>
 <hr />
@@ -136,8 +132,8 @@ the public key algorithm.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

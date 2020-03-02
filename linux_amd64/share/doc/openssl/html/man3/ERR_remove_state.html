@@ -38,16 +38,15 @@
 </p>
 <hr />
 <h1><a name="synopsis">SYNOPSIS</a></h1>
-<p>Deprecated since OpenSSL 1.0.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
- void ERR_remove_state(unsigned long tid);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+ #if OPENSSL_API_COMPAT &lt; 0x10000000L
+ void ERR_remove_state(unsigned long tid);
+ #endif</pre>
 <pre>
- void ERR_remove_thread_state(void *tid);</pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
+ void ERR_remove_thread_state(void *tid);
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -78,7 +77,7 @@ and should not be used.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

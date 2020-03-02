@@ -57,7 +57,7 @@ BIO_get_shutdown - functions for managing BIO state information</p>
 the BIO. This data can subsequently be retrieved via a call to <code>BIO_get_data()</code>.
 This can be used by custom BIOs for storing implementation specific information.</p>
 <p>The <code>BIO_set_init()</code> function sets the value of the BIO's &quot;init&quot; flag to indicate
-whether initialisation has been completed for this BIO or not. A nonzero value
+whether initialisation has been completed for this BIO or not. A non-zero value
 indicates that initialisation is complete, whilst zero indicates that it is not.
 Often initialisation will complete during initial construction of the BIO. For
 some BIOs however, initialisation may not complete until after additional steps
@@ -78,7 +78,7 @@ associated with this BIO, or NULL if none has been set.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>bio(7)</em>, <em>BIO_meth_new(3)</em></p>
+<p><a href="/man7/bio.html">the bio manpage</a>, <a href="/man3/BIO_meth_new.html">the BIO_meth_new manpage</a></p>
 <p>
 </p>
 <hr />
@@ -89,7 +89,7 @@ associated with this BIO, or NULL if none has been set.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

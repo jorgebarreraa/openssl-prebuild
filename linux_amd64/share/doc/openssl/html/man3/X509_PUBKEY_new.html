@@ -33,9 +33,8 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>X509_PUBKEY_new, X509_PUBKEY_free, X509_PUBKEY_dup,
-X509_PUBKEY_set, X509_PUBKEY_get0, X509_PUBKEY_get,
-d2i_PUBKEY, i2d_PUBKEY, d2i_PUBKEY_bio, d2i_PUBKEY_fp,
+<p>X509_PUBKEY_new, X509_PUBKEY_free, X509_PUBKEY_set, X509_PUBKEY_get0,
+X509_PUBKEY_get, d2i_PUBKEY, i2d_PUBKEY, d2i_PUBKEY_bio, d2i_PUBKEY_fp,
 i2d_PUBKEY_fp, i2d_PUBKEY_bio, X509_PUBKEY_set0_param,
 X509_PUBKEY_get0_param - SubjectPublicKeyInfo public key functions</p>
 <p>
@@ -46,21 +45,20 @@ X509_PUBKEY_get0_param - SubjectPublicKeyInfo public key functions</p>
  #include &lt;openssl/x509.h&gt;</pre>
 <pre>
  X509_PUBKEY *X509_PUBKEY_new(void);
- void X509_PUBKEY_free(X509_PUBKEY *a);
- X509_PUBKEY *X509_PUBKEY_dup(const X509_PUBKEY *a);</pre>
+ void X509_PUBKEY_free(X509_PUBKEY *a);</pre>
 <pre>
  int X509_PUBKEY_set(X509_PUBKEY **x, EVP_PKEY *pkey);
  EVP_PKEY *X509_PUBKEY_get0(X509_PUBKEY *key);
  EVP_PKEY *X509_PUBKEY_get(X509_PUBKEY *key);</pre>
 <pre>
  EVP_PKEY *d2i_PUBKEY(EVP_PKEY **a, const unsigned char **pp, long length);
- int i2d_PUBKEY(const EVP_PKEY *a, unsigned char **pp);</pre>
+ int i2d_PUBKEY(EVP_PKEY *a, unsigned char **pp);</pre>
 <pre>
  EVP_PKEY *d2i_PUBKEY_bio(BIO *bp, EVP_PKEY **a);
  EVP_PKEY *d2i_PUBKEY_fp(FILE *fp, EVP_PKEY **a);</pre>
 <pre>
- int i2d_PUBKEY_fp(const FILE *fp, EVP_PKEY *pkey);
- int i2d_PUBKEY_bio(BIO *bp, const EVP_PKEY *pkey);</pre>
+ int i2d_PUBKEY_fp(FILE *fp, EVP_PKEY *pkey);
+ int i2d_PUBKEY_bio(BIO *bp, EVP_PKEY *pkey);</pre>
 <pre>
  int X509_PUBKEY_set0_param(X509_PUBKEY *pub, ASN1_OBJECT *aobj,
                             int ptype, void *pval,
@@ -137,7 +135,7 @@ return 1 for success and 0 if an error occurred.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

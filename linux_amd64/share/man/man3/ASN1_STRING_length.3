@@ -124,15 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "ASN1_STRING_LENGTH 3"
-.TH ASN1_STRING_LENGTH 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH ASN1_STRING_LENGTH 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-ASN1_STRING_dup, ASN1_STRING_cmp, ASN1_STRING_set, ASN1_STRING_length,
-ASN1_STRING_type, ASN1_STRING_get0_data, ASN1_STRING_data,
-ASN1_STRING_to_UTF8 \- ASN1_STRING utility functions
+ASN1_STRING_dup, ASN1_STRING_cmp, ASN1_STRING_set, ASN1_STRING_length, ASN1_STRING_type, ASN1_STRING_get0_data, ASN1_STRING_data, ASN1_STRING_to_UTF8 \- ASN1_STRING utility functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -142,7 +140,7 @@ ASN1_STRING_to_UTF8 \- ASN1_STRING utility functions
 \& const unsigned char * ASN1_STRING_get0_data(const ASN1_STRING *x);
 \& unsigned char * ASN1_STRING_data(ASN1_STRING *x);
 \&
-\& ASN1_STRING * ASN1_STRING_dup(const ASN1_STRING *a);
+\& ASN1_STRING * ASN1_STRING_dup(ASN1_STRING *a);
 \&
 \& int ASN1_STRING_cmp(ASN1_STRING *a, ASN1_STRING *b);
 \&
@@ -156,9 +154,9 @@ ASN1_STRING_to_UTF8 \- ASN1_STRING utility functions
 .IX Header "DESCRIPTION"
 These functions allow an \fB\s-1ASN1_STRING\s0\fR structure to be manipulated.
 .PP
-\&\fIASN1_STRING_length()\fR returns the length of the content of \fIx\fR.
+\&\fIASN1_STRING_length()\fR returns the length of the content of \fBx\fR.
 .PP
-\&\fIASN1_STRING_get0_data()\fR returns an internal pointer to the data of \fIx\fR.
+\&\fIASN1_STRING_get0_data()\fR returns an internal pointer to the data of \fBx\fR.
 Since this is an internal pointer it should \fBnot\fR be freed or
 modified in any way.
 .PP
@@ -166,21 +164,21 @@ modified in any way.
 returned value is not constant. This function is deprecated:
 applications should use \fIASN1_STRING_get0_data()\fR instead.
 .PP
-\&\fIASN1_STRING_dup()\fR returns a copy of the structure \fIa\fR.
+\&\fIASN1_STRING_dup()\fR returns a copy of the structure \fBa\fR.
 .PP
-\&\fIASN1_STRING_cmp()\fR compares \fIa\fR and \fIb\fR returning 0 if the two
+\&\fIASN1_STRING_cmp()\fR compares \fBa\fR and \fBb\fR returning 0 if the two
 are identical. The string types and content are compared.
 .PP
-\&\fIASN1_STRING_set()\fR sets the data of string \fIstr\fR to the buffer
-\&\fIdata\fR or length \fIlen\fR. The supplied data is copied. If \fIlen\fR
+\&\fIASN1_STRING_set()\fR sets the data of string \fBstr\fR to the buffer
+\&\fBdata\fR or length \fBlen\fR. The supplied data is copied. If \fBlen\fR
 is \-1 then the length is determined by strlen(data).
 .PP
-\&\fIASN1_STRING_type()\fR returns the type of \fIx\fR, using standard constants
+\&\fIASN1_STRING_type()\fR returns the type of \fBx\fR, using standard constants
 such as \fBV_ASN1_OCTET_STRING\fR.
 .PP
-\&\fIASN1_STRING_to_UTF8()\fR converts the string \fIin\fR to \s-1UTF8\s0 format, the
-converted data is allocated in a buffer in \fI*out\fR. The length of
-\&\fIout\fR is returned or a negative error code. The buffer \fI*out\fR
+\&\fIASN1_STRING_to_UTF8()\fR converts the string \fBin\fR to \s-1UTF8\s0 format, the
+converted data is allocated in a buffer in \fB*out\fR. The length of
+\&\fBout\fR is returned or a negative error code. The buffer \fB*out\fR
 should be freed using \fIOPENSSL_free()\fR.
 .SH "NOTES"
 .IX Header "NOTES"
@@ -205,22 +203,22 @@ Similar care should be take to ensure the data is in the correct format
 when calling \fIASN1_STRING_set()\fR.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fIASN1_STRING_length()\fR returns the length of the content of \fIx\fR.
+\&\fIASN1_STRING_length()\fR returns the length of the content of \fBx\fR.
 .PP
 \&\fIASN1_STRING_get0_data()\fR and \fIASN1_STRING_data()\fR return an internal pointer to
-the data of \fIx\fR.
+the data of \fBx\fR.
 .PP
-\&\fIASN1_STRING_dup()\fR returns a valid \fB\s-1ASN1_STRING\s0\fR structure or \s-1NULL\s0 if an
+\&\fIASN1_STRING_dup()\fR returns a valid \fB\s-1ASN1_STRING\s0\fR structure or \fB\s-1NULL\s0\fR if an
 error occurred.
 .PP
 \&\fIASN1_STRING_cmp()\fR returns an integer greater than, equal to, or less than 0,
-according to whether \fIa\fR is greater than, equal to, or less than \fIb\fR.
+according to whether \fBa\fR is greater than, equal to, or less than \fBb\fR.
 .PP
 \&\fIASN1_STRING_set()\fR returns 1 on success or 0 on error.
 .PP
-\&\fIASN1_STRING_type()\fR returns the type of \fIx\fR.
+\&\fIASN1_STRING_type()\fR returns the type of \fBx\fR.
 .PP
-\&\fIASN1_STRING_to_UTF8()\fR returns the number of bytes in output string \fIout\fR or a
+\&\fIASN1_STRING_to_UTF8()\fR returns the number of bytes in output string \fBout\fR or a
 negative value if an error occurred.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
@@ -229,7 +227,7 @@ negative value if an error occurred.
 .IX Header "COPYRIGHT"
 Copyright 2002\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

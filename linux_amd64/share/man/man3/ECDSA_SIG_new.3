@@ -124,17 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "ECDSA_SIG_NEW 3"
-.TH ECDSA_SIG_NEW 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH ECDSA_SIG_NEW 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-ECDSA_SIG_get0, ECDSA_SIG_get0_r, ECDSA_SIG_get0_s, ECDSA_SIG_set0,
-ECDSA_SIG_new, ECDSA_SIG_free, ECDSA_size, ECDSA_sign, ECDSA_do_sign,
-ECDSA_verify, ECDSA_do_verify, ECDSA_sign_setup, ECDSA_sign_ex,
-ECDSA_do_sign_ex \- low level elliptic curve digital signature algorithm (ECDSA)
-functions
+ECDSA_SIG_get0, ECDSA_SIG_get0_r, ECDSA_SIG_get0_s, ECDSA_SIG_set0, ECDSA_SIG_new, ECDSA_SIG_free, ECDSA_size, ECDSA_sign, ECDSA_do_sign, ECDSA_verify, ECDSA_do_verify, ECDSA_sign_setup, ECDSA_sign_ex, ECDSA_do_sign_ex \- low level elliptic curve digital signature algorithm (ECDSA) functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -146,13 +142,6 @@ functions
 \& const BIGNUM *ECDSA_SIG_get0_r(const ECDSA_SIG *sig);
 \& const BIGNUM *ECDSA_SIG_get0_s(const ECDSA_SIG *sig);
 \& int ECDSA_SIG_set0(ECDSA_SIG *sig, BIGNUM *r, BIGNUM *s);
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 1
 \& int ECDSA_size(const EC_KEY *eckey);
 \&
 \& int ECDSA_sign(int type, const unsigned char *dgst, int dgstlen,
@@ -175,6 +164,10 @@ Deprecated since OpenSSL 3.0, can be hidden entirely by defining
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
+Note: these functions provide a low level interface to \s-1ECDSA\s0. Most
+applications should use the higher level \fB\s-1EVP\s0\fR interface such as
+\&\fIEVP_DigestSignInit\fR\|(3) or \fIEVP_DigestVerifyInit\fR\|(3) instead.
+.PP
 \&\fB\s-1ECDSA_SIG\s0\fR is an opaque structure consisting of two BIGNUMs for the
 \&\fBr\fR and \fBs\fR value of an \s-1ECDSA\s0 signature (see X9.62 or \s-1FIPS\s0 186\-2).
 .PP
@@ -200,13 +193,8 @@ after this function has been called.
 See \fIi2d_ECDSA_SIG\fR\|(3) and \fId2i_ECDSA_SIG\fR\|(3) for information about encoding
 and decoding \s-1ECDSA\s0 signatures to/from \s-1DER\s0.
 .PP
-All of the functions described below are deprecated. Applications should
-use the higher level \fB\s-1EVP\s0\fR interface such as \fIEVP_DigestSignInit\fR\|(3)
-or \fIEVP_DigestVerifyInit\fR\|(3) instead.
-.PP
 \&\fIECDSA_size()\fR returns the maximum length of a \s-1DER\s0 encoded \s-1ECDSA\s0 signature
-created with the private \s-1EC\s0 key \fBeckey\fR. To obtain the actual signature
-size use \fIEVP_PKEY_sign\fR\|(3) with a \s-1NULL\s0 \fBsig\fR parameter.
+created with the private \s-1EC\s0 key \fBeckey\fR.
 .PP
 \&\fIECDSA_sign()\fR computes a digital signature of the \fBdgstlen\fR bytes hash value
 \&\fBdgst\fR using the private \s-1EC\s0 key \fBeckey\fR. The \s-1DER\s0 encoded signatures is
@@ -338,19 +326,13 @@ and finally evaluate the return value:
 \&\fIEC_KEY_new\fR\|(3),
 \&\fIEVP_DigestSignInit\fR\|(3),
 \&\fIEVP_DigestVerifyInit\fR\|(3),
-\&\fIEVP_PKEY_sign\fR\|(3)
 \&\fIi2d_ECDSA_SIG\fR\|(3),
 \&\fId2i_ECDSA_SIG\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-The \fIECDSA_size()\fR, \fIECDSA_sign()\fR, \fIECDSA_do_sign()\fR, \fIECDSA_verify()\fR,
-\&\fIECDSA_do_verify()\fR, \fIECDSA_sign_setup()\fR, \fIECDSA_sign_ex()\fR and \fIECDSA_do_sign_ex()\fR
-functions were deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2004\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2004\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

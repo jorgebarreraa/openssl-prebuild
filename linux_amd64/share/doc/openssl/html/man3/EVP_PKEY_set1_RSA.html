@@ -62,10 +62,10 @@ EVP_PKEY_set1_engine, EVP_PKEY_get0_engine - EVP_PKEY assignment functions</p>
  const unsigned char *EVP_PKEY_get0_hmac(const EVP_PKEY *pkey, size_t *len);
  const unsigned char *EVP_PKEY_get0_poly1305(const EVP_PKEY *pkey, size_t *len);
  const unsigned char *EVP_PKEY_get0_siphash(const EVP_PKEY *pkey, size_t *len);
- RSA *EVP_PKEY_get0_RSA(const EVP_PKEY *pkey);
- DSA *EVP_PKEY_get0_DSA(const EVP_PKEY *pkey);
- DH *EVP_PKEY_get0_DH(const EVP_PKEY *pkey);
- EC_KEY *EVP_PKEY_get0_EC_KEY(const EVP_PKEY *pkey);</pre>
+ RSA *EVP_PKEY_get0_RSA(EVP_PKEY *pkey);
+ DSA *EVP_PKEY_get0_DSA(EVP_PKEY *pkey);
+ DH *EVP_PKEY_get0_DH(EVP_PKEY *pkey);
+ EC_KEY *EVP_PKEY_get0_EC_KEY(EVP_PKEY *pkey);</pre>
 <pre>
  int EVP_PKEY_assign_RSA(EVP_PKEY *pkey, RSA *key);
  int EVP_PKEY_assign_DSA(EVP_PKEY *pkey, DSA *key);
@@ -116,7 +116,8 @@ must be called after the key algorithm and components are set up.
 If <strong>engine</strong> does not include an <strong>EVP_PKEY_METHOD</strong> for <strong>pkey</strong> an
 error occurs.</p>
 <p><code>EVP_PKEY_set_alias_type()</code> allows modifying a EVP_PKEY to use a
-different set of algorithms than the default.</p>
+different set of algorithms than the default. This is currently used
+to support SM2 keys, which use an identical encoding to ECDSA.</p>
 <p>
 </p>
 <hr />
@@ -127,14 +128,6 @@ freed as well as <strong>pkey</strong>.</p>
 <p><code>EVP_PKEY_assign_RSA()</code>, <code>EVP_PKEY_assign_DSA()</code>, <code>EVP_PKEY_assign_DH()</code>,
 <code>EVP_PKEY_assign_EC_KEY()</code>, EVP_PKEY_assign_POLY1305()
 and <code>EVP_PKEY_assign_SIPHASH()</code> are implemented as macros.</p>
-<p><code>EVP_PKEY_assign_EC_KEY()</code> looks at the curve name id to determine if
-the passed <strong>EC_KEY</strong> is an <em>SM2(7)</em> key, and will set the <strong>EVP_PKEY</strong>
-type to <strong>EVP_PKEY_SM2</strong> in that case, instead of <strong>EVP_PKEY_EC</strong>.</p>
-<p>It's possible to switch back and forth between the types <strong>EVP_PKEY_EC</strong>
-and <strong>EVP_PKEY_SM2</strong> with a call to <code>EVP_PKEY_set_alias_type()</code> on keys
-assigned with this macro if it's desirable to do a normal EC
-computations with the SM2 curve instead of the special SM2
-computations, and vice versa.</p>
 <p>Most applications wishing to know a key type will simply call
 <code>EVP_PKEY_base_id()</code> and will not care about the actual type:
 which will be identical in almost all cases.</p>
@@ -171,13 +164,13 @@ algorithms with EVP_PKEY_set_alias_type:</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>EVP_PKEY_new(3)</em>, <em>SM2(7)</em></p>
+<p><em>EVP_PKEY_new(3)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2002-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

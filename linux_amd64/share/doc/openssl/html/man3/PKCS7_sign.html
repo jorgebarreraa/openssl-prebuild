@@ -19,6 +19,8 @@
 	<li><a href="#name">NAME</a></li>
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#notes">NOTES</a></li>
+	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#bugs">BUGS</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
@@ -54,6 +56,10 @@ the certificate to sign with, <strong>pkey</strong> is the corresponding private
 structure (for example any intermediate CAs in the chain).</p>
 <p>The data to be signed is read from BIO <strong>data</strong>.</p>
 <p><strong>flags</strong> is an optional set of flags.</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>Any of the following flags (ored together) can be passed in the <strong>flags</strong>
 parameter.</p>
 <p>Many S/MIME clients expect the signed content to include valid MIME headers. If
@@ -87,6 +93,10 @@ parameter. Signing is deferred until after the data has been written. In this
 way data can be signed in a single pass.</p>
 <p>If the <strong>PKCS7_PARTIAL</strong> flag is set a partial <strong>PKCS7</strong> structure is output to
 which additional signers and capabilities can be added before finalization.</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>If the flag <strong>PKCS7_STREAM</strong> is set the returned <strong>PKCS7</strong> structure is <strong>not</strong>
 complete and outputting its contents via a function that does not properly
 finalize the <strong>PKCS7</strong> structure will give unpredictable results.</p>
@@ -133,7 +143,7 @@ and <strong>pkey</strong> parameters to be <strong>NULL</strong> were added in O
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2002-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -72,34 +72,34 @@ ASN1_INTEGER_get_int64, ASN1_INTEGER_get, ASN1_INTEGER_set_int64, ASN1_INTEGER_s
 <p>These functions convert to and from <strong>ASN1_INTEGER</strong> and <strong>ASN1_ENUMERATED</strong>
 structures.</p>
 <p>ASN1_INTEGER_get_int64() converts an <strong>ASN1_INTEGER</strong> into an <strong>int64_t</strong> type
-If successful it returns 1 and sets <em>*pr</em> to the value of <em>a</em>. If it fails
+If successful it returns 1 and sets <strong>*pr</strong> to the value of <strong>a</strong>. If it fails
 (due to invalid type or the value being too big to fit into an <strong>int64_t</strong> type)
 it returns 0.</p>
 <p>ASN1_INTEGER_get_uint64() is similar to ASN1_INTEGER_get_int64_t() except it
 converts to a <strong>uint64_t</strong> type and an error is returned if the passed integer
 is negative.</p>
-<p>ASN1_INTEGER_get() also returns the value of <em>a</em> but it returns 0 if <em>a</em> is
+<p>ASN1_INTEGER_get() also returns the value of <strong>a</strong> but it returns 0 if <strong>a</strong> is
 NULL and -1 on error (which is ambiguous because -1 is a legitimate value for
 an <strong>ASN1_INTEGER</strong>). New applications should use ASN1_INTEGER_get_int64()
 instead.</p>
-<p>ASN1_INTEGER_set_int64() sets the value of <strong>ASN1_INTEGER</strong> <em>a</em> to the
-<strong>int64_t</strong> value <em>r</em>.</p>
-<p>ASN1_INTEGER_set_uint64() sets the value of <strong>ASN1_INTEGER</strong> <em>a</em> to the
-<strong>uint64_t</strong> value <em>r</em>.</p>
-<p>ASN1_INTEGER_set() sets the value of <strong>ASN1_INTEGER</strong> <em>a</em> to the <em>long</em> value
-<em>v</em>.</p>
-<p>BN_to_ASN1_INTEGER() converts <strong>BIGNUM</strong> <em>bn</em> to an <strong>ASN1_INTEGER</strong>. If <em>ai</em>
-is NULL a new <strong>ASN1_INTEGER</strong> structure is returned. If <em>ai</em> is not NULL then
+<p>ASN1_INTEGER_set_int64() sets the value of <strong>ASN1_INTEGER</strong> <strong>a</strong> to the
+<strong>int64_t</strong> value <strong>r</strong>.</p>
+<p>ASN1_INTEGER_set_uint64() sets the value of <strong>ASN1_INTEGER</strong> <strong>a</strong> to the
+<strong>uint64_t</strong> value <strong>r</strong>.</p>
+<p>ASN1_INTEGER_set() sets the value of <strong>ASN1_INTEGER</strong> <strong>a</strong> to the <strong>long</strong> value
+<strong>v</strong>.</p>
+<p>BN_to_ASN1_INTEGER() converts <strong>BIGNUM</strong> <strong>bn</strong> to an <strong>ASN1_INTEGER</strong>. If <strong>ai</strong>
+is NULL a new <strong>ASN1_INTEGER</strong> structure is returned. If <strong>ai</strong> is not NULL then
 the existing structure will be used instead.</p>
-<p>ASN1_INTEGER_to_BN() converts ASN1_INTEGER <em>ai</em> into a <strong>BIGNUM</strong>. If <em>bn</em> is
-NULL a new <strong>BIGNUM</strong> structure is returned. If <em>bn</em> is not NULL then the
+<p>ASN1_INTEGER_to_BN() converts ASN1_INTEGER <strong>ai</strong> into a <strong>BIGNUM</strong>. If <strong>bn</strong> is
+NULL a new <strong>BIGNUM</strong> structure is returned. If <strong>bn</strong> is not NULL then the
 existing structure will be used instead.</p>
 <p>ASN1_ENUMERATED_get_int64(), ASN1_ENUMERATED_set_int64(),
 ASN1_ENUMERATED_set(), BN_to_ASN1_ENUMERATED() and ASN1_ENUMERATED_to_BN()
 behave in an identical way to their ASN1_INTEGER counterparts except they
 operate on an <strong>ASN1_ENUMERATED</strong> value.</p>
-<p>ASN1_ENUMERATED_get() returns the value of <em>a</em> in a similar way to
-ASN1_INTEGER_get() but it returns <strong>0xffffffffL</strong> if the value of <em>a</em> will not
+<p>ASN1_ENUMERATED_get() returns the value of <strong>a</strong> in a similar way to
+ASN1_INTEGER_get() but it returns <strong>0xffffffffL</strong> if the value of <strong>a</strong> will not
 fit in a long type. New applications should use ASN1_ENUMERATED_get_int64()
 instead.</p>
 <p>
@@ -153,7 +153,7 @@ were added in OpenSSL 1.1.0.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

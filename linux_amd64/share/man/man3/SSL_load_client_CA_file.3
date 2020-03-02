@@ -124,17 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "SSL_LOAD_CLIENT_CA_FILE 3"
-.TH SSL_LOAD_CLIENT_CA_FILE 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SSL_LOAD_CLIENT_CA_FILE 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-SSL_load_client_CA_file,
-SSL_add_file_cert_subjects_to_stack,
-SSL_add_dir_cert_subjects_to_stack,
-SSL_add_store_cert_subjects_to_stack
-\&\- load certificate names
+SSL_load_client_CA_file, SSL_add_file_cert_subjects_to_stack, SSL_add_dir_cert_subjects_to_stack \&\- load certificate names
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -146,8 +142,6 @@ SSL_add_store_cert_subjects_to_stack
 \&                                         const char *file)
 \& int SSL_add_dir_cert_subjects_to_stack(STACK_OF(X509_NAME) *stack,
 \&                                        const char *dir)
-\& int SSL_add_store_cert_subjects_to_stack(STACK_OF(X509_NAME) *stack,
-\&                                          const char *store)
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -160,10 +154,6 @@ and adds their subject name to the already existing \fIstack\fR.
 \&\fISSL_add_dir_cert_subjects_to_stack()\fR reads certificates from every
 file in the directory \fIdir\fR, and adds their subject name to the
 already existing \fIstack\fR.
-.PP
-\&\fISSL_add_store_cert_subjects_to_stack()\fR loads certificates from the
-\&\fIstore\fR \s-1URI\s0, and adds their subject name to the already existing
-\&\fIstack\fR.
 .SH "NOTES"
 .IX Header "NOTES"
 \&\fISSL_load_client_CA_file()\fR reads a file of \s-1PEM\s0 formatted certificates and
@@ -199,16 +189,12 @@ Load names of CAs from file and use it as a client \s-1CA\s0 list:
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIssl\fR\|(7),
-\&\fIossl_store\fR\|(7),
 \&\fISSL_CTX_set_client_CA_list\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-\&\fISSL_add_store_cert_subjects_to_stack()\fR was added in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

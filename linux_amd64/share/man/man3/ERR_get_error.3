@@ -124,19 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "ERR_GET_ERROR 3"
-.TH ERR_GET_ERROR 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH ERR_GET_ERROR 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-ERR_get_error, ERR_peek_error, ERR_peek_last_error,
-ERR_get_error_line, ERR_peek_error_line, ERR_peek_last_error_line,
-ERR_get_error_func, ERR_peek_error_func, ERR_peek_last_error_func,
-ERR_get_error_data, ERR_peek_error_data, ERR_peek_last_error_data,
-ERR_get_error_all, ERR_peek_error_all, ERR_peek_last_error_all,
-ERR_get_error_line_data, ERR_peek_error_line_data, ERR_peek_last_error_line_data
-\&\- obtain error code and data
+ERR_get_error, ERR_peek_error, ERR_peek_last_error, ERR_get_error_line, ERR_peek_error_line, ERR_peek_last_error_line, ERR_get_error_line_data, ERR_peek_error_line_data, ERR_peek_last_error_line_data \- obtain error code and data
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -150,28 +144,6 @@ ERR_get_error_line_data, ERR_peek_error_line_data, ERR_peek_last_error_line_data
 \& unsigned long ERR_peek_error_line(const char **file, int *line);
 \& unsigned long ERR_peek_last_error_line(const char **file, int *line);
 \&
-\& unsigned long ERR_get_error_func(const char **func);
-\& unsigned long ERR_peek_error_func(const char **func);
-\& unsigned long ERR_peek_last_error_func(const char **func);
-\&
-\& unsigned long ERR_get_error_data(const char **data, int *flags);
-\& unsigned long ERR_peek_error_data(const char **data, int *flags);
-\& unsigned long ERR_peek_last_error_data(const char **data, int *flags);
-\&
-\& unsigned long ERR_get_error_all(const char **file, int *line,
-\&                                 const char *func,
-\&                                 const char **data, int *flags);
-\& unsigned long ERR_peek_error_all(const char **file, int *line,
-\&                                  const char *func,
-\&                                  const char **data, int *flags);
-\& unsigned long ERR_peek_last_error_all(const char **file, int *line,
-\&                                       const char *func,
-\&                                       const char **data, int *flags);
-.Ve
-.PP
-Deprecated since OpenSSL 3.0:
-.PP
-.Vb 6
 \& unsigned long ERR_get_error_line_data(const char **file, int *line,
 \&                                       const char **data, int *flags);
 \& unsigned long ERR_peek_error_line_data(const char **file, int *line,
@@ -191,44 +163,21 @@ error queue without modifying it.
 \&\fIERR_peek_last_error()\fR returns the latest error code from the thread's
 error queue without modifying it.
 .PP
-See \s-1\fIERR_GET_LIB\s0\fR\|(3) for obtaining further specific information
-such as the reason of the error,
-and \fIERR_error_string\fR\|(3) for human-readable error messages.
+See \s-1\fIERR_GET_LIB\s0\fR\|(3) for obtaining information about
+location and reason of the error, and
+\&\fIERR_error_string\fR\|(3) for human-readable error
+messages.
 .PP
 \&\fIERR_get_error_line()\fR, \fIERR_peek_error_line()\fR and
-\&\fIERR_peek_last_error_line()\fR are the same as \fIERR_get_error()\fR,
-\&\fIERR_peek_error()\fR and \fIERR_peek_last_error()\fR, but on success they
-additionally store the filename and line number where
-the error occurred in *\fBfile\fR and *\fBline\fR, as far as they are not \fB\s-1NULL\s0\fR.
-An unset filename is indicated as \fB""\fR, i.e., an empty string.
-An unset line number is indicated as \fB0\fR.
-.PP
-A pointer returned this way by these functions and the ones below
-is valid until the respective entry is removed from the error queue.
-.PP
-\&\fIERR_get_error_func()\fR, \fIERR_peek_error_func()\fR and
-\&\fIERR_peek_last_error_func()\fR are the same as \fIERR_get_error()\fR,
-\&\fIERR_peek_error()\fR and \fIERR_peek_last_error()\fR, but on success they
-additionally store the name of the function where the error occurred
-in *\fBfunc\fR, unless it is \fB\s-1NULL\s0\fR.
-An unset function name is indicated as \fB""\fR.
-.PP
-\&\fIERR_get_error_data()\fR, \fIERR_peek_error_data()\fR and
-\&\fIERR_peek_last_error_data()\fR are the same as \fIERR_get_error()\fR,
-\&\fIERR_peek_error()\fR and \fIERR_peek_last_error()\fR, but on success they
-additionally store additional data and flags associated with the error
-code in *\fBdata\fR and *\fBflags\fR, as far as they are not \fB\s-1NULL\s0\fR.
-Unset data is indicated as \fB""\fR.
-In this case the value given for the flag is irrelevant (and equals \fB0\fR).
-*\fBdata\fR contains a string if *\fBflags\fR&\fB\s-1ERR_TXT_STRING\s0\fR is true.
-.PP
-\&\fIERR_get_error_all()\fR, \fIERR_peek_error_all()\fR and
-\&\fIERR_peek_last_error_all()\fR are combinations of all of the above.
+\&\fIERR_peek_last_error_line()\fR are the same as the above, but they
+additionally store the file name and line number where
+the error occurred in *\fBfile\fR and *\fBline\fR, unless these are \fB\s-1NULL\s0\fR.
 .PP
 \&\fIERR_get_error_line_data()\fR, \fIERR_peek_error_line_data()\fR and
-\&\fIERR_peek_last_error_line_data()\fR are older variants of \fIERR_get_error_all()\fR,
-\&\fIERR_peek_error_all()\fR and \fIERR_peek_last_error_all()\fR, and should no longer
-be used.
+\&\fIERR_peek_last_error_line_data()\fR store additional data and flags
+associated with the error code in *\fBdata\fR
+and *\fBflags\fR, unless these are \fB\s-1NULL\s0\fR. *\fBdata\fR contains a string
+if *\fBflags\fR&\fB\s-1ERR_TXT_STRING\s0\fR is true.
 .PP
 An application \fB\s-1MUST\s0 \s-1NOT\s0\fR free the *\fBdata\fR pointer (or any other pointers
 returned by these functions) with \fIOPENSSL_free()\fR as freeing is handled
@@ -240,20 +189,11 @@ The error code, or 0 if there is no error in the queue.
 .IX Header "SEE ALSO"
 \&\fIERR_error_string\fR\|(3),
 \&\s-1\fIERR_GET_LIB\s0\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-\&\fIERR_get_error_func()\fR, \fIERR_peek_error_func()\fR, \fIERR_peek_last_error_func()\fR,
-\&\fIERR_get_error_data()\fR, \fIERR_peek_error_data()\fR, \fIERR_peek_last_error_data()\fR,
-\&\fIERR_get_error_all()\fR, \fIERR_peek_error_all()\fR and \fIERR_peek_last_error_all()\fR
-were added in OpenSSL 3.0.
-.PP
-\&\fIERR_get_error_line_data()\fR, \fIERR_peek_error_line_data()\fR and
-\&\fIERR_peek_last_error_line_data()\fR became deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2017 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

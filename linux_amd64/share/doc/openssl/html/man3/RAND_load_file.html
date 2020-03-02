@@ -67,7 +67,7 @@ file <strong>filename</strong> which can be used to initialize the PRNG by calli
 file. <strong>buf</strong> points to a buffer of size <strong>num</strong> in which to store the
 filename.</p>
 <p>On all systems, if the environment variable <strong>RANDFILE</strong> is set, its
-value will be used as the seed filename.
+value will be used as the seed file name.
 Otherwise, the file is called <code>.rnd</code>, found in platform dependent locations:</p>
 <dl>
 <dt><strong><a name="windows" class="item">On Windows (in order of preference)</a></strong></dt>
@@ -90,7 +90,7 @@ Otherwise, the file is called <code>.rnd</code>, found in platform dependent loc
 </dd>
 </dl>
 <p>If <code>$HOME</code> (on non-Windows and non-VMS system) is not set either, or
-<strong>num</strong> is too small for the pathname, an error occurs.</p>
+<strong>num</strong> is too small for the path name, an error occurs.</p>
 <p>
 </p>
 <hr />
@@ -112,7 +112,7 @@ error.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -124,14 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "EVP_PKEY_VERIFY 3"
-.TH EVP_PKEY_VERIFY 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EVP_PKEY_VERIFY 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EVP_PKEY_verify_init, EVP_PKEY_verify
-\&\- signature verification using a public key algorithm
+EVP_PKEY_verify_init, EVP_PKEY_verify \- signature verification using a public key algorithm
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -144,16 +143,13 @@ EVP_PKEY_verify_init, EVP_PKEY_verify
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-\&\fIEVP_PKEY_verify_init()\fR initializes a public key algorithm context \fIctx\fR for
-signing using the algorithm given when the context was created
-using \fIEVP_PKEY_CTX_new\fR\|(3) or variants thereof.  The algorithm is used to
-fetch a \fB\s-1EVP_SIGNATURE\s0\fR method implicitly, see \*(L"Implicit fetch\*(R" in \fIprovider\fR\|(7)
-for more information about implict fetches.
+The \fIEVP_PKEY_verify_init()\fR function initializes a public key algorithm
+context using key \fBpkey\fR for a signature verification operation.
 .PP
 The \fIEVP_PKEY_verify()\fR function performs a public key verification operation
-using \fIctx\fR. The signature is specified using the \fIsig\fR and
-\&\fIsiglen\fR parameters. The verified data (i.e. the data believed originally
-signed) is specified using the \fItbs\fR and \fItbslen\fR parameters.
+using \fBctx\fR. The signature is specified using the \fBsig\fR and
+\&\fBsiglen\fR parameters. The verified data (i.e. the data believed originally
+signed) is specified using the \fBtbs\fR and \fBtbslen\fR parameters.
 .SH "NOTES"
 .IX Header "NOTES"
 After the call to \fIEVP_PKEY_verify_init()\fR algorithm specific control
@@ -221,9 +217,9 @@ Verify signature using PKCS#1 and \s-1SHA256\s0 digest:
 These functions were added in OpenSSL 1.0.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2006\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2006\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

@@ -124,18 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "X509_STORE_CTX_GET_ERROR 3"
-.TH X509_STORE_CTX_GET_ERROR 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH X509_STORE_CTX_GET_ERROR 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-X509_STORE_CTX_get_error, X509_STORE_CTX_set_error,
-X509_STORE_CTX_get_error_depth, X509_STORE_CTX_set_error_depth,
-X509_STORE_CTX_get_current_cert, X509_STORE_CTX_set_current_cert,
-X509_STORE_CTX_get0_cert, X509_STORE_CTX_get1_chain,
-X509_verify_cert_error_string \- get or set certificate verification status
-information
+X509_STORE_CTX_get_error, X509_STORE_CTX_set_error, X509_STORE_CTX_get_error_depth, X509_STORE_CTX_set_error_depth, X509_STORE_CTX_get_current_cert, X509_STORE_CTX_set_current_cert, X509_STORE_CTX_get0_cert, X509_STORE_CTX_get1_chain, X509_verify_cert_error_string \- get or set certificate verification status information
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -222,125 +217,122 @@ error codes are defined but currently never returned: these are described as
 \&\*(L"unused\*(R".
 .IP "\fBX509_V_OK: ok\fR" 4
 .IX Item "X509_V_OK: ok"
-The operation was successful.
-.IP "\fBX509_V_ERR_UNSPECIFIED: unspecified certificate verification error\fR" 4
-.IX Item "X509_V_ERR_UNSPECIFIED: unspecified certificate verification error"
-Unspecified error; should not happen.
+the operation was successful.
 .IP "\fBX509_V_ERR_UNABLE_TO_GET_ISSUER_CERT: unable to get issuer certificate\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT: unable to get issuer certificate"
-The issuer certificate of a locally looked up certificate could not be found.
+the issuer certificate of a locally looked up certificate could not be found.
 This normally means the list of trusted certificates is not complete.
 .IP "\fBX509_V_ERR_UNABLE_TO_GET_CRL: unable to get certificate \s-1CRL\s0\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_GET_CRL: unable to get certificate CRL"
-The \s-1CRL\s0 of a certificate could not be found.
+the \s-1CRL\s0 of a certificate could not be found.
 .IP "\fBX509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE: unable to decrypt certificate's signature\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE: unable to decrypt certificate's signature"
-The certificate signature could not be decrypted. This means that the actual
+the certificate signature could not be decrypted. This means that the actual
 signature value could not be determined rather than it not matching the
 expected value, this is only meaningful for \s-1RSA\s0 keys.
 .IP "\fBX509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE: unable to decrypt \s-1CRL\s0's signature\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE: unable to decrypt CRL's signature"
-The \s-1CRL\s0 signature could not be decrypted: this means that the actual signature
+the \s-1CRL\s0 signature could not be decrypted: this means that the actual signature
 value could not be determined rather than it not matching the expected value.
 Unused.
 .IP "\fBX509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY: unable to decode issuer public key\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY: unable to decode issuer public key"
-The public key in the certificate \f(CW\*(C`SubjectPublicKeyInfo\*(C'\fR field could
-not be read.
+the public key in the certificate SubjectPublicKeyInfo could not be read.
 .IP "\fBX509_V_ERR_CERT_SIGNATURE_FAILURE: certificate signature failure\fR" 4
 .IX Item "X509_V_ERR_CERT_SIGNATURE_FAILURE: certificate signature failure"
-The signature of the certificate is invalid.
+the signature of the certificate is invalid.
 .IP "\fBX509_V_ERR_CRL_SIGNATURE_FAILURE: \s-1CRL\s0 signature failure\fR" 4
 .IX Item "X509_V_ERR_CRL_SIGNATURE_FAILURE: CRL signature failure"
-The signature of the certificate is invalid.
+the signature of the certificate is invalid.
 .IP "\fBX509_V_ERR_CERT_NOT_YET_VALID: certificate is not yet valid\fR" 4
 .IX Item "X509_V_ERR_CERT_NOT_YET_VALID: certificate is not yet valid"
-The certificate is not yet valid: the \f(CW\*(C`notBefore\*(C'\fR date is after the
-current time.
+the certificate is not yet valid: the notBefore date is after the current time.
 .IP "\fBX509_V_ERR_CERT_HAS_EXPIRED: certificate has expired\fR" 4
 .IX Item "X509_V_ERR_CERT_HAS_EXPIRED: certificate has expired"
-The certificate has expired: that is the \f(CW\*(C`notAfter\*(C'\fR date is before the
-current time.
+the certificate has expired: that is the notAfter date is before the current time.
 .IP "\fBX509_V_ERR_CRL_NOT_YET_VALID: \s-1CRL\s0 is not yet valid\fR" 4
 .IX Item "X509_V_ERR_CRL_NOT_YET_VALID: CRL is not yet valid"
-The \s-1CRL\s0 is not yet valid.
+the \s-1CRL\s0 is not yet valid.
 .IP "\fBX509_V_ERR_CRL_HAS_EXPIRED: \s-1CRL\s0 has expired\fR" 4
 .IX Item "X509_V_ERR_CRL_HAS_EXPIRED: CRL has expired"
-The \s-1CRL\s0 has expired.
+the \s-1CRL\s0 has expired.
 .IP "\fBX509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD: format error in certificate's notBefore field\fR" 4
 .IX Item "X509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD: format error in certificate's notBefore field"
-The certificate \fBnotBefore\fR field contains an invalid time.
+the certificate notBefore field contains an invalid time.
 .IP "\fBX509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD: format error in certificate's notAfter field\fR" 4
 .IX Item "X509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD: format error in certificate's notAfter field"
-The certificate \fBnotAfter\fR field contains an invalid time.
+the certificate notAfter field contains an invalid time.
 .IP "\fBX509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD: format error in \s-1CRL\s0's lastUpdate field\fR" 4
 .IX Item "X509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD: format error in CRL's lastUpdate field"
-The \s-1CRL\s0 \fBlastUpdate\fR field contains an invalid time.
+the \s-1CRL\s0 lastUpdate field contains an invalid time.
 .IP "\fBX509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD: format error in \s-1CRL\s0's nextUpdate field\fR" 4
 .IX Item "X509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD: format error in CRL's nextUpdate field"
-The \s-1CRL\s0 \fBnextUpdate\fR field contains an invalid time.
+the \s-1CRL\s0 nextUpdate field contains an invalid time.
 .IP "\fBX509_V_ERR_OUT_OF_MEM: out of memory\fR" 4
 .IX Item "X509_V_ERR_OUT_OF_MEM: out of memory"
-An error occurred trying to allocate memory.
+an error occurred trying to allocate memory. This should never happen.
 .IP "\fBX509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT: self signed certificate\fR" 4
 .IX Item "X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT: self signed certificate"
-The passed certificate is self-signed and the same certificate cannot be found
+the passed certificate is self signed and the same certificate cannot be found
 in the list of trusted certificates.
 .IP "\fBX509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN: self signed certificate in certificate chain\fR" 4
 .IX Item "X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN: self signed certificate in certificate chain"
-The certificate chain could be built up using the untrusted certificates but
+the certificate chain could be built up using the untrusted certificates but
 the root could not be found locally.
 .IP "\fBX509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY: unable to get local issuer certificate\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY: unable to get local issuer certificate"
-The issuer certificate could not be found: this occurs if the issuer certificate
+the issuer certificate could not be found: this occurs if the issuer certificate
 of an untrusted certificate cannot be found.
 .IP "\fBX509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE: unable to verify the first certificate\fR" 4
 .IX Item "X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE: unable to verify the first certificate"
-No signatures could be verified because the chain contains only one certificate
+no signatures could be verified because the chain contains only one certificate
 and it is not self signed.
 .IP "\fBX509_V_ERR_CERT_CHAIN_TOO_LONG: certificate chain too long\fR" 4
 .IX Item "X509_V_ERR_CERT_CHAIN_TOO_LONG: certificate chain too long"
-The certificate chain length is greater than the supplied maximum depth. Unused.
+the certificate chain length is greater than the supplied maximum depth. Unused.
 .IP "\fBX509_V_ERR_CERT_REVOKED: certificate revoked\fR" 4
 .IX Item "X509_V_ERR_CERT_REVOKED: certificate revoked"
-The certificate has been revoked.
+the certificate has been revoked.
 .IP "\fBX509_V_ERR_INVALID_CA: invalid \s-1CA\s0 certificate\fR" 4
 .IX Item "X509_V_ERR_INVALID_CA: invalid CA certificate"
-A \s-1CA\s0 certificate is invalid. Either it is not a \s-1CA\s0 or its extensions are not
+a \s-1CA\s0 certificate is invalid. Either it is not a \s-1CA\s0 or its extensions are not
 consistent with the supplied purpose.
 .IP "\fBX509_V_ERR_PATH_LENGTH_EXCEEDED: path length constraint exceeded\fR" 4
 .IX Item "X509_V_ERR_PATH_LENGTH_EXCEEDED: path length constraint exceeded"
-The basicConstraints path-length parameter has been exceeded.
+the basicConstraints path-length parameter has been exceeded.
 .IP "\fBX509_V_ERR_INVALID_PURPOSE: unsupported certificate purpose\fR" 4
 .IX Item "X509_V_ERR_INVALID_PURPOSE: unsupported certificate purpose"
-The supplied certificate cannot be used for the specified purpose.
+the supplied certificate cannot be used for the specified purpose.
 .IP "\fBX509_V_ERR_CERT_UNTRUSTED: certificate not trusted\fR" 4
 .IX Item "X509_V_ERR_CERT_UNTRUSTED: certificate not trusted"
-The root \s-1CA\s0 is not marked as trusted for the specified purpose.
+the root \s-1CA\s0 is not marked as trusted for the specified purpose.
 .IP "\fBX509_V_ERR_CERT_REJECTED: certificate rejected\fR" 4
 .IX Item "X509_V_ERR_CERT_REJECTED: certificate rejected"
-The root \s-1CA\s0 is marked to reject the specified purpose.
+the root \s-1CA\s0 is marked to reject the specified purpose.
 .IP "\fBX509_V_ERR_SUBJECT_ISSUER_MISMATCH: subject issuer mismatch\fR" 4
 .IX Item "X509_V_ERR_SUBJECT_ISSUER_MISMATCH: subject issuer mismatch"
-The current candidate issuer certificate was rejected because its subject name
-did not match the issuer name of the current certificate.
+the current candidate issuer certificate was rejected because its subject name
+did not match the issuer name of the current certificate. This is only set
+if issuer check debugging is enabled it is used for status notification and
+is \fBnot\fR in itself an error.
 .IP "\fBX509_V_ERR_AKID_SKID_MISMATCH: authority and subject key identifier mismatch\fR" 4
 .IX Item "X509_V_ERR_AKID_SKID_MISMATCH: authority and subject key identifier mismatch"
-The current candidate issuer certificate was rejected because its subject key
+the current candidate issuer certificate was rejected because its subject key
 identifier was present and did not match the authority key identifier current
-certificate.
-Not used as of OpenSSL 1.1.0.
+certificate. This is only set if issuer check debugging is enabled it is used
+for status notification and is \fBnot\fR in itself an error.
 .IP "\fBX509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH: authority and issuer serial number mismatch\fR" 4
 .IX Item "X509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH: authority and issuer serial number mismatch"
-The current candidate issuer certificate was rejected because its issuer name
+the current candidate issuer certificate was rejected because its issuer name
 and serial number was present and did not match the authority key identifier of
-the current certificate.
-Not used as of OpenSSL 1.1.0.
+the current certificate. This is only set if issuer check debugging is enabled
+it is used for status notification and is \fBnot\fR in itself an error.
 .IP "\fBX509_V_ERR_KEYUSAGE_NO_CERTSIGN:key usage does not include certificate signing\fR" 4
 .IX Item "X509_V_ERR_KEYUSAGE_NO_CERTSIGN:key usage does not include certificate signing"
-The current candidate issuer certificate was rejected because its \fBkeyUsage\fR
-extension does not permit certificate signing.
-Not used as of OpenSSL 1.1.0.
+the current candidate issuer certificate was rejected because its keyUsage
+extension does not permit certificate signing. This is only set if issuer check
+debugging is enabled it is used for status notification and is \fBnot\fR in itself
+an error.
 .IP "\fBX509_V_ERR_INVALID_EXTENSION: invalid or inconsistent certificate extension\fR" 4
 .IX Item "X509_V_ERR_INVALID_EXTENSION: invalid or inconsistent certificate extension"
 A certificate extension had an invalid value (for example an incorrect
@@ -385,94 +377,8 @@ An error occurred when attempting to verify the \s-1CRL\s0 path. This error can 
 happen if extended \s-1CRL\s0 checking is enabled.
 .IP "\fBX509_V_ERR_APPLICATION_VERIFICATION: application verification failure\fR" 4
 .IX Item "X509_V_ERR_APPLICATION_VERIFICATION: application verification failure"
-An application specific error. This will never be returned unless explicitly
-set by an application callback.
-.IP "\fBX509_V_ERR_UNABLE_TO_GET_CRL_ISSUER: unable to get \s-1CRL\s0 issuer certificate\fR" 4
-.IX Item "X509_V_ERR_UNABLE_TO_GET_CRL_ISSUER: unable to get CRL issuer certificate"
-Unable to get \s-1CRL\s0 issuer certificate.
-.IP "\fBX509_V_ERR_UNHANDLED_CRITICAL_EXTENSION: unhandled critical extension\fR" 4
-.IX Item "X509_V_ERR_UNHANDLED_CRITICAL_EXTENSION: unhandled critical extension"
-Unhandled critical extension.
-.IP "\fBX509_V_ERR_KEYUSAGE_NO_CRL_SIGN: key usage does not include \s-1CRL\s0 signing\fR" 4
-.IX Item "X509_V_ERR_KEYUSAGE_NO_CRL_SIGN: key usage does not include CRL signing"
-Key usage does not include \s-1CRL\s0 signing.
-.IP "\fBX509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION: unhandled critical \s-1CRL\s0 extension\fR" 4
-.IX Item "X509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION: unhandled critical CRL extension"
-Unhandled critical \s-1CRL\s0 extension.
-.IP "\fBX509_V_ERR_INVALID_NON_CA: invalid non-CA certificate (has \s-1CA\s0 markings)\fR" 4
-.IX Item "X509_V_ERR_INVALID_NON_CA: invalid non-CA certificate (has CA markings)"
-Invalid non-CA certificate has \s-1CA\s0 markings.
-.IP "\fBX509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED: proxy path length contraint exceeded\fR" 4
-.IX Item "X509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED: proxy path length contraint exceeded"
-Proxy path length constraint exceeded.
-.IP "\fBX509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE: key usage does not include digital signature\fR" 4
-.IX Item "X509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE: key usage does not include digital signature"
-Key usage does not include digital signature, and therefore cannot sign
-certificates.
-.IP "\fBX509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED: proxy certificates not allowed, please set the appropriate flag\fR" 4
-.IX Item "X509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED: proxy certificates not allowed, please set the appropriate flag"
-Proxy certificates not allowed unless the  \fB\-allow_proxy_certs\fR option is used.
-.IP "\fBX509_V_ERR_UNNESTED_RESOURCE: \s-1RFC\s0 3779 resource not subset of parent's resrouces\fR" 4
-.IX Item "X509_V_ERR_UNNESTED_RESOURCE: RFC 3779 resource not subset of parent's resrouces"
-See \s-1RFC\s0 3779 for details.
-.IP "\fBX509_V_ERR_UNSUPPORTED_NAME_SYNTAX: unsupported or invalid name syntax\fR" 4
-.IX Item "X509_V_ERR_UNSUPPORTED_NAME_SYNTAX: unsupported or invalid name syntax"
-Unsupported or invalid name syntax.
-.IP "\fBX509_V_ERR_PATH_LOOP: path loop\fR" 4
-.IX Item "X509_V_ERR_PATH_LOOP: path loop"
-Path loop.
-.IP "\fBX509_V_ERR_HOSTNAME_MISMATCH: hostname mismatch\fR" 4
-.IX Item "X509_V_ERR_HOSTNAME_MISMATCH: hostname mismatch"
-Hostname mismatch.
-.IP "\fBX509_V_ERR_EMAIL_MISMATCH: email address mismatch\fR" 4
-.IX Item "X509_V_ERR_EMAIL_MISMATCH: email address mismatch"
-Email address mismatch.
-.IP "\fBX509_V_ERR_IP_ADDRESS_MISMATCH: \s-1IP\s0 address mismatch\fR" 4
-.IX Item "X509_V_ERR_IP_ADDRESS_MISMATCH: IP address mismatch"
-\&\s-1IP\s0 address mismatch.
-.IP "\fBX509_V_ERR_DANE_NO_MATCH: no matching \s-1DANE\s0 \s-1TLSA\s0 records\fR" 4
-.IX Item "X509_V_ERR_DANE_NO_MATCH: no matching DANE TLSA records"
-\&\s-1DANE\s0 \s-1TLSA\s0 authentication is enabled, but no \s-1TLSA\s0 records matched the
-certificate chain.
-This error is only possible in \fIopenssl\-s_client\fR\|(1).
-.IP "\fBX509_V_ERR_EE_KEY_TOO_SMALL: \s-1EE\s0 certificate key too weak\fR" 4
-.IX Item "X509_V_ERR_EE_KEY_TOO_SMALL: EE certificate key too weak"
-\&\s-1EE\s0 certificate key too weak.
-.IP "\fBX509_ERR_CA_KEY_TOO_SMALL: \s-1CA\s0 certificate key too weak\fR" 4
-.IX Item "X509_ERR_CA_KEY_TOO_SMALL: CA certificate key too weak"
-\&\s-1CA\s0 certificate key too weak.
-.IP "\fBX509_ERR_CA_MD_TOO_WEAK: \s-1CA\s0 signature digest algorithm too weak\fR" 4
-.IX Item "X509_ERR_CA_MD_TOO_WEAK: CA signature digest algorithm too weak"
-\&\s-1CA\s0 signature digest algorithm too weak.
-.IP "\fBX509_V_ERR_INVALID_CALL: invalid certificate verification context\fR" 4
-.IX Item "X509_V_ERR_INVALID_CALL: invalid certificate verification context"
-invalid certificate verification context.
-.IP "\fBX509_V_ERR_STORE_LOOKUP: issuer certificate lookup error\fR" 4
-.IX Item "X509_V_ERR_STORE_LOOKUP: issuer certificate lookup error"
-Issuer certificate lookup error.
-.IP "\fBX509_V_ERR_NO_VALID_SCTS: certificate transparency required, but no valid SCTs found\fR" 4
-.IX Item "X509_V_ERR_NO_VALID_SCTS: certificate transparency required, but no valid SCTs found"
-Certificate Transparency required, but no valid SCTs found.
-.IP "\fBX509_V_ERR_PROXY_SUBJECT_NAME_VIOLATION: proxy subject name violation\fR" 4
-.IX Item "X509_V_ERR_PROXY_SUBJECT_NAME_VIOLATION: proxy subject name violation"
-Proxy subject name violation.
-.IP "\fBX509_V_ERR_OCSP_VERIFY_NEEDED: \s-1OCSP\s0 verification needed\fR" 4
-.IX Item "X509_V_ERR_OCSP_VERIFY_NEEDED: OCSP verification needed"
-Returned by the verify callback to indicate an \s-1OCSP\s0 verification is needed.
-.IP "\fBX509_V_ERR_OCSP_VERIFY_FAILED: \s-1OCSP\s0 verification failed\fR" 4
-.IX Item "X509_V_ERR_OCSP_VERIFY_FAILED: OCSP verification failed"
-Returned by the verify callback to indicate \s-1OCSP\s0 verification failed.
-.IP "\fBX509_V_ERR_OCSP_CERT_UNKNOWN: \s-1OCSP\s0 unknown cert\fR" 4
-.IX Item "X509_V_ERR_OCSP_CERT_UNKNOWN: OCSP unknown cert"
-Returned by the verify callback to indicate that the certificate is not
-recognized by the \s-1OCSP\s0 responder.
-.IP "\fB509_V_ERROR_NO_ISSUER_PUBLI_KEY, issuer certificate doesn't have a public key\fR" 4
-.IX Item "509_V_ERROR_NO_ISSUER_PUBLI_KEY, issuer certificate doesn't have a public key"
-The issuer certificate does not have a public key.
-.IP "\fBX509_V_ERROR_SIGNATURE_ALGORITHM_MISMATCH, Subject signature algorithm and issuer public key algoritm mismatch\fR" 4
-.IX Item "X509_V_ERROR_SIGNATURE_ALGORITHM_MISMATCH, Subject signature algorithm and issuer public key algoritm mismatch"
-The issuer's public key is not of the type required by the signature in
-the subject's certificate.
+an application specific error. This will never be returned unless explicitly
+set by an application.
 .SH "NOTES"
 .IX Header "NOTES"
 The above functions should be used instead of directly referencing the fields
@@ -493,9 +399,9 @@ thread safe but will never happen unless an invalid code is passed.
 \&\fIX509_free\fR\|(3).
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2009\-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2009\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

@@ -124,20 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "EVP_PKEY_SET1_RSA 3"
-.TH EVP_PKEY_SET1_RSA 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EVP_PKEY_SET1_RSA 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EVP_PKEY_set1_RSA, EVP_PKEY_set1_DSA, EVP_PKEY_set1_DH, EVP_PKEY_set1_EC_KEY,
-EVP_PKEY_get1_RSA, EVP_PKEY_get1_DSA, EVP_PKEY_get1_DH, EVP_PKEY_get1_EC_KEY,
-EVP_PKEY_get0_RSA, EVP_PKEY_get0_DSA, EVP_PKEY_get0_DH, EVP_PKEY_get0_EC_KEY,
-EVP_PKEY_assign_RSA, EVP_PKEY_assign_DSA, EVP_PKEY_assign_DH,
-EVP_PKEY_assign_EC_KEY, EVP_PKEY_assign_POLY1305, EVP_PKEY_assign_SIPHASH,
-EVP_PKEY_get0_hmac, EVP_PKEY_get0_poly1305, EVP_PKEY_get0_siphash,
-EVP_PKEY_type, EVP_PKEY_id, EVP_PKEY_base_id, EVP_PKEY_set_alias_type,
-EVP_PKEY_set1_engine, EVP_PKEY_get0_engine \- EVP_PKEY assignment functions
+EVP_PKEY_set1_RSA, EVP_PKEY_set1_DSA, EVP_PKEY_set1_DH, EVP_PKEY_set1_EC_KEY, EVP_PKEY_get1_RSA, EVP_PKEY_get1_DSA, EVP_PKEY_get1_DH, EVP_PKEY_get1_EC_KEY, EVP_PKEY_get0_RSA, EVP_PKEY_get0_DSA, EVP_PKEY_get0_DH, EVP_PKEY_get0_EC_KEY, EVP_PKEY_assign_RSA, EVP_PKEY_assign_DSA, EVP_PKEY_assign_DH, EVP_PKEY_assign_EC_KEY, EVP_PKEY_assign_POLY1305, EVP_PKEY_assign_SIPHASH, EVP_PKEY_get0_hmac, EVP_PKEY_get0_poly1305, EVP_PKEY_get0_siphash, EVP_PKEY_type, EVP_PKEY_id, EVP_PKEY_base_id, EVP_PKEY_set_alias_type, EVP_PKEY_set1_engine, EVP_PKEY_get0_engine \- EVP_PKEY assignment functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -156,10 +149,10 @@ EVP_PKEY_set1_engine, EVP_PKEY_get0_engine \- EVP_PKEY assignment functions
 \& const unsigned char *EVP_PKEY_get0_hmac(const EVP_PKEY *pkey, size_t *len);
 \& const unsigned char *EVP_PKEY_get0_poly1305(const EVP_PKEY *pkey, size_t *len);
 \& const unsigned char *EVP_PKEY_get0_siphash(const EVP_PKEY *pkey, size_t *len);
-\& RSA *EVP_PKEY_get0_RSA(const EVP_PKEY *pkey);
-\& DSA *EVP_PKEY_get0_DSA(const EVP_PKEY *pkey);
-\& DH *EVP_PKEY_get0_DH(const EVP_PKEY *pkey);
-\& EC_KEY *EVP_PKEY_get0_EC_KEY(const EVP_PKEY *pkey);
+\& RSA *EVP_PKEY_get0_RSA(EVP_PKEY *pkey);
+\& DSA *EVP_PKEY_get0_DSA(EVP_PKEY *pkey);
+\& DH *EVP_PKEY_get0_DH(EVP_PKEY *pkey);
+\& EC_KEY *EVP_PKEY_get0_EC_KEY(EVP_PKEY *pkey);
 \&
 \& int EVP_PKEY_assign_RSA(EVP_PKEY *pkey, RSA *key);
 \& int EVP_PKEY_assign_DSA(EVP_PKEY *pkey, DSA *key);
@@ -218,7 +211,8 @@ If \fBengine\fR does not include an \fB\s-1EVP_PKEY_METHOD\s0\fR for \fBpkey\fR 
 error occurs.
 .PP
 \&\fIEVP_PKEY_set_alias_type()\fR allows modifying a \s-1EVP_PKEY\s0 to use a
-different set of algorithms than the default.
+different set of algorithms than the default. This is currently used
+to support \s-1SM2\s0 keys, which use an identical encoding to \s-1ECDSA\s0.
 .SH "NOTES"
 .IX Header "NOTES"
 In accordance with the OpenSSL naming convention the key obtained
@@ -228,16 +222,6 @@ freed as well as \fBpkey\fR.
 \&\fIEVP_PKEY_assign_RSA()\fR, \fIEVP_PKEY_assign_DSA()\fR, \fIEVP_PKEY_assign_DH()\fR,
 \&\fIEVP_PKEY_assign_EC_KEY()\fR, \fIEVP_PKEY_assign_POLY1305()\fR
 and \fIEVP_PKEY_assign_SIPHASH()\fR are implemented as macros.
-.PP
-\&\fIEVP_PKEY_assign_EC_KEY()\fR looks at the curve name id to determine if
-the passed \fB\s-1EC_KEY\s0\fR is an \s-1\fISM2\s0\fR\|(7) key, and will set the \fB\s-1EVP_PKEY\s0\fR
-type to \fB\s-1EVP_PKEY_SM2\s0\fR in that case, instead of \fB\s-1EVP_PKEY_EC\s0\fR.
-.PP
-It's possible to switch back and forth between the types \fB\s-1EVP_PKEY_EC\s0\fR
-and \fB\s-1EVP_PKEY_SM2\s0\fR with a call to \fIEVP_PKEY_set_alias_type()\fR on keys
-assigned with this macro if it's desirable to do a normal \s-1EC\s0
-computations with the \s-1SM2\s0 curve instead of the special \s-1SM2\s0
-computations, and vice versa.
 .PP
 Most applications wishing to know a key type will simply call
 \&\fIEVP_PKEY_base_id()\fR and will not care about the actual type:
@@ -278,12 +262,12 @@ algorithms with EVP_PKEY_set_alias_type:
 .Ve
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIEVP_PKEY_new\fR\|(3), \s-1\fISM2\s0\fR\|(7)
+\&\fIEVP_PKEY_new\fR\|(3)
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2002\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2002\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

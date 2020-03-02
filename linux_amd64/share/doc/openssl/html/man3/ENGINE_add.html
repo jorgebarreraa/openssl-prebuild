@@ -195,11 +195,11 @@ ENGINE_unregister_digests
                                    UI_METHOD *ui_method, void *callback_data);
  EVP_PKEY *ENGINE_load_public_key(ENGINE *e, const char *key_id,
                                   UI_METHOD *ui_method, void *callback_data);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
- void ENGINE_cleanup(void)</pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
+ void ENGINE_cleanup(void)
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -285,7 +285,7 @@ operational ENGINE for a given cryptographic purpose.</p>
 call the <code>ENGINE_init()</code> function. This returns zero if the ENGINE was not
 already operational and couldn't be successfully initialised (eg. lack of
 system drivers, no special hardware attached, etc), otherwise it will
-return nonzero to indicate that the ENGINE is now operational and will
+return non-zero to indicate that the ENGINE is now operational and will
 have allocated a new <strong>functional</strong> reference to the ENGINE. All functional
 references are released by calling <code>ENGINE_finish()</code> (which removes the
 implicit structural reference as well).</p>
@@ -360,7 +360,7 @@ acceleration hardware attached to the machine or some such thing. There are
 probably numerous other ways in which applications may prefer to handle
 things, so we will simply illustrate the consequences as they apply to a
 couple of simple cases and leave developers to consider these and the
-source code to openssl's built-in utilities as guides.</p>
+source code to openssl's builtin utilities as guides.</p>
 <p>If no ENGINE API functions are called within an application, then OpenSSL
 will not allocate any internal resources.  Prior to OpenSSL 1.1.0, however,
 if any ENGINEs are loaded, even if not registered or used, it was necessary to
@@ -370,7 +370,7 @@ call <code>ENGINE_cleanup()</code> before the program exits.</p>
 to want to use the &quot;ACME&quot; ENGINE if it is available in the version of
 OpenSSL the application was compiled with. If it is available, it should be
 used by default for all RSA, DSA, and symmetric cipher operations, otherwise
-OpenSSL should use its built-in software as per usual. The following code
+OpenSSL should use its builtin software as per usual. The following code
 illustrates how to approach this;</p>
 <pre>
  ENGINE *e;
@@ -397,7 +397,7 @@ illustrates how to approach this;</p>
  ENGINE_finish(e);
  /* Release the structural reference from ENGINE_by_id() */
  ENGINE_free(e);</pre>
-<p><em>Automatically using built-in ENGINE implementations</em></p>
+<p><em>Automatically using builtin ENGINE implementations</em></p>
 <p>Here we'll assume we want to load and register all ENGINE implementations
 bundled with OpenSSL, such that for any cryptographic algorithm required by
 OpenSSL - if there is an ENGINE that implements it and can be initialised,
@@ -442,7 +442,7 @@ calling <code>ENGINE_init()</code>. The other class of commands consist of setti
 operations that tweak certain behaviour or cause certain operations to take
 place, and these commands may work either before or after <code>ENGINE_init()</code>, or
 in some cases both. ENGINE implementations should provide indications of
-this in the descriptions attached to built-in control commands and/or in
+this in the descriptions attached to builtin control commands and/or in
 external product documentation.</p>
 <p><em>Issuing control commands to an ENGINE</em></p>
 <p>Let's illustrate by example; a function for which the caller supplies the
@@ -494,7 +494,7 @@ boolean success or failure.</p>
      return 1;
  }</pre>
 <p>Note that <code>ENGINE_ctrl_cmd_string()</code> accepts a boolean argument that can
-relax the semantics of the function - if set nonzero it will only return
+relax the semantics of the function - if set non-zero it will only return
 failure if the ENGINE supported the given command name but failed while
 executing it, if the ENGINE doesn't support the command name it will simply
 return success without doing anything. In this case we assume the user is
@@ -649,7 +649,7 @@ and should not be used.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

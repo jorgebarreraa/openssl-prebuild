@@ -55,30 +55,30 @@ SSL_get_changed_async_fds
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p><code>SSL_waiting_for_async()</code> determines whether an SSL connection is currently
-waiting for asynchronous operations to complete (see the <strong>SSL_MODE_ASYNC</strong> mode
-in <em>SSL_CTX_set_mode(3)</em>).</p>
+waiting for asynchronous operations to complete (see the SSL_MODE_ASYNC mode in
+<em>SSL_CTX_set_mode(3)</em>).</p>
 <p><code>SSL_get_all_async_fds()</code> returns a list of file descriptor which can be used in a
 call to <code>select()</code> or <code>poll()</code> to determine whether the current asynchronous
 operation has completed or not. A completed operation will result in data
 appearing as &quot;read ready&quot; on the file descriptor (no actual data should be read
-from the file descriptor). This function should only be called if the <strong>SSL</strong>
-object is currently waiting for asynchronous work to complete (i.e.
-<strong>SSL_ERROR_WANT_ASYNC</strong> has been received - see <em>SSL_get_error(3)</em>). Typically
-the list will only contain one file descriptor. However if multiple asynchronous
+from the file descriptor). This function should only be called if the SSL object
+is currently waiting for asynchronous work to complete (i.e.
+SSL_ERROR_WANT_ASYNC has been received - see <em>SSL_get_error(3)</em>). Typically the
+list will only contain one file descriptor. However if multiple asynchronous
 capable engines are in use then more than one is possible. The number of file
-descriptors returned is stored in <em>*numfds</em> and the file descriptors themselves
-are in <em>*fds</em>. The <em>fds</em> parameter may be NULL in which case no file
-descriptors are returned but <em>*numfds</em> is still populated. It is the callers
-responsibility to ensure sufficient memory is allocated at <em>*fds</em> so typically
-this function is called twice (once with a NULL <em>fds</em> parameter and once
+descriptors returned is stored in <strong>*numfds</strong> and the file descriptors themselves
+are in <strong>*fds</strong>. The <strong>fds</strong> parameter may be NULL in which case no file
+descriptors are returned but <strong>*numfds</strong> is still populated. It is the callers
+responsibility to ensure sufficient memory is allocated at <strong>*fds</strong> so typically
+this function is called twice (once with a NULL <strong>fds</strong> parameter and once
 without).</p>
 <p><code>SSL_get_changed_async_fds()</code> returns a list of the asynchronous file descriptors
 that have been added and a list that have been deleted since the last
-<strong>SSL_ERROR_WANT_ASYNC</strong> was received (or since the <strong>SSL</strong> object was created if
-no <strong>SSL_ERROR_WANT_ASYNC</strong> has been received). Similar to <code>SSL_get_all_async_fds()</code>
-it is the callers responsibility to ensure that <em>*addfd</em> and <em>*delfd</em> have
+SSL_ERROR_WANT_ASYNC was received (or since the SSL object was created if no
+SSL_ERROR_WANT_ASYNC has been received). Similar to <code>SSL_get_all_async_fds()</code> it
+is the callers responsibility to ensure that <strong>*addfd</strong> and <strong>*delfd</strong> have
 sufficient memory allocated, although they may be NULL. The number of added fds
-and the number of deleted fds are stored in <em>*numaddfds</em> and <em>*numdelfds</em>
+and the number of deleted fds are stored in <strong>*numaddfds</strong> and <strong>*numdelfds</strong>
 respectively.</p>
 <p>
 </p>
@@ -102,8 +102,7 @@ windows.h prior to async.h.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>ssl(7)</em>,
-<em>SSL_get_error(3)</em>, <em>SSL_CTX_set_mode(3)</em></p>
+<p><em>SSL_get_error(3)</em>, <em>SSL_CTX_set_mode(3)</em></p>
 <p>
 </p>
 <hr />
@@ -115,7 +114,7 @@ and <code>SSL_get_changed_async_fds()</code> functions were added in OpenSSL 1.1
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

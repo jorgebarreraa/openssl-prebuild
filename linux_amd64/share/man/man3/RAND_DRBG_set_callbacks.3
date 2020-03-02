@@ -124,20 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_DRBG_SET_CALLBACKS 3"
-.TH RAND_DRBG_SET_CALLBACKS 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_DRBG_SET_CALLBACKS 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-RAND_DRBG_set_callbacks,
-RAND_DRBG_set_callback_data,
-RAND_DRBG_get_callback_data,
-RAND_DRBG_get_entropy_fn,
-RAND_DRBG_cleanup_entropy_fn,
-RAND_DRBG_get_nonce_fn,
-RAND_DRBG_cleanup_nonce_fn
-\&\- set callbacks for reseeding
+RAND_DRBG_set_callbacks, RAND_DRBG_get_entropy_fn, RAND_DRBG_cleanup_entropy_fn, RAND_DRBG_get_nonce_fn, RAND_DRBG_cleanup_nonce_fn \&\- set callbacks for reseeding
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -149,10 +142,6 @@ RAND_DRBG_cleanup_nonce_fn
 \&                             RAND_DRBG_cleanup_entropy_fn cleanup_entropy,
 \&                             RAND_DRBG_get_nonce_fn get_nonce,
 \&                             RAND_DRBG_cleanup_nonce_fn cleanup_nonce);
-\&
-\& int RAND_DRBG_set_callback_data(RAND_DRBG *drbg, void *ctx);
-\&
-\& void *RAND_DRBG_get_callback_data(RAND_DRBG *drbg);
 .Ve
 .SS "Callback Functions"
 .IX Subsection "Callback Functions"
@@ -185,16 +174,7 @@ the nonce when reseeding the given \fBdrbg\fR.
 The callback functions are implemented and provided by the caller.
 Their parameter lists need to match the function prototypes above.
 .PP
-\&\fIRAND_DRBG_set_callback_data()\fR can be used to store a pointer to some context
-specific data, which can subsequently be retrieved by the entropy and nonce
-callbacks using \fIRAND_DRBG_get_callback_data()\fR.
-The ownership of the context data remains with the caller, i.e., it is the
-caller's responsibility to keep it available as long as it is needed by the
-callbacks and free it after use.
-For more information about the the callback data see the \s-1NOTES\s0 section.
-.PP
-Setting the callbacks or the callback data is allowed only if the \s-1DRBG\s0 has
-not been initialized yet.
+Setting the callbacks is allowed only if the \s-1DRBG\s0 has not been initialized yet.
 Otherwise, the operation will fail.
 To change the settings for one of the three shared DRBGs it is necessary to call
 \&\fIRAND_DRBG_uninstantiate()\fR first.
@@ -234,12 +214,7 @@ and the \fBget_nonce\fR() and \fBcleanup_nonce\fR() callbacks can be omitted by
 setting them to \s-1NULL\s0.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fIRAND_DRBG_set_callbacks()\fR returns 1 on success, and 0 on failure.
-.PP
-\&\fIRAND_DRBG_set_callback_data()\fR returns 1 on success, and 0 on failure.
-.PP
-\&\fIRAND_DRBG_get_callback_data()\fR returns the pointer to the callback data,
-which is \s-1NULL\s0 if none has been set previously.
+\&\fIRAND_DRBG_set_callbacks()\fR return 1 on success, and 0 on failure
 .SH "NOTES"
 .IX Header "NOTES"
 It is important that \fBcleanup_entropy\fR() and \fBcleanup_nonce\fR() clear the buffer
@@ -247,9 +222,12 @@ contents safely before freeing it, in order not to leave sensitive information
 about the \s-1DRBG\s0's state in memory.
 .PP
 A request for prediction resistance can only be satisfied by pulling fresh
-entropy from a live entropy source (section 5.5.2 of [\s-1NIST\s0 \s-1SP\s0 800\-90C]).
-It is up to the user to ensure that a live entropy source is configured
-and is being used.
+entropy from one of the approved entropy sources listed in section 5.5.2 of
+[\s-1NIST\s0 \s-1SP\s0 800\-90C].
+Since the default implementation of the get_entropy callback does not have access
+to such an approved entropy source, a request for prediction resistance will
+always fail.
+In other words, prediction resistance is currently not supported yet by the \s-1DRBG\s0.
 .PP
 The derivation function is disabled during initialization by calling the
 \&\fIRAND_DRBG_set()\fR function with the \s-1RAND_DRBG_FLAG_CTR_NO_DF\s0 flag.
@@ -263,14 +241,6 @@ In this case the \s-1DRBG\s0 will automatically request an extra amount of entro
 (using the \fBget_entropy\fR() and \fBcleanup_entropy\fR() callbacks) which it will
 utilize for the nonce, following the recommendations of [\s-1NIST\s0 \s-1SP\s0 800\-90A Rev. 1],
 section 8.6.7.
-.PP
-The callback data is a rather specialized feature, because in general the
-random sources don't (and in fact, they must not) depend on any state provided
-by the \s-1DRBG\s0.
-There are however exceptional cases where this feature is useful, most notably
-for implementing known answer tests (KATs) or deterministic signatures like
-those specified in \s-1RFC6979\s0, which require passing a specified entropy and nonce
-for instantiating the \s-1DRBG\s0.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIRAND_DRBG_new\fR\|(3),
@@ -283,7 +253,7 @@ The \s-1RAND_DRBG\s0 functions were added in OpenSSL 1.1.1.
 .IX Header "COPYRIGHT"
 Copyright 2017\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

@@ -44,9 +44,6 @@ parameters</p>
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/dh.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  int DH_generate_parameters_ex(DH *dh, int prime_len, int generator, BN_GENCB *cb);</pre>
 <pre>
@@ -56,20 +53,16 @@ parameters</p>
  int DH_check_ex(const DH *dh);
  int DH_check_params_ex(const DH *dh);
  int DH_check_pub_key_ex(const DH *dh, const BIGNUM *pub_key);</pre>
-<p>Deprecated since OpenSSL 0.9.8, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x00908000L
  DH *DH_generate_parameters(int prime_len, int generator,
-                            void (*callback)(int, int, void *), void *cb_arg);</pre>
+                            void (*callback)(int, int, void *), void *cb_arg);
+ #endif</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated.
-Applications should instead use <em>EVP_PKEY_check(3)</em>,
-<em>EVP_PKEY_public_check(3)</em>, <em>EVP_PKEY_private_check(3)</em> and
-<em>EVP_PKEY_param_check(3)</em>.</p>
 <p><code>DH_generate_parameters_ex()</code> generates Diffie-Hellman parameters that can
 be shared among a group of users, and stores them in the provided <strong>DH</strong>
 structure. The pseudo-random number generator must be
@@ -108,16 +101,6 @@ prime.</p>
 <p>The generator <strong>g</strong> is not suitable.
 Note that the lack of this bit doesn't guarantee that <strong>g</strong> is
 suitable, unless <strong>p</strong> is known to be a strong prime.</p>
-</dd>
-<dt><strong><a name="dh_modulus_too_small" class="item">DH_MODULUS_TOO_SMALL</a></strong></dt>
-
-<dd>
-<p>The modulus is too small.</p>
-</dd>
-<dt><strong><a name="dh_modulus_too_large" class="item">DH_MODULUS_TOO_LARGE</a></strong></dt>
-
-<dd>
-<p>The modulus is too large.</p>
 </dd>
 </dl>
 <p><code>DH_check()</code> confirms that the Diffie-Hellman parameters <strong>dh</strong> are valid. The
@@ -185,15 +168,14 @@ check is successful, 0 for failed.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
 <p><code>DH_generate_parameters()</code> was deprecated in OpenSSL 0.9.8; use
 <code>DH_generate_parameters_ex()</code> instead.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

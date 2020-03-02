@@ -39,18 +39,20 @@ load and free error strings</p>
 </p>
 <hr />
 <h1><a name="synopsis">SYNOPSIS</a></h1>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
  #include &lt;openssl/err.h&gt;</pre>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
  void ERR_load_crypto_strings(void);
- void ERR_free_strings(void);</pre>
+ void ERR_free_strings(void);
+ #endif</pre>
 <pre>
  #include &lt;openssl/ssl.h&gt;</pre>
 <pre>
- void SSL_load_error_strings(void);</pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
+ void SSL_load_error_strings(void);
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -83,7 +85,7 @@ but also registers the <strong>libssl</strong> error strings.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

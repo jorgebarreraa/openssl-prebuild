@@ -52,10 +52,10 @@ BIO_parse_hostserv
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p><code>BIO_parse_hostserv()</code> will parse the information given in <strong>hostserv</strong>,
-create strings with the hostname and service name and give those
+create strings with the host name and service name and give those
 back via <strong>host</strong> and <strong>service</strong>.  Those will need to be freed after
 they are used.  <strong>hostserv_prio</strong> helps determine if <strong>hostserv</strong> shall
-be interpreted primarily as a hostname or a service name in ambiguous
+be interpreted primarily as a host name or a service name in ambiguous
 cases.</p>
 <p>The syntax the <code>BIO_parse_hostserv()</code> recognises is:</p>
 <pre>
@@ -101,7 +101,7 @@ and <strong>hostserv_prio</strong>, as follows:</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

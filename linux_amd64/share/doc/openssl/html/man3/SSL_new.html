@@ -57,22 +57,10 @@ reference count drops to zero, any memory or resources allocated to the <strong>
 structure are freed.</p>
 <p><code>SSL_up_ref()</code> increments the reference count for an
 existing <strong>SSL</strong> structure.</p>
-<p><code>SSL_dup()</code> duplicates an existing <strong>SSL</strong> structure into a new allocated one
-or just increments the reference count if the connection is active. All
+<p><code>SSL_dup()</code> duplicates an existing <strong>SSL</strong> structure into a new allocated one. All
 settings are inherited from the original <strong>SSL</strong> structure. Dynamic data (i.e.
 existing connection details) are not copied, the new <strong>SSL</strong> is set into an
 initial accept (server) or connect (client) state.</p>
-<p><code>SSL_dup()</code> allows applications to configure an SSL handle for use in multiple
-SSL connections, and then duplicate it prior to initiating each connection
-with the duplicated handle.  Use of <code>SSL_dup()</code> avoids the need to repeat
-the configuration of the handles for each connection.</p>
-<p>For <code>SSL_dup()</code> to work, the connection MUST be in its initial state and
-MUST NOT have not yet have started the SSL handshake.  For connections
-that are not in their initial state <code>SSL_dup()</code> just increments an internal
-reference count and returns the <em>same</em> handle.  It may be possible to
-use <em>SSL_clear(3)</em> to recycle an SSL handle that is not in its initial
-state for re-use, but this is best avoided.  Instead, save and restore
-the session, if desired, and construct a fresh handle for each connection.</p>
 <p>
 </p>
 <hr />
@@ -105,7 +93,7 @@ find out the reason.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

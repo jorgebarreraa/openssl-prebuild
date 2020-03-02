@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "X509V3_CONFIG 5"
-.TH X509V3_CONFIG 5 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH X509V3_CONFIG 5 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -185,15 +185,15 @@ use is defined by the extension code itself: check out the certificate
 policies extension for an example.
 .PP
 If an extension type is unsupported then the \fIarbitrary\fR extension syntax
-must be used, see the \*(L"\s-1ARBITRARY\s0 \s-1EXTENSIONS\s0\*(R" section for more details.
+must be used, see the \s-1ARBITRARY\s0 \s-1EXTENSIONS\s0 section for more details.
 .SH "STANDARD EXTENSIONS"
 .IX Header "STANDARD EXTENSIONS"
 The following sections describe each supported extension in detail.
-.SS "Basic Constraints"
-.IX Subsection "Basic Constraints"
+.SS "Basic Constraints."
+.IX Subsection "Basic Constraints."
 This is a multi valued extension which indicates whether a certificate is
 a \s-1CA\s0 certificate. The first (mandatory) name is \fB\s-1CA\s0\fR followed by \fB\s-1TRUE\s0\fR or
-\&\fB\s-1FALSE\s0\fR. If \fB\s-1CA\s0\fR is \fB\s-1TRUE\s0\fR then an optional \fBpathlen\fR name followed by a
+\&\fB\s-1FALSE\s0\fR. If \fB\s-1CA\s0\fR is \fB\s-1TRUE\s0\fR then an optional \fBpathlen\fR name followed by an
 non-negative value can be included.
 .PP
 For example:
@@ -214,8 +214,8 @@ with \s-1CA\s0 set to \s-1FALSE\s0 for end entity certificates.
 The pathlen parameter indicates the maximum number of CAs that can appear
 below this one in a chain. So if you have a \s-1CA\s0 with a pathlen of zero it can
 only be used to sign end user certificates and not further CAs.
-.SS "Key Usage"
-.IX Subsection "Key Usage"
+.SS "Key Usage."
+.IX Subsection "Key Usage."
 Key usage is a multi valued extension consisting of a list of names of the
 permitted key usages.
 .PP
@@ -230,8 +230,8 @@ Examples:
 \&
 \& keyUsage=critical, keyCertSign
 .Ve
-.SS "Extended Key Usage"
-.IX Subsection "Extended Key Usage"
+.SS "Extended Key Usage."
+.IX Subsection "Extended Key Usage."
 This extensions consists of a list of usages indicating purposes for which
 the certificate public key can be used for,
 .PP
@@ -261,8 +261,8 @@ Examples:
 \& extendedKeyUsage=critical,codeSigning,1.2.3.4
 \& extendedKeyUsage=serverAuth,clientAuth
 .Ve
-.SS "Subject Key Identifier"
-.IX Subsection "Subject Key Identifier"
+.SS "Subject Key Identifier."
+.IX Subsection "Subject Key Identifier."
 This is really a string extension and can take two possible values. Either
 the word \fBhash\fR which will automatically follow the guidelines in \s-1RFC3280\s0
 or a hex string giving the extension value to include. The use of the hex
@@ -273,8 +273,8 @@ Example:
 .Vb 1
 \& subjectKeyIdentifier=hash
 .Ve
-.SS "Authority Key Identifier"
-.IX Subsection "Authority Key Identifier"
+.SS "Authority Key Identifier."
+.IX Subsection "Authority Key Identifier."
 The authority key identifier extension permits two options. keyid and issuer:
 both can take the optional value \*(L"always\*(R".
 .PP
@@ -291,8 +291,8 @@ Example:
 .Vb 1
 \& authorityKeyIdentifier=keyid,issuer
 .Ve
-.SS "Subject Alternative Name"
-.IX Subsection "Subject Alternative Name"
+.SS "Subject Alternative Name."
+.IX Subsection "Subject Alternative Name."
 The subject alternative name extension allows various literal values to be
 included in the configuration file. These include \fBemail\fR (an email address)
 \&\fB\s-1URI\s0\fR a uniform resource indicator, \fB\s-1DNS\s0\fR (a \s-1DNS\s0 domain name), \fB\s-1RID\s0\fR (a
@@ -330,8 +330,8 @@ Examples:
 \& OU=My Unit
 \& CN=My Name
 .Ve
-.SS "Issuer Alternative Name"
-.IX Subsection "Issuer Alternative Name"
+.SS "Issuer Alternative Name."
+.IX Subsection "Issuer Alternative Name."
 The issuer alternative name option supports all the literal options of
 subject alternative name. It does \fBnot\fR support the email:copy option because
 that would not make sense. It does support an additional issuer:copy option
@@ -343,8 +343,8 @@ Example:
 .Vb 1
 \& issuerAltName = issuer:copy
 .Ve
-.SS "Authority Info Access"
-.IX Subsection "Authority Info Access"
+.SS "Authority Info Access."
+.IX Subsection "Authority Info Access."
 The authority information access extension gives details about how to access
 certain information relating to the \s-1CA\s0. Its syntax is accessOID;location
 where \fIlocation\fR has the same syntax as subject alternative name (except
@@ -437,8 +437,8 @@ Example:
 \& O=Organisation
 \& CN=Some Name
 .Ve
-.SS "Certificate Policies"
-.IX Subsection "Certificate Policies"
+.SS "Certificate Policies."
+.IX Subsection "Certificate Policies."
 This is a \fIraw\fR extension. All the fields of this extension can be set by
 using the appropriate syntax.
 .PP
@@ -569,8 +569,8 @@ Example:
 .IX Header "DEPRECATED EXTENSIONS"
 The following extensions are non standard, Netscape specific and largely
 obsolete. Their use in new applications is discouraged.
-.SS "Netscape String extensions"
-.IX Subsection "Netscape String extensions"
+.SS "Netscape String extensions."
+.IX Subsection "Netscape String extensions."
 Netscape Comment (\fBnsComment\fR) is a string extension containing a comment
 which will be displayed when the certificate is viewed in some browsers.
 .PP
@@ -683,13 +683,13 @@ will only recognize the last value. This can be worked around by using the form:
 .Ve
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIopenssl\-req\fR\|(1), \fIopenssl\-ca\fR\|(1), \fIopenssl\-x509\fR\|(1),
+\&\fIreq\fR\|(1), \fIca\fR\|(1), \fIx509\fR\|(1),
 \&\fIASN1_generate_nconf\fR\|(3)
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2004\-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2004\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

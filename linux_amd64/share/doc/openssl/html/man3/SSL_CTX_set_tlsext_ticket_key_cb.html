@@ -23,7 +23,6 @@
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#examples">EXAMPLES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -35,9 +34,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>SSL_CTX_set_tlsext_ticket_key_evp_cb,
-SSL_CTX_set_tlsext_ticket_key_cb
-- set a callback for session ticket processing</p>
+<p>SSL_CTX_set_tlsext_ticket_key_cb - set a callback for session ticket processing</p>
 <p>
 </p>
 <hr />
@@ -45,15 +42,7 @@ SSL_CTX_set_tlsext_ticket_key_cb
 <pre>
  #include &lt;openssl/tls1.h&gt;</pre>
 <pre>
- int SSL_CTX_set_tlsext_ticket_key_evp_cb(SSL_CTX sslctx,
-     int (*cb)(SSL *s, unsigned char key_name[16],
-               unsigned char iv[EVP_MAX_IV_LENGTH],
-               EVP_CIPHER_CTX *ctx, EVP_MAC_CTX *hctx, int enc));</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
-<pre>
- int SSL_CTX_set_tlsext_ticket_key_cb(SSL_CTX sslctx,
+ long SSL_CTX_set_tlsext_ticket_key_cb(SSL_CTX sslctx,
      int (*cb)(SSL *s, unsigned char key_name[16],
                unsigned char iv[EVP_MAX_IV_LENGTH],
                EVP_CIPHER_CTX *ctx, HMAC_CTX *hctx, int enc));</pre>
@@ -61,7 +50,7 @@ SSL_CTX_set_tlsext_ticket_key_cb
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>SSL_CTX_set_tlsext_ticket_key_evp_cb()</code> sets a callback function <em>cb</em> for handling
+<p><code>SSL_CTX_set_tlsext_ticket_key_cb()</code> sets a callback function <em>cb</em> for handling
 session tickets for the ssl context <em>sslctx</em>. Session tickets, defined in
 <a href="http://www.ietf.org/rfc/rfc5077.txt" class="rfc">RFC5077</a> provide an enhanced session resumption capability where the server
 implementation is not required to maintain per session state. It only applies
@@ -80,8 +69,7 @@ The server, through the callback function, either agrees to reuse the session
 ticket information or it starts a full TLS handshake to create a new session
 ticket.</p>
 <p>Before the callback function is started <em>ctx</em> and <em>hctx</em> have been
-initialised with <em>EVP_CIPHER_CTX_reset(3)</em> and <em>EVP_MAC_CTX_new(3)</em>
-respectively.</p>
+initialised with <em>EVP_CIPHER_CTX_reset(3)</em> and <em>HMAC_CTX_reset(3)</em> respectively.</p>
 <p>For new sessions tickets, when the client doesn't present a session ticket, or
 an attempted retrieval of the ticket failed, or a renew option was indicated,
 the callback function will be called with <em>enc</em> equal to 1. The OpenSSL
@@ -92,18 +80,16 @@ library expects that the function will set an arbitrary <em>name</em>, initializ
 maximum IV length is <strong>EVP_MAX_IV_LENGTH</strong> bytes defined in <strong>evp.h</strong>.</p>
 <p>The initialization vector <em>iv</em> should be a random value. The cipher context
 <em>ctx</em> should use the initialisation vector <em>iv</em>. The cipher context can be
-set using <em>EVP_EncryptInit_ex(3)</em>. The hmac context and digest can be set using
-<em>EVP_MAC_CTX_set_params(3)</em> with the <strong>OSSL_MAC_PARAM_KEY</strong> and
-<strong>OSSL_MAC_PARAM_DIGEST</strong> parameters respectively.</p>
+set using <em>EVP_EncryptInit_ex(3)</em>. The hmac context can be set using
+<em>HMAC_Init_ex(3)</em>.</p>
 <p>When the client presents a session ticket, the callback function with be called
 with <em>enc</em> set to 0 indicating that the <em>cb</em> function should retrieve a set
 of parameters. In this case <em>name</em> and <em>iv</em> have already been parsed out of
 the session ticket. The OpenSSL library expects that the <em>name</em> will be used
 to retrieve a cryptographic parameters and that the cryptographic context
 <em>ctx</em> will be set with the retrieved parameters and the initialization vector
-<em>iv</em>. using a function like <em>EVP_DecryptInit_ex(3)</em>. The key material and
-digest for <em>hctx</em> need to be set using <em>EVP_MAC_CTX_set_params(3)</em> with the
-<strong>OSSL_MAC_PARAM_KEY</strong> and <strong>OSSL_MAC_PARAM_DIGEST</strong> parameters respectively.</p>
+<em>iv</em>. using a function like <em>EVP_DecryptInit_ex(3)</em>. The <em>hctx</em> needs to be
+set using <em>HMAC_Init_ex(3)</em>.</p>
 <p>If the <em>name</em> is still valid but a renewal of the ticket is required the
 callback function should return 2. The library will call the callback again
 with an argument of enc equal to 1 to set the new ticket.</p>
@@ -134,13 +120,6 @@ a new set of parameters.</p>
 <p>This indicates an error.</p>
 </li>
 </ol>
-<p>The <code>SSL_CTX_set_tlsext_ticket_key_cb()</code> function is identical to
-<code>SSL_CTX_set_tlsext_ticket_key_evp_cb()</code> except that it takes a deprecated
-HMAC_CTX pointer instead of an EVP_MAC_CTX one.
-Before this callback function is started <em>hctx</em> will have been
-initialised with <em>EVP_MAC_CTX_new(3)</em> and the digest set with
-<em>EVP_MAC_CTX_set_params(3)</em>.
-The <em>hctx</em> key material can be set using <em>HMAC_Init_ex(3)</em>.</p>
 <p>
 </p>
 <hr />
@@ -170,15 +149,13 @@ enable an attacker to obtain the session keys.</p>
 <h1><a name="examples">EXAMPLES</a></h1>
 <p>Reference Implementation:</p>
 <pre>
- SSL_CTX_set_tlsext_ticket_key_evp_cb(SSL, ssl_tlsext_ticket_key_cb);
+ SSL_CTX_set_tlsext_ticket_key_cb(SSL, ssl_tlsext_ticket_key_cb);
  ...</pre>
 <pre>
  static int ssl_tlsext_ticket_key_cb(SSL *s, unsigned char key_name[16],
                                      unsigned char *iv, EVP_CIPHER_CTX *ctx,
-                                     EVP_MAC_CTX *hctx, int enc)
+                                     HMAC_CTX *hctx, int enc)
  {
-     OSSL_PARAM params[3];</pre>
-<pre>
      if (enc) { /* create new session */
          if (RAND_bytes(iv, EVP_MAX_IV_LENGTH) &lt;= 0)
              return -1; /* insufficient random */</pre>
@@ -197,14 +174,8 @@ enable an attacker to obtain the session keys.</p>
          }
          memcpy(key_name, key-&gt;name, 16);</pre>
 <pre>
-         EVP_EncryptInit_ex(&amp;ctx, EVP_aes_128_cbc(), NULL, key-&gt;aes_key, iv);</pre>
-<pre>
-         params[0] = OSSL_PARAM_construct_octet_string(OSSL_MAC_PARAM_KEY,
-                                                       key-&gt;hmac_key, 16);
-         params[1] = OSSL_PARAM_construct_utf8_string(OSSL_MAC_PARAM_DIGEST,
-                                                      &quot;sha256&quot;, 0);
-         params[2] = OSSL_PARAM_construct_end();
-         EVP_MAC_CTX_set_params(hctx, params);</pre>
+         EVP_EncryptInit_ex(&amp;ctx, EVP_aes_128_cbc(), NULL, key-&gt;aes_key, iv);
+         HMAC_Init_ex(&amp;hctx, key-&gt;hmac_key, 16, EVP_sha256(), NULL);</pre>
 <pre>
          return 1;</pre>
 <pre>
@@ -214,13 +185,7 @@ enable an attacker to obtain the session keys.</p>
          if (key == NULL || key-&gt;expire &lt; now())
              return 0;</pre>
 <pre>
-         params[0] = OSSL_PARAM_construct_octet_string(OSSL_KDF_PARAM_KEY,
-                                                       key-&gt;hmac_key, 16);
-         params[1] = OSSL_PARAM_construct_utf8_string(OSSL_MAC_PARAM_DIGEST,
-                                                      &quot;sha256&quot;, 0);
-         params[2] = OSSL_PARAM_construct_end();
-         EVP_MAC_CTX_set_params(hctx, params);</pre>
-<pre>
+         HMAC_Init_ex(&amp;hctx, key-&gt;hmac_key, 16, EVP_sha256(), NULL);
          EVP_DecryptInit_ex(&amp;ctx, EVP_aes_128_cbc(), NULL, key-&gt;aes_key, iv);</pre>
 <pre>
          if (key-&gt;expire &lt; now() - RENEW_TIME) {
@@ -246,16 +211,9 @@ enable an attacker to obtain the session keys.</p>
 <p>
 </p>
 <hr />
-<h1><a name="history">HISTORY</a></h1>
-<p>The <code>SSL_CTX_set_tlsext_ticket_key_cb()</code> function was deprecated in OpenSSL 3.0.</p>
-<p>The <code>SSL_CTX_set_tlsext_ticket_key_evp_cb()</code> function was introduced in
-OpenSSL 3.0.</p>
-<p>
-</p>
-<hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2014-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2014-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

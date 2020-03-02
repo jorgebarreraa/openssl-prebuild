@@ -47,7 +47,7 @@ ASN1_STRING_to_UTF8 - ASN1_STRING utility functions</p>
  const unsigned char * ASN1_STRING_get0_data(const ASN1_STRING *x);
  unsigned char * ASN1_STRING_data(ASN1_STRING *x);</pre>
 <pre>
- ASN1_STRING * ASN1_STRING_dup(const ASN1_STRING *a);</pre>
+ ASN1_STRING * ASN1_STRING_dup(ASN1_STRING *a);</pre>
 <pre>
  int ASN1_STRING_cmp(ASN1_STRING *a, ASN1_STRING *b);</pre>
 <pre>
@@ -61,24 +61,24 @@ ASN1_STRING_to_UTF8 - ASN1_STRING utility functions</p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>These functions allow an <strong>ASN1_STRING</strong> structure to be manipulated.</p>
-<p>ASN1_STRING_length() returns the length of the content of <em>x</em>.</p>
-<p>ASN1_STRING_get0_data() returns an internal pointer to the data of <em>x</em>.
+<p>ASN1_STRING_length() returns the length of the content of <strong>x</strong>.</p>
+<p>ASN1_STRING_get0_data() returns an internal pointer to the data of <strong>x</strong>.
 Since this is an internal pointer it should <strong>not</strong> be freed or
 modified in any way.</p>
 <p>ASN1_STRING_data() is similar to ASN1_STRING_get0_data() except the
 returned value is not constant. This function is deprecated:
 applications should use ASN1_STRING_get0_data() instead.</p>
-<p>ASN1_STRING_dup() returns a copy of the structure <em>a</em>.</p>
-<p>ASN1_STRING_cmp() compares <em>a</em> and <em>b</em> returning 0 if the two
+<p>ASN1_STRING_dup() returns a copy of the structure <strong>a</strong>.</p>
+<p>ASN1_STRING_cmp() compares <strong>a</strong> and <strong>b</strong> returning 0 if the two
 are identical. The string types and content are compared.</p>
-<p>ASN1_STRING_set() sets the data of string <em>str</em> to the buffer
-<em>data</em> or length <em>len</em>. The supplied data is copied. If <em>len</em>
+<p>ASN1_STRING_set() sets the data of string <strong>str</strong> to the buffer
+<strong>data</strong> or length <strong>len</strong>. The supplied data is copied. If <strong>len</strong>
 is -1 then the length is determined by strlen(data).</p>
-<p>ASN1_STRING_type() returns the type of <em>x</em>, using standard constants
+<p>ASN1_STRING_type() returns the type of <strong>x</strong>, using standard constants
 such as <strong>V_ASN1_OCTET_STRING</strong>.</p>
-<p>ASN1_STRING_to_UTF8() converts the string <em>in</em> to UTF8 format, the
-converted data is allocated in a buffer in <em>*out</em>. The length of
-<em>out</em> is returned or a negative error code. The buffer <em>*out</em>
+<p>ASN1_STRING_to_UTF8() converts the string <strong>in</strong> to UTF8 format, the
+converted data is allocated in a buffer in <strong>*out</strong>. The length of
+<strong>out</strong> is returned or a negative error code. The buffer <strong>*out</strong>
 should be freed using <code>OPENSSL_free()</code>.</p>
 <p>
 </p>
@@ -104,16 +104,16 @@ when calling ASN1_STRING_set().</p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p>ASN1_STRING_length() returns the length of the content of <em>x</em>.</p>
+<p>ASN1_STRING_length() returns the length of the content of <strong>x</strong>.</p>
 <p>ASN1_STRING_get0_data() and ASN1_STRING_data() return an internal pointer to
-the data of <em>x</em>.</p>
-<p>ASN1_STRING_dup() returns a valid <strong>ASN1_STRING</strong> structure or NULL if an
+the data of <strong>x</strong>.</p>
+<p>ASN1_STRING_dup() returns a valid <strong>ASN1_STRING</strong> structure or <strong>NULL</strong> if an
 error occurred.</p>
 <p>ASN1_STRING_cmp() returns an integer greater than, equal to, or less than 0,
-according to whether <em>a</em> is greater than, equal to, or less than <em>b</em>.</p>
+according to whether <strong>a</strong> is greater than, equal to, or less than <strong>b</strong>.</p>
 <p>ASN1_STRING_set() returns 1 on success or 0 on error.</p>
-<p>ASN1_STRING_type() returns the type of <em>x</em>.</p>
-<p>ASN1_STRING_to_UTF8() returns the number of bytes in output string <em>out</em> or a
+<p>ASN1_STRING_type() returns the type of <strong>x</strong>.</p>
+<p>ASN1_STRING_to_UTF8() returns the number of bytes in output string <strong>out</strong> or a
 negative value if an error occurred.</p>
 <p>
 </p>
@@ -125,7 +125,7 @@ negative value if an error occurred.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

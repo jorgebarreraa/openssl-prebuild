@@ -124,22 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "EVP_PKEY_NEW 3"
-.TH EVP_PKEY_NEW 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EVP_PKEY_NEW 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EVP_PKEY_new,
-EVP_PKEY_up_ref,
-EVP_PKEY_free,
-EVP_PKEY_new_raw_private_key,
-EVP_PKEY_new_raw_public_key,
-EVP_PKEY_new_CMAC_key,
-EVP_PKEY_new_mac_key,
-EVP_PKEY_get_raw_private_key,
-EVP_PKEY_get_raw_public_key
-\&\- public/private key allocation and raw key handling functions
+EVP_PKEY_new, EVP_PKEY_up_ref, EVP_PKEY_free, EVP_PKEY_new_raw_private_key, EVP_PKEY_new_raw_public_key, EVP_PKEY_new_CMAC_key, EVP_PKEY_new_mac_key, EVP_PKEY_get_raw_private_key, EVP_PKEY_get_raw_public_key \&\- public/private key allocation and raw key handling functions
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -222,8 +213,8 @@ general private key without reference to any particular algorithm.
 .PP
 The structure returned by \fIEVP_PKEY_new()\fR is empty. To add a private or public
 key to this empty structure use the appropriate functions described in
-\&\fIEVP_PKEY_set1_RSA\fR\|(3), \fIEVP_PKEY_set1_DSA\fR\|(3), \fIEVP_PKEY_set1_DH\fR\|(3) or
-\&\fIEVP_PKEY_set1_EC_KEY\fR\|(3).
+\&\fIEVP_PKEY_set1_RSA\fR\|(3), EVP_PKEY_set1_DSA, EVP_PKEY_set1_DH or
+EVP_PKEY_set1_EC_KEY.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 \&\fIEVP_PKEY_new()\fR, \fIEVP_PKEY_new_raw_private_key()\fR, \fIEVP_PKEY_new_raw_public_key()\fR,
@@ -234,8 +225,8 @@ allocated \fB\s-1EVP_PKEY\s0\fR structure or \fB\s-1NULL\s0\fR if an error occur
 \&\fIEVP_PKEY_get_raw_public_key()\fR return 1 for success and 0 for failure.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIEVP_PKEY_set1_RSA\fR\|(3), \fIEVP_PKEY_set1_DSA\fR\|(3), \fIEVP_PKEY_set1_DH\fR\|(3) or
-\&\fIEVP_PKEY_set1_EC_KEY\fR\|(3)
+\&\fIEVP_PKEY_set1_RSA\fR\|(3), EVP_PKEY_set1_DSA, EVP_PKEY_set1_DH or
+EVP_PKEY_set1_EC_KEY
 .SH "HISTORY"
 .IX Header "HISTORY"
 The
@@ -251,7 +242,7 @@ The
 .IX Header "COPYRIGHT"
 Copyright 2002\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

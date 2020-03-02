@@ -53,9 +53,6 @@ HMAC_size
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/hmac.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  unsigned char *HMAC(const EVP_MD *evp_md, const void *key,
                      int key_len, const unsigned char *d, int n,
@@ -76,19 +73,16 @@ HMAC_size
  const EVP_MD *HMAC_CTX_get_md(const HMAC_CTX *ctx);</pre>
 <pre>
  size_t HMAC_size(const HMAC_CTX *e);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
  int HMAC_Init(HMAC_CTX *ctx, const void *key, int key_len,
-               const EVP_MD *md);</pre>
+               const EVP_MD *md);
+ #endif</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated. Applications should
-instead use <em>EVP_MAC_CTX_new(3)</em>, <em>EVP_MAC_CTX_free(3)</em>, <em>EVP_MAC_init(3)</em>,
-<em>EVP_MAC_update(3)</em> and <em>EVP_MAC_final(3)</em>.</p>
 <p>HMAC is a MAC (message authentication code), i.e. a keyed hash
 function used for message authentication, which is based on a hash
 function.</p>
@@ -104,7 +98,7 @@ value for <strong>md</strong>  to use the static array is not thread safe.</p>
 not support variable output length digests such as EVP_shake128() and
 EVP_shake256().</p>
 <p><code>HMAC_CTX_new()</code> creates a new HMAC_CTX in heap memory.</p>
-<p><code>HMAC_CTX_reset()</code> clears an existing <strong>HMAC_CTX</strong> and associated
+<p><code>HMAC_CTX_reset()</code> zeroes an existing <strong>HMAC_CTX</strong> and associated
 resources, making it suitable for new computations as if it was newly
 created with <code>HMAC_CTX_new()</code>.</p>
 <p><code>HMAC_CTX_free()</code> erases the key and other data from the <strong>HMAC_CTX</strong>,
@@ -162,7 +156,6 @@ or zero on error.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
 <p><code>HMAC_CTX_init()</code> was replaced with <code>HMAC_CTX_reset()</code> in OpenSSL 1.1.0.</p>
 <p><code>HMAC_CTX_cleanup()</code> existed in OpenSSL before version 1.1.0.</p>
 <p><code>HMAC_CTX_new()</code>, <code>HMAC_CTX_free()</code> and <code>HMAC_CTX_get_md()</code> are new in OpenSSL 1.1.0.</p>
@@ -172,8 +165,8 @@ OpenSSL before version 1.0.0.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

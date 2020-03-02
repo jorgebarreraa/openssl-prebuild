@@ -21,7 +21,6 @@
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -40,10 +39,9 @@ EC_GROUP_set_curve_name, EC_GROUP_get_curve_name, EC_GROUP_set_asn1_flag,
 EC_GROUP_get_asn1_flag, EC_GROUP_set_point_conversion_form,
 EC_GROUP_get_point_conversion_form, EC_GROUP_get0_seed,
 EC_GROUP_get_seed_len, EC_GROUP_set_seed, EC_GROUP_get_degree,
-EC_GROUP_check, EC_GROUP_check_named_curve,
-EC_GROUP_check_discriminant, EC_GROUP_cmp,
+EC_GROUP_check, EC_GROUP_check_discriminant, EC_GROUP_cmp,
 EC_GROUP_get_basis_type, EC_GROUP_get_trinomial_basis,
-EC_GROUP_get_pentanomial_basis, EC_GROUP_get0_field
+EC_GROUP_get_pentanomial_basis
 - Functions for manipulating EC_GROUP objects</p>
 <p>
 </p>
@@ -65,8 +63,7 @@ EC_GROUP_get_pentanomial_basis, EC_GROUP_get0_field
  const BIGNUM *EC_GROUP_get0_order(const EC_GROUP *group);
  int EC_GROUP_order_bits(const EC_GROUP *group);
  int EC_GROUP_get_cofactor(const EC_GROUP *group, BIGNUM *cofactor, BN_CTX *ctx);
- const BIGNUM *EC_GROUP_get0_cofactor(const EC_GROUP *group);
- const BIGNUM *EC_GROUP_get0_field(const EC_GROUP *group);</pre>
+ const BIGNUM *EC_GROUP_get0_cofactor(const EC_GROUP *group);</pre>
 <pre>
  void EC_GROUP_set_curve_name(EC_GROUP *group, int nid);
  int EC_GROUP_get_curve_name(const EC_GROUP *group);</pre>
@@ -83,9 +80,7 @@ EC_GROUP_get_pentanomial_basis, EC_GROUP_get0_field
 <pre>
  int EC_GROUP_get_degree(const EC_GROUP *group);</pre>
 <pre>
- int EC_GROUP_check(const EC_GROUP *group, BN_CTX *ctx);
- int EC_GROUP_check_named_curve(const EC_GROUP *group, int nist_only,
-                                BN_CTX *ctx);</pre>
+ int EC_GROUP_check(const EC_GROUP *group, BN_CTX *ctx);</pre>
 <pre>
  int EC_GROUP_check_discriminant(const EC_GROUP *group, BN_CTX *ctx);</pre>
 <pre>
@@ -167,15 +162,6 @@ simply b. In either case for the curve to be valid the discriminant must be non 
 <p>The function <code>EC_GROUP_check()</code> performs a number of checks on a curve to verify that it is valid. Checks performed include
 verifying that the discriminant is non zero; that a generator has been defined; that the generator is on the curve and has
 the correct order.</p>
-<p>The function <code>EC_GROUP_check_named_curve()</code> determines if the group's domain parameters match one of the built-in curves supported by the library.
-The curve name is returned as a <strong>NID</strong> if it matches. If the group's domain parameters have been modified then no match will be found.
-If the curve name of the given group is <strong>NID_undef</strong> (e.g. it has been created by using explicit parameters with no curve name),
-then this method can be used to lookup the name of the curve that matches the group domain parameters. The built-in curves contain
-aliases, so that multiple NID's can map to the same domain parameters. For such curves it is unspecified which of the aliases will be
-returned if the curve name of the given group is NID_undef.
-If <strong>nist_only</strong> is 1 it will only look for NIST approved curves, otherwise it searches all built-in curves.
-This function may be passed a BN_CTX object in the <strong>ctx</strong> parameter.
-The <strong>ctx</strong> parameter may be NULL.</p>
 <p><code>EC_GROUP_cmp()</code> compares <strong>a</strong> and <strong>b</strong> to determine whether they represent the same curve or not.</p>
 <p>The functions <code>EC_GROUP_get_basis_type()</code>, <code>EC_GROUP_get_trinomial_basis()</code> and <code>EC_GROUP_get_pentanomial_basis()</code> should only be called for curves
 defined over an F2^m field. Addition and multiplication operations within an F2^m field are performed using an irreducible polynomial
@@ -203,12 +189,9 @@ the function <code>EC_GROUP_get_pentanomial_basis()</code> must only be called w
 <p>EC_GROUP_get_asn1_flag() returns the ASN1 flag for the specified <strong>group</strong> .</p>
 <p><code>EC_GROUP_get_point_conversion_form()</code> returns the point_conversion_form for <strong>group</strong>.</p>
 <p><code>EC_GROUP_get_degree()</code> returns the degree for <strong>group</strong> or 0 if the operation is not supported by the underlying group implementation.</p>
-<p><code>EC_GROUP_check_named_curve()</code> returns the nid of the matching named curve, otherwise it returns 0 for no match, or -1 on error.</p>
 <p>EC_GROUP_get0_order() returns an internal pointer to the group order.
 <code>EC_GROUP_order_bits()</code> returns the number of bits in the group order.
-EC_GROUP_get0_cofactor() returns an internal pointer to the group cofactor.
-EC_GROUP_get0_field() returns an internal pointer to the group field. For curves over GF(p), this is the modulus; for curves
-over GF(2^m), this is the irreducible polynomial defining the field.</p>
+EC_GROUP_get0_cofactor() returns an internal pointer to the group cofactor.</p>
 <p>EC_GROUP_get0_seed() returns a pointer to the seed that was used to generate the parameter b, or NULL if the seed is not
 specified. <code>EC_GROUP_get_seed_len()</code> returns the length of the seed or 0 if the seed is not specified.</p>
 <p><code>EC_GROUP_set_seed()</code> returns the length of the seed that has been set. If the supplied seed is NULL, or the supplied seed length is
@@ -226,14 +209,9 @@ trinomial or pentanomial respectively. Alternatively in the event of an error a 
 <p>
 </p>
 <hr />
-<h1><a name="history">HISTORY</a></h1>
-<p>The <code>EC_GROUP_check_named_curve()</code> function was added in OpenSSL 3.0.</p>
-<p>
-</p>
-<hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2013-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2013-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

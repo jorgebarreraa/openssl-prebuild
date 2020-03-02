@@ -124,14 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "EVP_PKEY_DERIVE 3"
-.TH EVP_PKEY_DERIVE 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH EVP_PKEY_DERIVE 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-EVP_PKEY_derive_init, EVP_PKEY_derive_set_peer, EVP_PKEY_derive
-\&\- derive public key algorithm shared secret
+EVP_PKEY_derive_init, EVP_PKEY_derive_set_peer, EVP_PKEY_derive \- derive public key algorithm shared secret
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -143,35 +142,31 @@ EVP_PKEY_derive_init, EVP_PKEY_derive_set_peer, EVP_PKEY_derive
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-\&\fIEVP_PKEY_derive_init()\fR initializes a public key algorithm context \fIctx\fR for
-shared secret derivation using the algorithm given when the context was created
-using \fIEVP_PKEY_CTX_new\fR\|(3) or variants thereof.  The algorithm is used to
-fetch a \fB\s-1EVP_KEYEXCH\s0\fR method implicitly, see \*(L"Implicit fetch\*(R" in \fIprovider\fR\|(7) for
-more information about implict fetches.
+The \fIEVP_PKEY_derive_init()\fR function initializes a public key algorithm
+context using key \fBpkey\fR for shared secret derivation.
 .PP
-\&\fIEVP_PKEY_derive_set_peer()\fR sets the peer key: this will normally
+The \fIEVP_PKEY_derive_set_peer()\fR function sets the peer key: this will normally
 be a public key.
 .PP
-\&\fIEVP_PKEY_derive()\fR derives a shared secret using \fIctx\fR.
-If \fIkey\fR is \s-1NULL\s0 then the maximum size of the output buffer is written to the
-\&\fIkeylen\fR parameter. If \fIkey\fR is not \s-1NULL\s0 then before the call the \fIkeylen\fR
-parameter should contain the length of the \fIkey\fR buffer, if the call is
-successful the shared secret is written to \fIkey\fR and the amount of data
-written to \fIkeylen\fR.
+The \fIEVP_PKEY_derive()\fR derives a shared secret using \fBctx\fR.
+If \fBkey\fR is \fB\s-1NULL\s0\fR then the maximum size of the output buffer is written to
+the \fBkeylen\fR parameter. If \fBkey\fR is not \fB\s-1NULL\s0\fR then before the call the
+\&\fBkeylen\fR parameter should contain the length of the \fBkey\fR buffer, if the call
+is successful the shared secret is written to \fBkey\fR and the amount of data
+written to \fBkeylen\fR.
 .SH "NOTES"
 .IX Header "NOTES"
-After the call to \fIEVP_PKEY_derive_init()\fR, algorithm
-specific control operations can be performed to set any appropriate parameters
-for the operation.
+After the call to \fIEVP_PKEY_derive_init()\fR algorithm specific control
+operations can be performed to set any appropriate parameters for the
+operation.
 .PP
 The function \fIEVP_PKEY_derive()\fR can be called more than once on the same
 context if several operations are performed using the same parameters.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fIEVP_PKEY_derive_init()\fR and \fIEVP_PKEY_derive()\fR return 1
-for success and 0 or a negative value for failure.
-In particular a return value of \-2 indicates the operation is not supported by
-the public key algorithm.
+\&\fIEVP_PKEY_derive_init()\fR and \fIEVP_PKEY_derive()\fR return 1 for success and 0
+or a negative value for failure. In particular a return value of \-2
+indicates the operation is not supported by the public key algorithm.
 .SH "EXAMPLES"
 .IX Header "EXAMPLES"
 Derive shared secret (for example \s-1DH\s0 or \s-1EC\s0 keys):
@@ -217,15 +212,14 @@ Derive shared secret (for example \s-1DH\s0 or \s-1EC\s0 keys):
 \&\fIEVP_PKEY_sign\fR\|(3),
 \&\fIEVP_PKEY_verify\fR\|(3),
 \&\fIEVP_PKEY_verify_recover\fR\|(3),
-\&\fIEVP_KEYEXCH_fetch\fR\|(3)
 .SH "HISTORY"
 .IX Header "HISTORY"
 These functions were added in OpenSSL 1.0.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2006\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2006\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

@@ -48,11 +48,11 @@ SSL_COMP_get0_name, SSL_COMP_get_id, SSL_COMP_free_compression_methods
  STACK_OF(SSL_COMP) *SSL_COMP_get_compression_methods(void);
  const char *SSL_COMP_get0_name(const SSL_COMP *comp);
  int SSL_COMP_get_id(const SSL_COMP *comp);</pre>
-<p>Deprecated since OpenSSL 1.1.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
+<p>Deprecated:</p>
 <pre>
- void SSL_COMP_free_compression_methods(void)</pre>
+ #if OPENSSL_API_COMPAT &lt; 0x10100000L
+ void SSL_COMP_free_compression_methods(void)
+ #endif</pre>
 <p>
 </p>
 <hr />
@@ -122,7 +122,7 @@ The SSL_COMP_get0_name() and <code>SSL_comp_get_id()</code> functions were added
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

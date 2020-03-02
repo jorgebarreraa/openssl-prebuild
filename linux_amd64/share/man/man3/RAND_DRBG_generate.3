@@ -124,15 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "RAND_DRBG_GENERATE 3"
-.TH RAND_DRBG_GENERATE 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH RAND_DRBG_GENERATE 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-RAND_DRBG_generate,
-RAND_DRBG_bytes
-\&\- generate random bytes using the given drbg instance
+RAND_DRBG_generate, RAND_DRBG_bytes \&\- generate random bytes using the given drbg instance
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -156,9 +154,7 @@ number of generate requests (\fIreseed interval\fR) or the maximum timespan
 (\fIreseed time interval\fR) since its last seeding have been reached.
 If this is the case, the \s-1DRBG\s0 reseeds automatically.
 Additionally, an immediate reseeding can be requested by setting the
-\&\fBprediction_resistance\fR flag to 1.
-Requesting prediction resistance is a relative expensive operation.
-See \s-1NOTES\s0 section for more details.
+\&\fBprediction_resistance\fR flag to 1. See \s-1NOTES\s0 section for more details.
 .PP
 The caller can optionally provide additional data to be used for reseeding
 by passing a pointer \fBadin\fR to a buffer of length \fBadinlen\fR.
@@ -185,9 +181,11 @@ If necessary, they can be changed using \fIRAND_DRBG_set_reseed_interval\fR\|(3)
 and \fIRAND_DRBG_set_reseed_time_interval\fR\|(3), respectively.
 .PP
 A request for prediction resistance can only be satisfied by pulling fresh
-entropy from a live entropy source (section 5.5.2 of [\s-1NIST\s0 \s-1SP\s0 800\-90C]).
-It is up to the user to ensure that a live entropy source is configured
-and is being used.
+entropy from one of the approved entropy sources listed in section 5.5.2 of
+[\s-1NIST\s0 \s-1SP\s0 800\-90C].
+Since the default \s-1DRBG\s0 implementation does not have access to such an approved
+entropy source, a request for prediction resistance will always fail.
+In other words, prediction resistance is currently not supported yet by the \s-1DRBG\s0.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
 \&\fIRAND_bytes\fR\|(3),
@@ -197,13 +195,11 @@ and is being used.
 .SH "HISTORY"
 .IX Header "HISTORY"
 The \s-1RAND_DRBG\s0 functions were added in OpenSSL 1.1.1.
-.PP
-Prediction resistance is supported from OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2017\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

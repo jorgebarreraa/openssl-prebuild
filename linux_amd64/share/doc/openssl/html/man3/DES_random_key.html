@@ -50,9 +50,6 @@ DES_fcrypt, DES_crypt - DES encryption</p>
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <pre>
  #include &lt;openssl/des.h&gt;</pre>
-<p>Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-<strong>OPENSSL_API_COMPAT</strong> with a suitable version value, see
-<em>openssl_user_macros(7)</em>:</p>
 <pre>
  void DES_random_key(DES_cblock *ret);</pre>
 <pre>
@@ -133,9 +130,6 @@ DES_fcrypt, DES_crypt - DES encryption</p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p>All of the functions described on this page are deprecated. Applications should
-instead use <em>EVP_EncryptInit_ex(3)</em>, <em>EVP_EncryptUpdate(3)</em> and
-<em>EVP_EncryptFinal_ex(3)</em> or the equivalently named decrypt functions.</p>
 <p>This library contains a fast implementation of the DES encryption
 algorithm.</p>
 <p>There are two phases to the use of DES encryption.  The first is the
@@ -156,8 +150,11 @@ architecture dependent <em>DES_key_schedule</em> via the
 and is not a weak or semi-weak key.  If the parity is wrong, then -1
 is returned.  If the key is a weak key, then -2 is returned.  If an
 error is returned, the key schedule is not generated.</p>
-<p><code>DES_set_key()</code> works like <code>DES_set_key_checked()</code> and remains for
-backward compatibility.</p>
+<p><code>DES_set_key()</code> works like
+<code>DES_set_key_checked()</code> if the <em>DES_check_key</em> flag is non-zero,
+otherwise like <code>DES_set_key_unchecked()</code>.  These functions are available
+for compatibility; it is recommended to use a function that does not
+depend on a global variable.</p>
 <p><code>DES_set_odd_parity()</code> sets the parity of the passed <em>key</em> to odd.</p>
 <p><code>DES_is_weak_key()</code> returns 1 if the passed key is a weak key, 0 if it
 is ok.</p>
@@ -167,7 +164,7 @@ is ok.</p>
 decrypts a single 8-byte <em>DES_cblock</em> in <em>electronic code book</em>
 (ECB) mode.  It always transforms the input data, pointed to by
 <em>input</em>, into the output data, pointed to by the <em>output</em> argument.
-If the <em>encrypt</em> argument is nonzero (DES_ENCRYPT), the <em>input</em>
+If the <em>encrypt</em> argument is non-zero (DES_ENCRYPT), the <em>input</em>
 (cleartext) is encrypted in to the <em>output</em> (ciphertext) using the
 key_schedule specified by the <em>schedule</em> argument, previously set via
 <em>DES_set_key</em>. If <em>encrypt</em> is zero (DES_DECRYPT), the <em>input</em> (now
@@ -183,7 +180,7 @@ using ECB mode and <em>ks1</em> as the key.</p>
 <p>The macro DES_ecb2_encrypt() is provided to perform two-key Triple-DES
 encryption by using <em>ks1</em> for the final encryption.</p>
 <p><code>DES_ncbc_encrypt()</code> encrypts/decrypts using the <em>cipher-block-chaining</em>
-(CBC) mode of DES.  If the <em>encrypt</em> argument is nonzero, the
+(CBC) mode of DES.  If the <em>encrypt</em> argument is non-zero, the
 routine cipher-block-chain encrypts the cleartext data pointed to by
 the <em>input</em> argument into the ciphertext pointed to by the <em>output</em>
 argument, using the key schedule provided by the <em>schedule</em> argument,
@@ -313,7 +310,6 @@ to a static buffer on success; otherwise they return NULL.</p>
 </p>
 <hr />
 <h1><a name="history">HISTORY</a></h1>
-<p>All of these functions were deprecated in OpenSSL 3.0.</p>
 <p>The requirement that the <strong>salt</strong> parameter to <code>DES_crypt()</code> and <code>DES_fcrypt()</code>
 be two ASCII characters was first enforced in
 OpenSSL 1.1.0.  Previous versions tried to use the letter uppercase <strong>A</strong>
@@ -323,8 +319,8 @@ on some platforms.</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

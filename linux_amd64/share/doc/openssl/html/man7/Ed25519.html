@@ -55,7 +55,7 @@ of other signature algorithms using, for example, <code>EVP_DigestUpdate()</code
 The message to sign or verify must be passed using the one-shot
 <code>EVP_DigestSign()</code> and <code>EVP_DigestVerify()</code> functions.</p>
 <p>When calling <code>EVP_DigestSignInit()</code> or <code>EVP_DigestVerifyInit()</code>, the
-digest <em>type</em> parameter <strong>MUST</strong> be set to NULL.</p>
+digest <strong>type</strong> parameter <strong>MUST</strong> be set to <strong>NULL</strong>.</p>
 <p>Applications wishing to sign certificates (or other structures such as
 CRLs or certificate requests) using Ed25519 or Ed448 can either use X509_sign()
 or X509_sign_ctx() in the usual way.</p>
@@ -73,8 +73,7 @@ the associated public key.</p>
 <p>Ed25519 or Ed448 public keys can be set directly using
 <em>EVP_PKEY_new_raw_public_key(3)</em> or loaded from a SubjectPublicKeyInfo
 structure in a PEM file using <em>PEM_read_bio_PUBKEY(3)</em> (or similar function).</p>
-<p>Ed25519 and Ed448 can be tested with the <em>openssl-speed(1)</em> application
-since version 1.1.1.
+<p>Ed25519 and Ed448 can be tested within <em>speed(1)</em> application since version 1.1.1.
 Valid algorithm names are <strong>ed25519</strong>, <strong>ed448</strong> and <strong>eddsa</strong>. If <strong>eddsa</strong> is
 specified, then both Ed25519 and Ed448 are benchmarked.</p>
 <p>
@@ -105,8 +104,8 @@ output in PEM format:</p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

@@ -133,8 +133,7 @@ it using:</p>
 See <a href="http://www.ietf.org/rfc/rfc6962.txt" class="rfc">RFC 6962</a>, Section 3.2 for the definition of LogID.</p>
 </li>
 <li>
-<p><code>SCT_set_timestamp()</code> to set the time the SCT was issued (time in milliseconds
-since the Unix Epoch).</p>
+<p><code>SCT_set_timestamp()</code> to set the time the SCT was issued (epoch time in milliseconds).</p>
 </li>
 <li>
 <p><code>SCT_set_signature_nid()</code> to set the NID of the signature.</p>
@@ -163,7 +162,7 @@ SCT_new_from_base64():</p>
 <strong>CT_LOG_ENTRY_TYPE_PRECERT</strong> for a pre-certificate.</p>
 </li>
 <li>
-<p>The time that the SCT was issued (time in milliseconds since the Unix Epoch).</p>
+<p>The time that the SCT was issued (epoch time in milliseconds).</p>
 </li>
 <li>
 <p>The SCT extensions, base64 encoded.</p>
@@ -218,7 +217,7 @@ is copied successfully, 0 otherwise (i.e. if malloc fails).</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2016-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

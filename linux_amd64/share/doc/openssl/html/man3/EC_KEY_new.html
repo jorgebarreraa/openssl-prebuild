@@ -32,10 +32,10 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EC_KEY_get_method, EC_KEY_set_method, EC_KEY_new_ex,
+<p>EC_KEY_get_method, EC_KEY_set_method,
 EC_KEY_new, EC_KEY_get_flags, EC_KEY_set_flags, EC_KEY_clear_flags,
-EC_KEY_new_by_curve_name_ex, EC_KEY_new_by_curve_name, EC_KEY_free, EC_KEY_copy,
-EC_KEY_dup, EC_KEY_up_ref, EC_KEY_get0_engine,
+EC_KEY_new_by_curve_name, EC_KEY_free, EC_KEY_copy, EC_KEY_dup, EC_KEY_up_ref,
+EC_KEY_get0_engine,
 EC_KEY_get0_group, EC_KEY_set_group, EC_KEY_get0_private_key,
 EC_KEY_set_private_key, EC_KEY_get0_public_key, EC_KEY_set_public_key,
 EC_KEY_get_conv_form,
@@ -51,12 +51,10 @@ EC_KEY objects</p>
 <pre>
  #include &lt;openssl/ec.h&gt;</pre>
 <pre>
- EC_KEY *EC_KEY_new_ex(OPENSSL_CTX *ctx);
  EC_KEY *EC_KEY_new(void);
  int EC_KEY_get_flags(const EC_KEY *key);
  void EC_KEY_set_flags(EC_KEY *key, int flags);
  void EC_KEY_clear_flags(EC_KEY *key, int flags);
- EC_KEY *EC_KEY_new_by_curve_name_ex(OPENSSL_CTX *ctx, int nid);
  EC_KEY *EC_KEY_new_by_curve_name(int nid);
  void EC_KEY_free(EC_KEY *key);
  EC_KEY *EC_KEY_copy(EC_KEY *dst, const EC_KEY *src);
@@ -92,28 +90,14 @@ EC_KEY objects</p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>An EC_KEY represents a public key and, optionally, the associated private
-key.
-A new EC_KEY with no associated curve can be constructed by calling
-<code>EC_KEY_new_ex()</code> and specifying the associated library context in <strong>ctx</strong>
-(see <em>OPENSSL_CTX(3)</em>).
-The <strong>ctx</strong> parameter may be NULL in which case the default library context is
-used.
-The reference count for the newly created EC_KEY is initially
-set to 1.
-A curve can be associated with the EC_KEY by calling
+key. A new EC_KEY with no associated curve can be constructed by calling
+<code>EC_KEY_new()</code>. The reference count for the newly created EC_KEY is initially
+set to 1. A curve can be associated with the EC_KEY by calling
 <code>EC_KEY_set_group()</code>.</p>
-<p><code>EC_KEY_new()</code> is the same as <code>EC_KEY_new_ex()</code> except that the default library
-context is always used.</p>
 <p>Alternatively a new EC_KEY can be constructed by calling
-<code>EC_KEY_new_by_curve_name_ex()</code> and supplying the nid of the associated curve and
-the library context to be used <strong>ctx</strong> (see <em>OPENSSL_CTX(3)</em>).
-The <strong>ctx</strong> parameter may be NULL in which case the default library context is
-used.
-See <em>EC_GROUP_new(3)</em> for a description of curve names.
-This function simply wraps calls to <code>EC_KEY_new_ex()</code> and
-<code>EC_GROUP_new_by_curve_name_ex()</code>.</p>
-<p><code>EC_KEY_new_by_curve_name()</code> is the same as <code>EC_KEY_new_by_curve_name_ex()</code> except
-that the default library context is always used.</p>
+<code>EC_KEY_new_by_curve_name()</code> and supplying the nid of the associated curve. See
+<em>EC_GROUP_new(3)</em> for a description of curve names. This function simply
+wraps calls to <code>EC_KEY_new()</code> and <code>EC_GROUP_new_by_curve_name()</code>.</p>
 <p>Calling <code>EC_KEY_free()</code> decrements the reference count for the EC_KEY object,
 and if it has dropped to zero then frees the memory associated with it.  If
 <strong>key</strong> is NULL nothing is done.</p>
@@ -175,8 +159,8 @@ the <strong>pbuf</strong> parameter <strong>MUST NOT</strong> be <strong>NULL</s
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p><code>EC_KEY_new_ex()</code>, <code>EC_KEY_new()</code>, <code>EC_KEY_new_by_curve_name()</code> and <code>EC_KEY_dup()</code>
-return a pointer to the newly created EC_KEY object, or NULL on error.</p>
+<p><code>EC_KEY_new()</code>, <code>EC_KEY_new_by_curve_name()</code> and <code>EC_KEY_dup()</code> return a pointer to
+the newly created EC_KEY object, or NULL on error.</p>
 <p><code>EC_KEY_get_flags()</code> returns the flags associated with the EC_KEY object as an
 integer.</p>
 <p><code>EC_KEY_copy()</code> returns a pointer to the destination key, or NULL on error.</p>
@@ -198,14 +182,13 @@ of the buffer or 0 on error.</p>
 <em>EC_GROUP_copy(3)</em>, <em>EC_POINT_new(3)</em>,
 <em>EC_POINT_add(3)</em>,
 <em>EC_GFp_simple_method(3)</em>,
-<em>d2i_ECPKParameters(3)</em>,
-<em>OPENSSL_CTX(3)</em></p>
+<em>d2i_ECPKParameters(3)</em></p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2013-2017 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

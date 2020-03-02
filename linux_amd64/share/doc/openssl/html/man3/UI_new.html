@@ -153,7 +153,7 @@ descriptive text (given through the <em>prompt</em> argument) and one describing
 the possible answers (given through the <em>action_desc</em> argument).</p>
 <p><code>UI_add_info_string()</code> and <code>UI_add_error_string()</code> add strings that are shown at
 the same time as the prompt for extra information or to show an error string.
-The difference between the two is only conceptual.  With the built-in method,
+The difference between the two is only conceptual.  With the builtin method,
 there's no technical difference between them.  Other methods may make a
 difference between them, however.</p>
 <p>The flags currently supported are <strong>UI_INPUT_FLAG_ECHO</strong>, which is relevant for
@@ -170,12 +170,12 @@ of all strings.</p>
 a prompt from two pieces of information: an description and a name.
 The default constructor (if there is none provided by the method used)
 creates a string &quot;Enter <em>description</em> for <em>name</em>:&quot;.  With the
-description &quot;pass phrase&quot; and the filename &quot;foo.key&quot;, that becomes
+description &quot;pass phrase&quot; and the file name &quot;foo.key&quot;, that becomes
 &quot;Enter pass phrase for foo.key:&quot;.  Other methods may create whatever
 string and may include encodings that will be processed by the other
 method functions.</p>
 <p><code>UI_add_user_data()</code> adds a user data pointer for the method to use at any
-time.  The built-in UI method doesn't care about this info.  Note that several
+time.  The builtin UI method doesn't care about this info.  Note that several
 calls to this function doesn't add data, it replaces the previous blob
 with the one given as argument.</p>
 <p><code>UI_dup_user_data()</code> duplicates the user data and works as an alternative
@@ -213,7 +213,7 @@ are assumed to be encoded according to the current locale or (for
 Windows) code page.
 For applications having different demands, these strings need to be
 converted appropriately by the caller.
-For Windows, if the <strong>OPENSSL_WIN32_UTF8</strong> environment variable is set,
+For Windows, if the OPENSSL_WIN32_UTF8 environment variable is set,
 the built-in method <code>UI_OpenSSL()</code> will produce UTF-8 encoded strings
 instead.</p>
 <p>
@@ -247,7 +247,7 @@ respectively.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

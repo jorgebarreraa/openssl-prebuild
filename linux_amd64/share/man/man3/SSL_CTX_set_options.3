@@ -124,15 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "SSL_CTX_SET_OPTIONS 3"
-.TH SSL_CTX_SET_OPTIONS 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SSL_CTX_SET_OPTIONS 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-SSL_CTX_set_options, SSL_set_options, SSL_CTX_clear_options,
-SSL_clear_options, SSL_CTX_get_options, SSL_get_options,
-SSL_get_secure_renegotiation_support \- manipulate SSL options
+SSL_CTX_set_options, SSL_set_options, SSL_CTX_clear_options, SSL_clear_options, SSL_CTX_get_options, SSL_get_options, SSL_get_secure_renegotiation_support \- manipulate SSL options
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -151,16 +149,16 @@ SSL_get_secure_renegotiation_support \- manipulate SSL options
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-\&\fISSL_CTX_set_options()\fR adds the options set via bit-mask in \fBoptions\fR to \fBctx\fR.
+\&\fISSL_CTX_set_options()\fR adds the options set via bitmask in \fBoptions\fR to \fBctx\fR.
 Options already set before are not cleared!
 .PP
-\&\fISSL_set_options()\fR adds the options set via bit-mask in \fBoptions\fR to \fBssl\fR.
+\&\fISSL_set_options()\fR adds the options set via bitmask in \fBoptions\fR to \fBssl\fR.
 Options already set before are not cleared!
 .PP
-\&\fISSL_CTX_clear_options()\fR clears the options set via bit-mask in \fBoptions\fR
+\&\fISSL_CTX_clear_options()\fR clears the options set via bitmask in \fBoptions\fR
 to \fBctx\fR.
 .PP
-\&\fISSL_clear_options()\fR clears the options set via bit-mask in \fBoptions\fR to \fBssl\fR.
+\&\fISSL_clear_options()\fR clears the options set via bitmask in \fBoptions\fR to \fBssl\fR.
 .PP
 \&\fISSL_CTX_get_options()\fR returns the options set for \fBctx\fR.
 .PP
@@ -172,7 +170,7 @@ Note, this is implemented via a macro.
 .SH "NOTES"
 .IX Header "NOTES"
 The behaviour of the \s-1SSL\s0 library can be changed by setting several options.
-The options are coded as bit-masks and can be combined by a bitwise \fBor\fR
+The options are coded as bitmasks and can be combined by a bitwise \fBor\fR
 operation (|).
 .PP
 \&\fISSL_CTX_set_options()\fR and \fISSL_set_options()\fR affect the (external)
@@ -302,13 +300,6 @@ Normally clients and servers will transparently attempt to negotiate the
 .Sp
 If this option is set, Encrypt-then-MAC is disabled. Clients will not
 propose, and servers will not accept the extension.
-.IP "\s-1SSL_OP_NO_EXTENDED_MASTER_SECRET\s0" 4
-.IX Item "SSL_OP_NO_EXTENDED_MASTER_SECRET"
-Normally clients and servers will transparently attempt to negotiate the
-\&\s-1RFC7627\s0 Extended Master Secret option on \s-1TLS\s0 and \s-1DTLS\s0 connection.
-.Sp
-If this option is set, Extended Master Secret is disabled. Clients will
-not propose, and servers will not accept the extension.
 .IP "\s-1SSL_OP_NO_RENEGOTIATION\s0" 4
 .IX Item "SSL_OP_NO_RENEGOTIATION"
 Disable all renegotiation in TLSv1.2 and earlier. Do not send HelloRequest
@@ -404,8 +395,8 @@ unaware of the unpatched nature of the client.
 .PP
 If the option \fB\s-1SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION\s0\fR is set then
 renegotiation \fBalways\fR succeeds.
-.SS "Patched OpenSSL client and unpatched server"
-.IX Subsection "Patched OpenSSL client and unpatched server"
+.SS "Patched OpenSSL client and unpatched server."
+.IX Subsection "Patched OpenSSL client and unpatched server."
 If the option \fB\s-1SSL_OP_LEGACY_SERVER_CONNECT\s0\fR or
 \&\fB\s-1SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION\s0\fR is set then initial connections
 and renegotiation between patched OpenSSL clients and unpatched servers
@@ -438,13 +429,13 @@ renegotiation between OpenSSL clients and unpatched servers \fBonly\fR, while
 and renegotiation between OpenSSL and unpatched clients or servers.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fISSL_CTX_set_options()\fR and \fISSL_set_options()\fR return the new options bit-mask
+\&\fISSL_CTX_set_options()\fR and \fISSL_set_options()\fR return the new options bitmask
 after adding \fBoptions\fR.
 .PP
-\&\fISSL_CTX_clear_options()\fR and \fISSL_clear_options()\fR return the new options bit-mask
+\&\fISSL_CTX_clear_options()\fR and \fISSL_clear_options()\fR return the new options bitmask
 after clearing \fBoptions\fR.
 .PP
-\&\fISSL_CTX_get_options()\fR and \fISSL_get_options()\fR return the current bit-mask.
+\&\fISSL_CTX_get_options()\fR and \fISSL_get_options()\fR return the current bitmask.
 .PP
 \&\fISSL_get_secure_renegotiation_support()\fR returns 1 is the peer supports
 secure renegotiation and 0 if it does not.
@@ -453,7 +444,7 @@ secure renegotiation and 0 if it does not.
 \&\fIssl\fR\|(7), \fISSL_new\fR\|(3), \fISSL_clear\fR\|(3),
 \&\fISSL_CTX_set_tmp_dh_callback\fR\|(3),
 \&\fISSL_CTX_set_min_proto_version\fR\|(3),
-\&\fIopenssl\-dhparam\fR\|(1)
+\&\fIdhparam\fR\|(1)
 .SH "HISTORY"
 .IX Header "HISTORY"
 The attempt to always try to use secure renegotiation was added in
@@ -461,13 +452,11 @@ OpenSSL 0.9.8m.
 .PP
 The \fB\s-1SSL_OP_PRIORITIZE_CHACHA\s0\fR and \fB\s-1SSL_OP_NO_RENEGOTIATION\s0\fR options
 were added in OpenSSL 1.1.1.
-.PP
-The \fB\s-1SSL_OP_NO_EXTENDED_MASTER_SECRET\s0\fR option was added in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2001\-2019 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2001\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

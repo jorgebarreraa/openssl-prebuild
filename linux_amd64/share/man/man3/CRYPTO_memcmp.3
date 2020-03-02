@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "CRYPTO_MEMCMP 3"
-.TH CRYPTO_MEMCMP 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH CRYPTO_MEMCMP 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -146,12 +146,12 @@ It takes an amount of time dependent on \fBlen\fR, but independent of the
 contents of the memory regions pointed to by \fBa\fR and \fBb\fR.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
-\&\fICRYPTO_memcmp()\fR returns 0 if the memory regions are equal and nonzero
+\&\fICRYPTO_memcmp()\fR returns 0 if the memory regions are equal and non-zero
 otherwise.
 .SH "NOTES"
 .IX Header "NOTES"
 Unlike \fImemcmp\fR\|(2), this function cannot be used to order the two memory regions
-as the return value when they differ is undefined, other than being nonzero.
+as the return value when they differ is undefined, other than being non-zero.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2019 The OpenSSL Project Authors. All Rights Reserved.

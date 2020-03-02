@@ -124,19 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "SSL_CTX_SET_PSK_CLIENT_CALLBACK 3"
-.TH SSL_CTX_SET_PSK_CLIENT_CALLBACK 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SSL_CTX_SET_PSK_CLIENT_CALLBACK 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-SSL_psk_client_cb_func,
-SSL_psk_use_session_cb_func,
-SSL_CTX_set_psk_client_callback,
-SSL_set_psk_client_callback,
-SSL_CTX_set_psk_use_session_callback,
-SSL_set_psk_use_session_callback
-\&\- set PSK client callback
+SSL_psk_client_cb_func, SSL_psk_use_session_cb_func, SSL_CTX_set_psk_client_callback, SSL_set_psk_client_callback, SSL_CTX_set_psk_use_session_callback, SSL_set_psk_use_session_callback \&\- set PSK client callback
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -273,7 +267,6 @@ The SSL_psk_use_session_cb_func callback should return 1 on success or 0 on
 failure. In the event of failure the connection setup fails.
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIssl\fR\|(7),
 \&\fISSL_CTX_set_psk_find_session_callback\fR\|(3),
 \&\fISSL_set_psk_find_session_callback\fR\|(3)
 .SH "HISTORY"
@@ -284,7 +277,7 @@ were added in OpenSSL 1.1.1.
 .IX Header "COPYRIGHT"
 Copyright 2006\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

@@ -19,7 +19,6 @@
 	<li><a href="#name">NAME</a></li>
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
-	<li><a href="#parameters">PARAMETERS</a></li>
 	<li><a href="#controls">CONTROLS</a></li>
 	<li><a href="#flags">FLAGS</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
@@ -38,26 +37,17 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>EVP_MD_fetch, EVP_MD_up_ref, EVP_MD_free,
-EVP_MD_get_params, EVP_MD_gettable_params,
-EVP_MD_CTX_new, EVP_MD_CTX_reset, EVP_MD_CTX_free, EVP_MD_CTX_copy,
-EVP_MD_CTX_copy_ex, EVP_MD_CTX_ctrl,
-EVP_MD_CTX_set_params, EVP_MD_CTX_get_params,
-EVP_MD_settable_ctx_params, EVP_MD_gettable_ctx_params,
-EVP_MD_CTX_settable_params, EVP_MD_CTX_gettable_params,
-EVP_MD_CTX_set_flags, EVP_MD_CTX_clear_flags, EVP_MD_CTX_test_flags,
+<p>EVP_MD_CTX_new, EVP_MD_CTX_reset, EVP_MD_CTX_free, EVP_MD_CTX_copy,
+EVP_MD_CTX_copy_ex, EVP_MD_CTX_ctrl, EVP_MD_CTX_set_flags,
+EVP_MD_CTX_clear_flags, EVP_MD_CTX_test_flags,
 EVP_Digest, EVP_DigestInit_ex, EVP_DigestInit, EVP_DigestUpdate,
 EVP_DigestFinal_ex, EVP_DigestFinalXOF, EVP_DigestFinal,
-EVP_MD_is_a, EVP_MD_name, EVP_MD_number, EVP_MD_names_do_all, EVP_MD_provider,
 EVP_MD_type, EVP_MD_pkey_type, EVP_MD_size, EVP_MD_block_size, EVP_MD_flags,
-EVP_MD_CTX_name,
 EVP_MD_CTX_md, EVP_MD_CTX_type, EVP_MD_CTX_size, EVP_MD_CTX_block_size,
 EVP_MD_CTX_md_data, EVP_MD_CTX_update_fn, EVP_MD_CTX_set_update_fn,
 EVP_md_null,
 EVP_get_digestbyname, EVP_get_digestbynid, EVP_get_digestbyobj,
-EVP_MD_CTX_pkey_ctx, EVP_MD_CTX_set_pkey_ctx,
-EVP_MD_do_all_provided
-- EVP digest routines</p>
+EVP_MD_CTX_pkey_ctx, EVP_MD_CTX_set_pkey_ctx - EVP digest routines</p>
 <p>
 </p>
 <hr />
@@ -65,22 +55,10 @@ EVP_MD_do_all_provided
 <pre>
  #include &lt;openssl/evp.h&gt;</pre>
 <pre>
- EVP_MD *EVP_MD_fetch(OPENSSL_CTX *ctx, const char *algorithm,
-                      const char *properties);
- int EVP_MD_up_ref(EVP_MD *md);
- void EVP_MD_free(EVP_MD *md);
- int EVP_MD_get_params(const EVP_MD *digest, OSSL_PARAM params[]);
- const OSSL_PARAM *EVP_MD_gettable_params(const EVP_MD *digest);
  EVP_MD_CTX *EVP_MD_CTX_new(void);
  int EVP_MD_CTX_reset(EVP_MD_CTX *ctx);
  void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
  void EVP_MD_CTX_ctrl(EVP_MD_CTX *ctx, int cmd, int p1, void* p2);
- int EVP_MD_CTX_get_params(EVP_MD_CTX *ctx, OSSL_PARAM params[]);
- int EVP_MD_CTX_set_params(EVP_MD_CTX *ctx, const OSSL_PARAM params[]);
- const OSSL_PARAM *EVP_MD_settable_ctx_params(const EVP_MD *md);
- const OSSL_PARAM *EVP_MD_gettable_ctx_params(const EVP_MD *md);
- const OSSL_PARAM *EVP_MD_CTX_settable_params(EVP_MD_CTX *ctx);
- const OSSL_PARAM *EVP_MD_CTX_gettable_params(EVP_MD_CTX *ctx);
  void EVP_MD_CTX_set_flags(EVP_MD_CTX *ctx, int flags);
  void EVP_MD_CTX_clear_flags(EVP_MD_CTX *ctx, int flags);
  int EVP_MD_CTX_test_flags(const EVP_MD_CTX *ctx, int flags);</pre>
@@ -99,13 +77,6 @@ EVP_MD_do_all_provided
 <pre>
  int EVP_MD_CTX_copy(EVP_MD_CTX *out, EVP_MD_CTX *in);</pre>
 <pre>
- const char *EVP_MD_name(const EVP_MD *md);
- int EVP_MD_number(const EVP_MD *md);
- int EVP_MD_is_a(const EVP_MD *md, const char *name);
- void EVP_MD_names_do_all(const EVP_MD *md,
-                          void (*fn)(const char *name, void *data),
-                          void *data);
- const OSSL_PROVIDER *EVP_MD_provider(const EVP_MD *md);
  int EVP_MD_type(const EVP_MD *md);
  int EVP_MD_pkey_type(const EVP_MD *md);
  int EVP_MD_size(const EVP_MD *md);
@@ -113,7 +84,6 @@ EVP_MD_do_all_provided
  unsigned long EVP_MD_flags(const EVP_MD *md);</pre>
 <pre>
  const EVP_MD *EVP_MD_CTX_md(const EVP_MD_CTX *ctx);
- const char *EVP_MD_CTX_name(const EVP_MD_CTX *ctx);
  int EVP_MD_CTX_size(const EVP_MD_CTX *ctx);
  int EVP_MD_CTX_block_size(const EVP_MD_CTX *ctx);
  int EVP_MD_CTX_type(const EVP_MD_CTX *ctx);
@@ -132,38 +102,13 @@ EVP_MD_do_all_provided
 <pre>
  EVP_PKEY_CTX *EVP_MD_CTX_pkey_ctx(const EVP_MD_CTX *ctx);
  void EVP_MD_CTX_set_pkey_ctx(EVP_MD_CTX *ctx, EVP_PKEY_CTX *pctx);</pre>
-<pre>
- void EVP_MD_do_all_provided(OPENSSL_CTX *libctx,
-                             void (*fn)(EVP_MD *mac, void *arg),
-                             void *arg);</pre>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p>The EVP digest routines are a high level interface to message digests,
-and should be used instead of the digest-specific functions.</p>
-<p>The <strong>EVP_MD</strong> type is a structure for digest method implementation.</p>
+and should be used instead of the cipher-specific functions.</p>
 <dl>
-<dt><strong><a name="evp_md_fetch" class="item"><code>EVP_MD_fetch()</code></a></strong></dt>
-
-<dd>
-<p>Fetches the digest implementation for the given <strong>algorithm</strong> from any
-provider offering it, within the criteria given by the <strong>properties</strong>.
-See <em>provider(7)/Fetching algorithms</em> for further information.</p>
-<p>The returned value must eventually be freed with <a href="#evp_md_free"><code>EVP_MD_free()</code></a>.</p>
-<p>Fetched <strong>EVP_MD</strong> structures are reference counted.</p>
-</dd>
-<dt><strong><a name="evp_md_up_ref" class="item"><code>EVP_MD_up_ref()</code></a></strong></dt>
-
-<dd>
-<p>Increments the reference count for an <strong>EVP_MD</strong> structure.</p>
-</dd>
-<dt><strong><a name="evp_md_free" class="item"><code>EVP_MD_free()</code></a></strong></dt>
-
-<dd>
-<p>Decrements the reference count for the fetched <strong>EVP_MD</strong> structure.
-If the reference count drops to 0 then the structure is freed.</p>
-</dd>
 <dt><strong><a name="evp_md_ctx_new" class="item"><code>EVP_MD_CTX_new()</code></a></strong></dt>
 
 <dd>
@@ -183,46 +128,11 @@ existing context.</p>
 <dt><strong><a name="evp_md_ctx_ctrl" class="item"><code>EVP_MD_CTX_ctrl()</code></a></strong></dt>
 
 <dd>
-<p>This is a legacy method. <a href="#evp_md_ctx_set_params"><code>EVP_MD_CTX_set_params()</code></a> and <a href="#evp_md_ctx_get_params"><code>EVP_MD_CTX_get_params()</code></a>
-is the mechanism that should be used to set and get parameters that are used by
-providers.
-Performs digest-specific control actions on context <strong>ctx</strong>. The control command
+<p>Performs digest-specific control actions on context <strong>ctx</strong>. The control command
 is indicated in <strong>cmd</strong> and any additional arguments in <strong>p1</strong> and <strong>p2</strong>.
 <a href="#evp_md_ctx_ctrl"><code>EVP_MD_CTX_ctrl()</code></a> must be called after <a href="#evp_digestinit_ex"><code>EVP_DigestInit_ex()</code></a>. Other restrictions
 may apply depending on the control type and digest implementation.
 See <a href="#controls">CONTROLS</a> below for more information.</p>
-</dd>
-<dt><strong><a name="evp_md_get_params" class="item"><code>EVP_MD_get_params()</code></a></strong></dt>
-
-<dd>
-<p>Retrieves the requested list of <strong>params</strong> from a MD <strong>md</strong>.
-See <a href="#parameters">PARAMETERS</a> below for more information.</p>
-</dd>
-<dt><strong><a name="evp_md_ctx_get_params" class="item"><code>EVP_MD_CTX_get_params()</code></a></strong></dt>
-
-<dd>
-<p>Retrieves the requested list of <strong>params</strong> from a MD context <strong>ctx</strong>.
-See <a href="#parameters">PARAMETERS</a> below for more information.</p>
-</dd>
-<dt><strong><a name="evp_md_ctx_set_params" class="item"><code>EVP_MD_CTX_set_params()</code></a></strong></dt>
-
-<dd>
-<p>Sets the list of <strong>params</strong> into a MD context <strong>ctx</strong>.
-See <a href="#parameters">PARAMETERS</a> below for more information.</p>
-</dd>
-<dt><strong><a name="evp_md_gettable_params" class="item"><code>EVP_MD_gettable_params()</code>, <code>EVP_MD_gettable_ctx_params()</code>,
-<code>EVP_MD_settable_ctx_params()</code>, <code>EVP_MD_CTX_gettable_params()</code>,
-<a href="#evp_md_ctx_settable_params"><code>EVP_MD_CTX_settable_params()</code></a></a></strong></dt>
-
-<dd>
-<p>Get a <strong>OSSL_PARAM</strong> array that describes the retrievable and settable
-parameters. <a href="#evp_md_gettable_params"><code>EVP_MD_gettable_params()</code></a> returns parameters that can be used with
-<a href="#evp_md_get_params"><code>EVP_MD_get_params()</code></a>. <code>EVP_MD_gettable_ctx_params()</code> and
-<code>EVP_MD_CTX_gettable_params()</code> return parameters that can be used with
-<a href="#evp_md_ctx_get_params"><code>EVP_MD_CTX_get_params()</code></a>. <code>EVP_MD_settable_ctx_params()</code> and
-<a href="#evp_md_ctx_settable_params"><code>EVP_MD_CTX_settable_params()</code></a> return parameters that can be used with
-<a href="#evp_md_ctx_set_params"><code>EVP_MD_CTX_set_params()</code></a>.
-See <em>OSSL_PARAM(3)</em> for the use of <strong>OSSL_PARAM</strong> as parameter descriptor.</p>
 </dd>
 <dt><strong><a name="evp_md_ctx_set_flags" class="item"><code>EVP_MD_CTX_set_flags()</code>, <code>EVP_MD_CTX_clear_flags()</code>, <code>EVP_MD_CTX_test_flags()</code></a></strong></dt>
 
@@ -241,11 +151,9 @@ If <strong>impl</strong> is NULL the default implementation of digest <strong>ty
 <dt><strong><a name="evp_digestinit_ex" class="item"><code>EVP_DigestInit_ex()</code></a></strong></dt>
 
 <dd>
-<p>Sets up digest context <strong>ctx</strong> to use a digest <strong>type</strong>.
-<strong>type</strong> is typically supplied by a function such as EVP_sha1(), or a
-value explicitly fetched with <a href="#evp_md_fetch"><code>EVP_MD_fetch()</code></a>.</p>
-<p>If <strong>impl</strong> is non-NULL, its implementation of the digest <strong>type</strong> is used if
-there is one, and if not, the default implementation is used.</p>
+<p>Sets up digest context <strong>ctx</strong> to use a digest <strong>type</strong> from ENGINE <strong>impl</strong>.
+<strong>type</strong> will typically be supplied by a function such as EVP_sha1().  If
+<strong>impl</strong> is NULL then the default implementation of digest <strong>type</strong> is used.</p>
 </dd>
 <dt><strong><a name="evp_digestupdate" class="item"><code>EVP_DigestUpdate()</code></a></strong></dt>
 
@@ -297,42 +205,6 @@ automatically cleaned up.</p>
 <p>Similar to <a href="#evp_md_ctx_copy_ex"><code>EVP_MD_CTX_copy_ex()</code></a> except the destination <strong>out</strong> does not have to
 be initialized.</p>
 </dd>
-<dt><strong><a name="evp_md_is_a" class="item"><code>EVP_MD_is_a()</code></a></strong></dt>
-
-<dd>
-<p>Returns 1 if <em>md</em> is an implementation of an algorithm that's
-identifiable with <em>name</em>, otherwise 0.</p>
-<p>If <em>md</em> is a legacy digest (it's the return value from the likes of
-EVP_sha256() rather than the result of an EVP_MD_fetch()), only cipher
-names registered with the default library context (see
-<em>OPENSSL_CTX(3)</em>) will be considered.</p>
-</dd>
-<dt><strong><a name="evp_md_number" class="item"><code>EVP_MD_number()</code></a></strong></dt>
-
-<dd>
-<p>Returns the internal dynamic number assigned to the <em>md</em>.  This is
-only useful with fetched <strong>EVP_MD</strong>s.</p>
-</dd>
-<dt><strong><a name="evp_md_name" class="item"><code>EVP_MD_name()</code>,
-<code>EVP_MD_CTX_name()</code></a></strong></dt>
-
-<dd>
-<p>Return the name of the given message digest.  For fetched message
-digests with multiple names, only one of them is returned; it's
-recommended to use <a href="#evp_md_names_do_all"><code>EVP_MD_names_do_all()</code></a> instead.</p>
-</dd>
-<dt><strong><a name="evp_md_names_do_all" class="item"><code>EVP_MD_names_do_all()</code></a></strong></dt>
-
-<dd>
-<p>Traverses all names for the <em>md</em>, and calls <em>fn</em> with each name and
-<em>data</em>.  This is only useful with fetched <strong>EVP_MD</strong>s.</p>
-</dd>
-<dt><strong><a name="evp_md_provider" class="item"><code>EVP_MD_provider()</code></a></strong></dt>
-
-<dd>
-<p>Returns an <strong>OSSL_PROVIDER</strong> pointer to the provider that implements the given
-<strong>EVP_MD</strong>.</p>
-</dd>
 <dt><strong><a name="evp_md_size" class="item"><code>EVP_MD_size()</code>,
 <code>EVP_MD_CTX_size()</code></a></strong></dt>
 
@@ -365,12 +237,7 @@ The space is allocated by OpenSSL and has the size originally set with
 <dt><strong><a name="evp_md_ctx_md" class="item"><code>EVP_MD_CTX_md()</code></a></strong></dt>
 
 <dd>
-<p>Returns the <strong>EVP_MD</strong> structure corresponding to the passed <strong>EVP_MD_CTX</strong>. This
-will be the same <strong>EVP_MD</strong> object originally passed to <a href="#evp_digestinit_ex"><code>EVP_DigestInit_ex()</code></a> (or
-other similar function) when the EVP_MD_CTX was first initialised. Note that
-where explicit fetch is in use (see <a href="#evp_md_fetch">EVP_MD_fetch(3)</a>) the value returned from
-this function will not have its reference count incremented and therefore it
-should not be used after the EVP_MD_CTX is freed.</p>
+<p>Returns the <strong>EVP_MD</strong> structure corresponding to the passed <strong>EVP_MD_CTX</strong>.</p>
 </dd>
 <dt><strong><a name="evp_md_ctx_set_update_fn" class="item"><code>EVP_MD_CTX_set_update_fn()</code></a></strong></dt>
 
@@ -428,45 +295,6 @@ by the caller. A NULL <strong>pctx</strong> pointer is also allowed to clear the
 assigned to <strong>ctx</strong>. In such case, freeing the cleared <strong>EVP_PKEY_CTX</strong> or not
 depends on how the <strong>EVP_PKEY_CTX</strong> is created.</p>
 </dd>
-<dt><strong><a name="evp_md_do_all_provided" class="item"><code>EVP_MD_do_all_provided()</code></a></strong></dt>
-
-<dd>
-<p>Traverses all messages digests implemented by all activated providers
-in the given library context <em>libctx</em>, and for each of the implementations,
-calls the given function <em>fn</em> with the implementation method and the given
-<em>arg</em> as argument.</p>
-</dd>
-</dl>
-<p>
-</p>
-<hr />
-<h1><a name="parameters">PARAMETERS</a></h1>
-<p>See <em>OSSL_PARAM(3)</em> for information about passing parameters.</p>
-<p><a href="#evp_md_ctx_set_params"><code>EVP_MD_CTX_set_params()</code></a> can be used with the following OSSL_PARAM keys:</p>
-<dl>
-<dt><strong><a name="xoflen_ossl_param_digest_key_xoflen_unsigned_integer" class="item">&quot;xoflen&quot; (<strong>OSSL_PARAM_DIGEST_KEY_XOFLEN</strong>) &lt;unsigned integer&gt;</a></strong></dt>
-
-<dd>
-<p>Sets the digest length for extendable output functions.
-It is used by the SHAKE algorithm and should not exceed what can be given
-using a <strong>size_t</strong>.</p>
-</dd>
-<dt><strong><a name="pad_type_ossl_param_digest_key_pad_type_integer" class="item">&quot;pad_type&quot; (<strong>OSSL_PARAM_DIGEST_KEY_PAD_TYPE</strong>) &lt;integer&gt;</a></strong></dt>
-
-<dd>
-<p>Sets the pad type.
-It is used by the MDC2 algorithm.</p>
-</dd>
-</dl>
-<p><a href="#evp_md_ctx_get_params"><code>EVP_MD_CTX_get_params()</code></a> can be used with the following OSSL_PARAM keys:</p>
-<dl>
-<dt><strong><a name="micalg_ossl_param_digest_key_micalg_utf8_string" class="item">&quot;micalg&quot; (<strong>OSSL_PARAM_DIGEST_KEY_MICALG</strong>) &lt;UTF8 string&gt;.</a></strong></dt>
-
-<dd>
-<p>Gets the digest Message Integrity Check algorithm string. This is used when
-creating S/MIME multipart/signed messages, as specified in <a href="http://www.ietf.org/rfc/rfc3851.txt" class="rfc">RFC 3851</a>.
-It may be used by external engines or providers.</p>
-</dd>
 </dl>
 <p>
 </p>
@@ -522,16 +350,6 @@ disabled with this flag.</p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
 <dl>
-<dt><strong><code>EVP_MD_fetch()</code></strong></dt>
-
-<dd>
-<p>Returns a pointer to a <strong>EVP_MD</strong> for success or NULL for failure.</p>
-</dd>
-<dt><strong><code>EVP_MD_up_ref()</code></strong></dt>
-
-<dd>
-<p>Returns 1 for success or 0 for failure.</p>
-</dd>
 <dt><strong><code>EVP_DigestInit_ex()</code>,
 <a href="#evp_digestupdate"><code>EVP_DigestUpdate()</code></a>,
 <a href="#evp_digestfinal_ex"><code>EVP_DigestFinal_ex()</code></a></strong></dt>
@@ -544,19 +362,6 @@ success and 0 for failure.</p>
 
 <dd>
 <p>Returns 1 if successful or 0 for failure.</p>
-</dd>
-<dt><strong><code>EVP_MD_CTX_set_params()</code>,
-<a href="#evp_md_ctx_get_params"><code>EVP_MD_CTX_get_params()</code></a></strong></dt>
-
-<dd>
-<p>Returns 1 if successful or 0 for failure.</p>
-</dd>
-<dt><strong><a name="evp_md_ctx_settable_params" class="item"><code>EVP_MD_CTX_settable_params()</code>,
-<code>EVP_MD_CTX_gettable_params()</code></a></strong></dt>
-
-<dd>
-<p>Return an array of constant <strong>OSSL_PARAM</strong>s, or NULL if there is none
-to get.</p>
 </dd>
 <dt><strong><code>EVP_MD_CTX_copy_ex()</code></strong></dt>
 
@@ -616,9 +421,9 @@ instead of initializing and cleaning it up on each call and allow non default
 implementations of digests to be specified.</p>
 <p>If digest contexts are not cleaned up after use,
 memory leaks will occur.</p>
-<p><code>EVP_MD_CTX_name()</code>, <code>EVP_MD_CTX_size()</code>, <code>EVP_MD_CTX_block_size()</code>,
-<code>EVP_MD_CTX_type()</code>, <code>EVP_get_digestbynid()</code> and <code>EVP_get_digestbyobj()</code> are defined
-as macros.</p>
+<p><code>EVP_MD_CTX_size()</code>, <code>EVP_MD_CTX_block_size()</code>, <code>EVP_MD_CTX_type()</code>,
+<code>EVP_get_digestbynid()</code> and <code>EVP_get_digestbyobj()</code> are defined as
+macros.</p>
 <p><a href="#evp_md_ctx_ctrl"><code>EVP_MD_CTX_ctrl()</code></a> sends commands to message digests for additional configuration
 or control.</p>
 <p>
@@ -671,10 +476,8 @@ digest name passed on the command line.</p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
 <p><em>EVP_MD_meth_new(3)</em>,
-<em>openssl-dgst(1)</em>,
-<em>evp(7)</em>,
-<em>OSSL_PROVIDER(3)</em>,
-<em>OSSL_PARAM(3)</em></p>
+<em>dgst(1)</em>,
+<em>evp(7)</em></p>
 <p>The full list of digest algorithms are provided below.</p>
 <p><em>EVP_blake2b512(3)</em>,
 <em>EVP_md2(3)</em>,
@@ -686,8 +489,7 @@ digest name passed on the command line.</p>
 <em>EVP_sha224(3)</em>,
 <em>EVP_sha3_224(3)</em>,
 <em>EVP_sm3(3)</em>,
-<em>EVP_whirlpool(3)</em>
-<em>provider(7)/Fetching algorithms</em></p>
+<em>EVP_whirlpool(3)</em></p>
 <p>
 </p>
 <hr />
@@ -698,14 +500,12 @@ digest name passed on the command line.</p>
 later, so now EVP_sha1() can be used with RSA and DSA.</p>
 <p>The EVP_dss1() function was removed in OpenSSL 1.1.0.</p>
 <p>The <a href="#evp_md_ctx_set_pkey_ctx"><code>EVP_MD_CTX_set_pkey_ctx()</code></a> function was added in 1.1.1.</p>
-<p>The <a href="#evp_md_fetch"><code>EVP_MD_fetch()</code></a>, <a href="#evp_md_free"><code>EVP_MD_free()</code></a>, <a href="#evp_md_up_ref"><code>EVP_MD_up_ref()</code></a>, <a href="#evp_md_ctx_set_params"><code>EVP_MD_CTX_set_params()</code></a>
-and <a href="#evp_md_ctx_get_params"><code>EVP_MD_CTX_get_params()</code></a> functions were added in 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

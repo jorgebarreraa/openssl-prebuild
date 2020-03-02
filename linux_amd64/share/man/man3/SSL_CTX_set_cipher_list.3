@@ -124,19 +124,13 @@
 .\" ========================================================================
 .\"
 .IX Title "SSL_CTX_SET_CIPHER_LIST 3"
-.TH SSL_CTX_SET_CIPHER_LIST 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH SSL_CTX_SET_CIPHER_LIST 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
 .nh
 .SH "NAME"
-SSL_CTX_set_cipher_list,
-SSL_set_cipher_list,
-SSL_CTX_set_ciphersuites,
-SSL_set_ciphersuites,
-OSSL_default_cipher_list,
-OSSL_default_ciphersuites
-\&\- choose list of available SSL_CIPHERs
+SSL_CTX_set_cipher_list, SSL_set_cipher_list, SSL_CTX_set_ciphersuites, SSL_set_ciphersuites \&\- choose list of available SSL_CIPHERs
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 .Vb 1
@@ -147,15 +141,12 @@ OSSL_default_ciphersuites
 \&
 \& int SSL_CTX_set_ciphersuites(SSL_CTX *ctx, const char *str);
 \& int SSL_set_ciphersuites(SSL *s, const char *str);
-\&
-\& const char *OSSL_default_cipher_list(void);
-\& const char *OSSL_default_ciphersuites(void);
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
 \&\fISSL_CTX_set_cipher_list()\fR sets the list of available ciphers (TLSv1.2 and below)
 for \fBctx\fR using the control string \fBstr\fR. The format of the string is described
-in \fIopenssl\-ciphers\fR\|(1). The list of ciphers is inherited by all
+in \fIciphers\fR\|(1). The list of ciphers is inherited by all
 \&\fBssl\fR objects created from \fBctx\fR. This function does not impact TLSv1.3
 ciphersuites. Use \fISSL_CTX_set_ciphersuites()\fR to configure those.
 .PP
@@ -184,10 +175,6 @@ An empty list is permissible. The default value for the this setting is:
 .PP
 \&\fISSL_set_ciphersuites()\fR is the same as \fISSL_CTX_set_ciphersuites()\fR except it
 configures the ciphersuites for \fBssl\fR.
-.PP
-\&\fIOSSL_default_cipher_list()\fR returns the default cipher string for TLSv1.2
-(and earlier) ciphers. \fIOSSL_default_ciphersuites()\fR returns the default
-cipher string for TLSv1.3 ciphersuites.
 .SH "NOTES"
 .IX Header "NOTES"
 The control string \fBstr\fR for \fISSL_CTX_set_cipher_list()\fR and
@@ -218,10 +205,6 @@ client only supports export \s-1RSA\s0 ciphers with an asymmetric key length
 of 512 bits and the server is not configured to use temporary \s-1RSA\s0
 keys), the \*(L"no shared cipher\*(R" (\s-1SSL_R_NO_SHARED_CIPHER\s0) error is generated
 and the handshake will fail.
-.PP
-\&\fIOSSL_default_cipher_list()\fR and \fIOSSL_default_ciphersuites()\fR replace
-\&\s-1SSL_DEFAULT_CIPHER_LIST\s0 and \s-1TLS_DEFAULT_CIPHERSUITES\s0, respectively. The
-cipher list defines are deprecated as of 3.0.
 .SH "RETURN VALUES"
 .IX Header "RETURN VALUES"
 \&\fISSL_CTX_set_cipher_list()\fR and \fISSL_set_cipher_list()\fR return 1 if any cipher
@@ -234,15 +217,12 @@ ciphersuite list was configured, and 0 otherwise.
 \&\fIssl\fR\|(7), \fISSL_get_ciphers\fR\|(3),
 \&\fISSL_CTX_use_certificate\fR\|(3),
 \&\fISSL_CTX_set_tmp_dh_callback\fR\|(3),
-\&\fIopenssl\-ciphers\fR\|(1)
-.SH "HISTORY"
-.IX Header "HISTORY"
-\&\fIOSSL_default_cipher_list()\fR and \fIOSSL_default_ciphersites()\fR are new in 3.0.
+\&\fIciphers\fR\|(1)
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
-Copyright 2000\-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2000\-2019 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

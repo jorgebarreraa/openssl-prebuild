@@ -23,12 +23,10 @@
 
 		<li><a href="#file_method">File Method</a></li>
 		<li><a href="#hashed_directory_method">Hashed Directory Method</a></li>
-		<li><a href="#ossl_store_method">OSSL_STORE Method</a></li>
 	</ul>
 
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
-	<li><a href="#history">HISTORY</a></li>
 	<li><a href="#copyright">COPYRIGHT</a></li>
 </ul>
 
@@ -40,7 +38,7 @@
 </p>
 <hr />
 <h1><a name="name">NAME</a></h1>
-<p>X509_LOOKUP_hash_dir, X509_LOOKUP_file, X509_LOOKUP_store,
+<p>X509_LOOKUP_hash_dir, X509_LOOKUP_file,
 X509_load_cert_file,
 X509_load_crl_file,
 X509_load_cert_crl_file - Default OpenSSL certificate
@@ -53,8 +51,7 @@ lookup methods</p>
  #include &lt;openssl/x509_vfy.h&gt;</pre>
 <pre>
  X509_LOOKUP_METHOD *X509_LOOKUP_hash_dir(void);
- X509_LOOKUP_METHOD *X509_LOOKUP_file(void);
- X509_LOOKUP_METHOD *X509_LOOKUP_store(void);</pre>
+ X509_LOOKUP_METHOD *X509_LOOKUP_file(void);</pre>
 <pre>
  int X509_load_cert_file(X509_LOOKUP *ctx, const char *file, int type);
  int X509_load_crl_file(X509_LOOKUP *ctx, const char *file, int type);
@@ -111,12 +108,12 @@ they are loaded. As of OpenSSL 1.0.0, it also checks for newer CRLs
 upon each lookup, so that newer CRLs are as soon as they appear in
 the directory.</p>
 <p>The directory should contain one certificate or CRL per file in PEM format,
-with a filename of the form <em>hash</em>.<em>N</em> for a certificate, or
+with a file name of the form <em>hash</em>.<em>N</em> for a certificate, or
 <em>hash</em>.<strong>r</strong><em>N</em> for a CRL.
 The <em>hash</em> is the value returned by the <em>X509_NAME_hash(3)</em> function applied
 to the subject name for certificates or issuer name for CRLs.
-The hash can also be obtained via the <strong>-hash</strong> option of the
-<em>openssl-x509(1)</em> or <em>openssl-crl(1)</em> commands.</p>
+The hash can also be obtained via the <strong>-hash</strong> option of the <em>x509(1)</em> or
+<em>crl(1)</em> commands.</p>
 <p>The .<em>N</em> or .<strong>r</strong><em>N</em> suffix is a sequence number that starts at zero, and is
 incremented consecutively for each certificate or CRL with the same <em>hash</em>
 value.
@@ -134,27 +131,14 @@ sequence number greater than that of the already cached CRL.</p>
 <p>Note that the hash algorithm used for subject name hashing changed in OpenSSL
 1.0.0, and all certificate stores have to be rehashed when moving from OpenSSL
 0.9.8 to 1.0.0.</p>
-<p>OpenSSL includes a <em>openssl-rehash(1)</em> utility which creates symlinks with
-hashed names for all files with <em class="file">.pem</em> suffix in a given directory.</p>
-<p>
-</p>
-<h2><a name="ossl_store_method">OSSL_STORE Method</a></h2>
-<p><strong>X509_LOOKUP_store</strong> is a method that allows access to any store of
-certificates and CRLs through any loader supported by
-<em>ossl_store(7)</em>.
-It works with the help of URIs, which can be direct references to
-certificates or CRLs, but can also be references to catalogues of such
-objects (that behave like directories).</p>
-<p>This method overlaps the <a href="#file_method">File Method</a> and <a href="#hashed_directory_method">Hashed Directory Method</a>
-because of the 'file:' scheme loader.
-It does no caching of its own, but can use a caching <em>ossl_store(7)</em>
-loader, and therefore depends on the loader's capability.</p>
+<p>OpenSSL includes a <em>rehash(1)</em> utility which creates symlinks with correct
+hashed names for all files with .pem suffix in a given directory.</p>
 <p>
 </p>
 <hr />
 <h1><a name="return_values">RETURN VALUES</a></h1>
-<p>X509_LOOKUP_hash_dir(), X509_LOOKUP_file() and X509_LOOKUP_store()
-always return a valid <strong>X509_LOOKUP_METHOD</strong> structure.</p>
+<p>X509_LOOKUP_hash_dir() and X509_LOOKUP_file() always return a valid
+<strong>X509_LOOKUP_METHOD</strong> structure.</p>
 <p>X509_load_cert_file(), X509_load_crl_file() and X509_load_cert_crl_file() return
 the number of loaded objects or 0 on error.</p>
 <p>
@@ -165,19 +149,13 @@ the number of loaded objects or 0 on error.</p>
 <em>X509_STORE_load_locations(3)</em>,
 <em>X509_store_add_lookup(3)</em>,
 <em>SSL_CTX_load_verify_locations(3)</em>,
-<em>X509_LOOKUP_meth_new(3)</em>,
-<em>ossl_store(7)</em></p>
-<p>
-</p>
-<hr />
-<h1><a name="history">HISTORY</a></h1>
-<p><strong>X509_LOOKUP_store</strong> was added in OpenSSL 3.0.</p>
+<em>X509_LOOKUP_meth_new(3)</em>,</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
-<p>Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

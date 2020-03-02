@@ -35,14 +35,13 @@
 <hr />
 <h1><a name="name">NAME</a></h1>
 <p>TLSv1_2_method, TLSv1_2_server_method, TLSv1_2_client_method,
-SSL_CTX_new, SSL_CTX_new_with_libctx, SSL_CTX_up_ref, SSLv3_method,
-SSLv3_server_method, SSLv3_client_method, TLSv1_method, TLSv1_server_method,
-TLSv1_client_method, TLSv1_1_method, TLSv1_1_server_method,
-TLSv1_1_client_method, TLS_method, TLS_server_method, TLS_client_method,
-SSLv23_method, SSLv23_server_method, SSLv23_client_method, DTLS_method,
-DTLS_server_method, DTLS_client_method, DTLSv1_method, DTLSv1_server_method,
-DTLSv1_client_method, DTLSv1_2_method, DTLSv1_2_server_method,
-DTLSv1_2_client_method
+SSL_CTX_new, SSL_CTX_up_ref, SSLv3_method, SSLv3_server_method,
+SSLv3_client_method, TLSv1_method, TLSv1_server_method, TLSv1_client_method,
+TLSv1_1_method, TLSv1_1_server_method, TLSv1_1_client_method, TLS_method,
+TLS_server_method, TLS_client_method, SSLv23_method, SSLv23_server_method,
+SSLv23_client_method, DTLS_method, DTLS_server_method, DTLS_client_method,
+DTLSv1_method, DTLSv1_server_method, DTLSv1_client_method,
+DTLSv1_2_method, DTLSv1_2_server_method, DTLSv1_2_client_method
 - create a new SSL_CTX object as framework for TLS/SSL or DTLS enabled
 functions</p>
 <p>
@@ -52,8 +51,6 @@ functions</p>
 <pre>
  #include &lt;openssl/ssl.h&gt;</pre>
 <pre>
- SSL_CTX *SSL_CTX_new_with_libctx(OPENSSL_CTX *libctx, const char *propq,
-                                  const SSL_METHOD *method);
  SSL_CTX *SSL_CTX_new(const SSL_METHOD *method);
  int SSL_CTX_up_ref(SSL_CTX *ctx);</pre>
 <pre>
@@ -108,28 +105,21 @@ functions</p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><code>SSL_CTX_new_with_libctx()</code> creates a new <strong>SSL_CTX</strong> object as a framework to
-establish TLS/SSL or DTLS enabled connections using the library context
-<em>libctx</em> (see <em>OPENSSL_CTX(3)</em>). Any cryptographic algorithms that are used
-by any <strong>SSL</strong> objects created from this <strong>SSL_CTX</strong> will be fetched from the
-<em>libctx</em> using the property query string <em>propq</em> (see
-<em>provider(7)/Fetching algorithms</em>. Either or both the <em>libctx</em> or <em>propq</em>
-parameters may be NULL.</p>
-<p><code>SSL_CTX_new()</code> does the same as <code>SSL_CTX_new_with_libctx()</code> except that the default
-library context is used and no property query string is specified.</p>
-<p>An <strong>SSL_CTX</strong> object is reference counted. Creating an <strong>SSL_CTX</strong> object for the
-first time increments the reference count. Freeing the <strong>SSL_CTX</strong> (using
-SSL_CTX_free) decrements it. When the reference count drops to zero, any memory
-or resources allocated to the <strong>SSL_CTX</strong> object are freed. <code>SSL_CTX_up_ref()</code>
-increments the reference count for an existing <strong>SSL_CTX</strong> structure.</p>
+<p><code>SSL_CTX_new()</code> creates a new <strong>SSL_CTX</strong> object as framework to
+establish TLS/SSL or DTLS enabled connections. An <strong>SSL_CTX</strong> object is
+reference counted. Creating an <strong>SSL_CTX</strong> object for the first time increments
+the reference count. Freeing it (using SSL_CTX_free) decrements it. When the
+reference count drops to zero, any memory or resources allocated to the
+<strong>SSL_CTX</strong> object are freed. <code>SSL_CTX_up_ref()</code> increments the reference count for
+an existing <strong>SSL_CTX</strong> structure.</p>
 <p>
 </p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
-<p>The SSL_CTX object uses <em>method</em> as the connection method.
+<p>The SSL_CTX object uses <strong>method</strong> as connection method.
 The methods exist in a generic type (for client and server use), a server only
 type, and a client only type.
-<strong>method</strong> can be one of the following types:</p>
+<strong>method</strong> can be of the following types:</p>
 <dl>
 <dt><strong><a name="tls_method" class="item"><code>TLS_method()</code>, <code>TLS_server_method()</code>, <code>TLS_client_method()</code></a></strong></dt>
 
@@ -259,13 +249,12 @@ removed in OpenSSL 1.1.0.</p>
 were deprecated and the preferred <a href="#tls_method"><code>TLS_method()</code></a>, <code>TLS_server_method()</code>
 and <code>TLS_client_method()</code> functions were added in OpenSSL 1.1.0.</p>
 <p>All version-specific methods were deprecated in OpenSSL 1.1.0.</p>
-<p><code>SSL_CTX_new_with_libctx()</code> was added in OpenSSL 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

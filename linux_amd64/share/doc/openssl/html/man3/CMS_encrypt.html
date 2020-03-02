@@ -19,6 +19,8 @@
 	<li><a href="#name">NAME</a></li>
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#notes">NOTES</a></li>
+	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#history">HISTORY</a></li>
@@ -50,6 +52,10 @@
 <p><code>CMS_encrypt()</code> creates and returns a CMS EnvelopedData structure. <strong>certs</strong>
 is a list of recipient certificates. <strong>in</strong> is the content to be encrypted.
 <strong>cipher</strong> is the symmetric cipher to use. <strong>flags</strong> is an optional set of flags.</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>Only certificates carrying RSA, Diffie-Hellman or EC keys are supported by this
 function.</p>
 <p>EVP_des_ede3_cbc() (triple DES) is the algorithm of choice for S/MIME use
@@ -80,6 +86,10 @@ finalization.</p>
 <p>The data being encrypted is included in the CMS_ContentInfo structure, unless
 <strong>CMS_DETACHED</strong> is set in which case it is omitted. This is rarely used in
 practice and is not supported by <code>SMIME_write_CMS()</code>.</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>If the flag <strong>CMS_STREAM</strong> is set the returned <strong>CMS_ContentInfo</strong> structure is
 <strong>not</strong> complete and outputting its contents via a function that does not
 properly finalize the <strong>CMS_ContentInfo</strong> structure will give unpredictable
@@ -114,7 +124,7 @@ occurred. The error can be obtained from <code>ERR_get_error(3)</code>.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2008-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

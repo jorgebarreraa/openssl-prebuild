@@ -72,10 +72,10 @@ and mixing in the specified additional data provided in the buffer <strong>adin<
 of length <strong>adinlen</strong>.
 The additional data can be omitted by setting <strong>adin</strong> to NULL and <strong>adinlen</strong>
 to 0.
-An immediate reseeding can be requested by setting the
-<strong>prediction_resistance</strong> flag to 1.
-Requesting prediction resistance is a relative expensive operation.
-See NOTES section for more details.</p>
+An immediate reseeding from a live entropy source can be requested by setting
+the <strong>prediction_resistance</strong> flag to 1.
+This feature is not implemented yet, so reseeding with prediction resistance
+requested will always fail.</p>
 <p><code>RAND_DRBG_set_reseed_interval()</code>
 sets the reseed interval of the <strong>drbg</strong>, which is the maximum allowed number
 of generate requests between consecutive reseedings.
@@ -134,13 +134,12 @@ To ensure that they are applied to the global and thread-local DRBG instances
 <hr />
 <h1><a name="history">HISTORY</a></h1>
 <p>The RAND_DRBG functions were added in OpenSSL 1.1.1.</p>
-<p>Prediction resistance is supported from OpenSSL 3.0.</p>
 <p>
 </p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

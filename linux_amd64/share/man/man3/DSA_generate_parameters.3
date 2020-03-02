@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "DSA_GENERATE_PARAMETERS 3"
-.TH DSA_GENERATE_PARAMETERS 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH DSA_GENERATE_PARAMETERS 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -142,14 +142,14 @@ DSA_generate_parameters_ex, DSA_generate_parameters \- generate DSA parameters
 \&                                BN_GENCB *cb);
 .Ve
 .PP
-Deprecated since OpenSSL 0.9.8, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
+Deprecated:
 .PP
-.Vb 3
+.Vb 5
+\& #if OPENSSL_API_COMPAT < 0x00908000L
 \& DSA *DSA_generate_parameters(int bits, unsigned char *seed, int seed_len,
 \&                              int *counter_ret, unsigned long *h_ret,
 \&                              void (*callback)(int, int, void *), void *cb_arg);
+\& #endif
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
@@ -225,7 +225,7 @@ Seed lengths greater than 20 are not supported.
 .IX Header "COPYRIGHT"
 Copyright 2000\-2018 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.

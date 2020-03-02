@@ -19,6 +19,7 @@
 	<li><a href="#name">NAME</a></li>
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#return_values">RETURN VALUES</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
@@ -112,6 +113,10 @@ and it will use that in preference. If no such callback is present then it will
 check to see if a callback has been set via <code>SSL_CTX_set_psk_server_callback()</code> or
 <code>SSL_set_psk_server_callback()</code> and use that. In this case the handshake digest
 will default to SHA-256 for any returned PSK.</p>
+<p>
+</p>
+<hr />
+<h1><a name="notes">NOTES</a></h1>
 <p>A connection established via a TLSv1.3 PSK will appear as if session resumption
 has occurred so that <em>SSL_session_reused(3)</em> will return true.</p>
 <p>
@@ -157,8 +162,7 @@ TLS 1.3 and TLS 1.2.&quot;</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><em>ssl(7)</em>,
-<em>SSL_CTX_set_psk_use_session_callback(3)</em>,
+<p><em>SSL_CTX_set_psk_use_session_callback(3)</em>,
 <em>SSL_set_psk_use_session_callback(3)</em></p>
 <p>
 </p>
@@ -171,7 +175,7 @@ were added in OpenSSL 1.1.1.</p>
 <hr />
 <h1><a name="copyright">COPYRIGHT</a></h1>
 <p>Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.</p>
-<p>Licensed under the Apache License 2.0 (the &quot;License&quot;).  You may not use
+<p>Licensed under the OpenSSL license (the &quot;License&quot;).  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file LICENSE in the source distribution or at
 <a href="https://www.openssl.org/source/license.html">https://www.openssl.org/source/license.html</a>.</p>

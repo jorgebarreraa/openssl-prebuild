@@ -124,7 +124,7 @@
 .\" ========================================================================
 .\"
 .IX Title "DH_GENERATE_KEY 3"
-.TH DH_GENERATE_KEY 3 "2020-03-02" "3.0.0-dev" "OpenSSL"
+.TH DH_GENERATE_KEY 3 "2020-03-02" "1.1.1e-dev" "OpenSSL"
 .\" For nroff, turn off justification.  Always turn off hyphenation; it makes
 .\" way too many mistakes in technical documents.
 .if n .ad l
@@ -135,23 +135,13 @@ DH_generate_key, DH_compute_key \- perform Diffie\-Hellman key exchange
 .IX Header "SYNOPSIS"
 .Vb 1
 \& #include <openssl/dh.h>
-.Ve
-.PP
-Deprecated since OpenSSL 3.0, can be hidden entirely by defining
-\&\fB\s-1OPENSSL_API_COMPAT\s0\fR with a suitable version value, see
-\&\fIopenssl_user_macros\fR\|(7):
-.PP
-.Vb 1
+\&
 \& int DH_generate_key(DH *dh);
 \&
 \& int DH_compute_key(unsigned char *key, BIGNUM *pub_key, DH *dh);
 .Ve
 .SH "DESCRIPTION"
 .IX Header "DESCRIPTION"
-Both of the functions described on this page are deprecated.
-Applications should instead use \fIEVP_PKEY_derive_init\fR\|(3)
-and \fIEVP_PKEY_derive\fR\|(3).
-.PP
 \&\fIDH_generate_key()\fR performs the first step of a Diffie-Hellman key
 exchange by generating private and public \s-1DH\s0 values. By calling
 \&\fIDH_compute_key()\fR, these are combined with the other party's public
@@ -176,16 +166,12 @@ on error.
 The error codes can be obtained by \fIERR_get_error\fR\|(3).
 .SH "SEE ALSO"
 .IX Header "SEE ALSO"
-\&\fIEVP_PKEY_derive\fR\|(3),
 \&\fIDH_new\fR\|(3), \fIERR_get_error\fR\|(3), \fIRAND_bytes\fR\|(3), \fIDH_size\fR\|(3)
-.SH "HISTORY"
-.IX Header "HISTORY"
-Both of these functions were deprecated in OpenSSL 3.0.
 .SH "COPYRIGHT"
 .IX Header "COPYRIGHT"
 Copyright 2000\-2016 The OpenSSL Project Authors. All Rights Reserved.
 .PP
-Licensed under the Apache License 2.0 (the \*(L"License\*(R").  You may not use
+Licensed under the OpenSSL license (the \*(L"License\*(R").  You may not use
 this file except in compliance with the License.  You can obtain a copy
 in the file \s-1LICENSE\s0 in the source distribution or at
 <https://www.openssl.org/source/license.html>.
